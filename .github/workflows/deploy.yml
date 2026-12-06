@@ -1,0 +1,39 @@
+name: Publish site
+
+# On every push to main: check the built pages are up to date, then copy public/ to the
+# `hostinger` branch. Hostinger's Git deployment pulls that branch into public_html.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild the salah pages and fail if public/ is stale
+        run: |
+          python3 src/salah/i18n/build.py
+          git diff --exit-code -- public/ || { echo "::error::public/ is out of date. Run: python3 src/salah/i18n/build.py and commit."; exit 1; }
+
+      - name: Push public/ to the hostinger branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git subtree split --prefix public -b hostinger-build
+          git push --force origin hostinger-build:hostinger

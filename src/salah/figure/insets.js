@@ -1,0 +1,102 @@
+/* Close-up hand details shown beside the side-view figure. viewBox 0 0 120 120. */
+(function(root){
+"use strict";
+var SK="#e9b892",SKL="#9a5d3c",RB="#a7bccf",RBD="#8aa1b6",RBL="#33465b",CAP="#fbfaf5",CAPL="#7c8894",BRD="#3b2b21";
+function P(d,f,s,w){return '<path d="'+d+'" fill="'+(f||"none")+'"'+(s?' stroke="'+s+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round"':'')+'/>';}
+function L(d,w,o){return '<path d="'+d+'" fill="none" stroke="'+SKL+'" stroke-width="'+(w||1.1)+'" stroke-linecap="round" opacity="'+(o||.55)+'"/>';}
+/* transform helper: point (a,b) in a hand frame at x,y, rotated by deg, mirrored by t, scaled by sc */
+function fr(x,y,deg,t,sc){var r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return function(a,b){a*=t*sc;b*=sc;return (x+a*c-b*s).toFixed(1)+","+(y+a*s+b*c).toFixed(1);};}
+/* closed hand, palm or back toward the viewer, fingers along -y; thumb on side t; wrist at (0,0) */
+function hand(x,y,deg,t,sc,lines){
+  var q=fr(x,y,deg,t,sc||1);
+  var o="M"+q(-8,0)+" C"+q(-9,-10)+" "+q(-9.4,-22)+" "+q(-8.4,-30)+" C"+q(-7.6,-36.5)+" "+q(-3,-38)+" "+q(0,-38)+" C"+q(4,-38)+" "+q(8,-36)+" "+q(8.4,-29)+" C"+q(9,-20)+" "+q(9,-10)+" "+q(8.4,0)+" Z";
+  var th="M"+q(8,-6)+" C"+q(13,-10)+" "+q(15.5,-16)+" "+q(15,-21)+" C"+q(14.4,-24.5)+" "+q(11,-24)+" "+q(10,-20)+" L"+q(8.4,-15)+" Z";
+  var h=P(th,SK,SKL,2)+P(o,SK,SKL,2.2);
+  if(lines!==false)h+=L("M"+q(-2.8,-23)+" L"+q(-2.8,-35))+L("M"+q(2.6,-23)+" L"+q(2.6,-35.5));
+  return h;
+}
+function sleeve(x1,y1,x2,y2,w,col){var dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;
+  return P("M"+(x1+nx).toFixed(1)+","+(y1+ny).toFixed(1)+" L"+(x2+nx).toFixed(1)+","+(y2+ny).toFixed(1)+" L"+(x2-nx).toFixed(1)+","+(y2-ny).toFixed(1)+" L"+(x1-nx).toFixed(1)+","+(y1-ny).toFixed(1)+" Z",col||RB,RBL,2.2);}
+var A={};
+
+/* takbir: front view; palms at the shoulders, fingertips at the tops of the ears, fingers together, palms forward */
+A.takbir={cap:"الكفّان حذو المنكبين، وأطراف الأصابع عند أعلى الأذنين، والأصابع مضمومة وباطن الكفين إلى القبلة",svg:
+  P("M8,120 C10,104 24,94 44,90 L76,90 C96,94 110,104 112,120 Z",RB,RBL,2.4)+
+  P("M51,90 L52,78 L68,78 L69,90 Z",SK,SKL,2)+
+  P("M42,56 C40,50 37,56 39,61 C40,65 43,65 44,62 Z",SK,SKL,2)+P("M78,56 C80,50 83,56 81,61 C80,65 77,65 76,62 Z",SK,SKL,2)+
+  P("M43,50 C43,36 50,30 60,30 C70,30 77,36 77,50 C77,66 72,78 60,80 C48,78 43,66 43,50 Z",SK,SKL,2.2)+
+  '<path d="M54,68 Q60,71 66,68" fill="none" stroke="#b8735a" stroke-width="1.8" stroke-linecap="round"/>'+
+  '<circle cx="53.5" cy="52" r="1.9" fill="#2a211b"/><circle cx="66.5" cy="52" r="1.9" fill="#2a211b"/>'+
+  P("M42,44 C42,30 50,24 60,24 C70,24 78,30 78,44 C70,41 50,41 42,44 Z",CAP,CAPL,2)+
+  sleeve(24,120,26,98,17)+sleeve(96,120,94,98,17)+
+  hand(28,98,0,1,1.18)+hand(92,98,0,-1,1.18)};
+
+/* fold: front view of the chest; left forearm across, right hand laid over the left wrist */
+A.fold={cap:"اليد اليمنى فوق ظهر الكف اليسرى والرسغ، على الصدر",svg:
+  P("M8,0 L112,0 L112,120 L8,120 Z",RB,null)+
+  P("M42,0 C46,10 74,10 78,0",null,RBL,2.2)+'<path d="M60,8 L60,30" stroke="'+RBL+'" stroke-width="1.4" opacity=".45"/>'+
+  sleeve(122,50,72,48,20,RBD)+
+  hand(72,48,-90,1,1.0)+
+  sleeve(-4,80,46,64,21)+
+  hand(46,64,72,-1,1.08)};
+
+/* ruku: front view of the knees; palms on the kneecaps, fingers spread, thumbs on the inner side */
+function kneeHand(x,t){
+  var q=fr(x,0,0,t,1),h=sleeve(x-1*t,0,x,34,17);
+  h+=P("M"+q(-9,32)+" C"+q(-11,40)+" "+q(-10,48)+" "+q(-7,52)+" L"+q(8,52)+" C"+q(11,47)+" "+q(11,40)+" "+q(9,32)+" Z",SK,SKL,2.2);
+  [[-7.5,-11],[-3,-4],[1.8,3],[6.2,10]].forEach(function(f){
+    var a=f[0],b=f[1],d="M"+q(a,50)+" C"+q(a+b*.25,58)+" "+q(a+b*.42,63)+" "+q(a+b*.5,66);
+    h+='<path d="'+d+'" fill="none" stroke="'+SKL+'" stroke-width="7.2" stroke-linecap="round"/>'+'<path d="'+d+'" fill="none" stroke="'+SK+'" stroke-width="4.6" stroke-linecap="round"/>';});
+  var th="M"+q(9,40)+" C"+q(13,46)+" "+q(13,53)+" "+q(10,58);
+  h+='<path d="'+th+'" fill="none" stroke="'+SKL+'" stroke-width="7.2" stroke-linecap="round"/>'+'<path d="'+th+'" fill="none" stroke="'+SK+'" stroke-width="4.6" stroke-linecap="round"/>';
+  return h;
+}
+A.ruku={cap:"الكفّان على الركبتين، والأصابع مفرّجة",svg:
+  P("M12,0 L52,0 C54,30 57,46 56,62 C55,82 52,100 50,120 L14,120 C12,100 10,82 10,62 C10,44 10,26 12,0 Z",RB,RBL,2.4)+
+  P("M68,0 L108,0 C110,26 110,44 110,62 C110,82 108,100 106,120 L70,120 C68,100 65,82 64,62 C63,46 66,30 68,0 Z",RB,RBL,2.4)+
+  '<ellipse cx="33" cy="62" rx="14" ry="10" fill="'+RBD+'" opacity=".35"/><ellipse cx="87" cy="62" rx="14" ry="10" fill="'+RBD+'" opacity=".35"/>'+
+  kneeHand(33,1)+kneeHand(87,-1)};
+
+/* sujud: front view from the qibla; palms flat beside the head, fingers together toward the qibla, elbows raised */
+function flatFront(x,t){
+  var q=fr(x,100,0,t,1);
+  return P("M"+q(-11,0)+" C"+q(-11,-5)+" "+q(-6,-7)+" "+q(0,-7)+" C"+q(6,-7)+" "+q(11,-5)+" "+q(11,0)+" C"+q(11,3)+" "+q(6,4)+" "+q(0,4)+" C"+q(-6,4)+" "+q(-11,3)+" "+q(-11,0)+" Z",SK,SKL,2)+
+    L("M"+q(-5,0)+" L"+q(-5,3.2))+L("M"+q(0,0.2)+" L"+q(0,3.8))+L("M"+q(5,0)+" L"+q(5,3.2));
+}
+A.sujud={cap:"الجبهة والأنف على الأرض، والكفّان بجوار الرأس، والمرفقان مرفوعان بعيدا عن الجنبين",svg:
+  P("M0,100 L120,100 L120,120 L0,120 Z","#cdb790",null)+
+  P("M28,96 C30,60 44,36 60,36 C76,36 90,60 92,96 Z",RB,RBL,2.4)+
+  /* upper arms out to raised elbows, forearms down to the hands */
+  P("M40,64 C30,62 20,60 14,62 C10,64 10,70 14,72 C22,74 32,76 42,78 Z",RB,RBL,2.2)+
+  P("M80,64 C90,62 100,60 106,62 C110,64 110,70 106,72 C98,74 88,76 78,78 Z",RB,RBL,2.2)+
+  P("M10,68 C12,62 19,62 21,68 L33,96 L22,97 Z",RB,RBL,2.2)+P("M110,68 C108,62 101,62 99,68 L87,96 L98,97 Z",RB,RBL,2.2)+
+  flatFront(28,1)+flatFront(92,-1)+
+  P("M46,90 C46,76 52,70 60,70 C68,70 74,76 74,90 C74,96 68,100 60,100 C52,100 46,96 46,90 Z",SK,SKL,2.2)+
+  P("M46,88 C46,74 52,68 60,68 C68,68 74,74 74,88 C68,84 52,84 46,88 Z",CAP,CAPL,2)};
+
+/* sitting: top view as the worshipper sees his own lap, knees at the top */
+function thighs(){
+  return P("M10,120 C10,80 12,40 16,24 C20,10 50,10 54,24 C58,40 60,80 60,120 Z",RB,RBL,2.4)+
+         P("M60,120 C60,80 62,40 66,24 C70,10 100,10 104,24 C108,40 110,80 110,120 Z",RB,RBL,2.4)+
+         '<path d="M60,40 L60,120" stroke="'+RBL+'" stroke-width="2.4"/>';
+}
+function thighHand(x,t,y){return sleeve(x-2*t,124,x,y+2,18)+hand(x,y,0,t,1.05);}
+A.sit={cap:"الكفّان على الفخذين قرب الركبتين، والأصابع مضمومة إلى القبلة",svg:thighs()+thighHand(35,1,72)+thighHand(85,-1,72)};
+
+/* tashahhud: left hand flat; right hand with little and ring fingers curled, thumb touching the middle finger, index pointing forward */
+A.tash={cap:"اليمنى: قبض الخنصر والبنصر، وتحليق الإبهام مع الوسطى، والإشارة بالسبابة إلى القبلة",svg:thighs()+thighHand(35,1,72)+
+  sleeve(87,124,85,74,18)+
+  /* back of the hand */
+  P("M77,74 C76,66 77,58 80,54 L92,54 C95,58 96,66 94,74 Z",SK,SKL,2.2)+
+  /* curled little and ring fingers (knuckles) */
+  P("M86,55 C86,49 90,48 92,50 C94,52 94,56 92,58",SK,SKL,2)+P("M90,56 C90,51 94,50 96,53 C97,56 96,59 94,60",SK,SKL,2)+
+  /* middle finger curled to meet the thumb: a ring */
+  P("M80,56 C79,50 83,47 85,50 C86,53 84,56 81,57",SK,SKL,2)+
+  P("M76,66 C72,62 72,56 76,53 C79,51 82,52 82,55",SK,SKL,2)+
+  /* index finger, normal length, toward the qibla */
+  P("M79,55 C79,46 79.5,40 80.5,35 C81,32 84.5,32 85,35 C85.8,40 86,46 86,55 Z",SK,SKL,2.2)+
+  L("M80,44 L85,44")+
+  '<path d="M82.8,22 L79,29 L86.6,29 Z" fill="#e0a030"/>'};
+
+if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
+})(this);

@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Pray, the Way the Prophet Prayed | Deen Yusr</title>
+<meta name="description" content="A simple, interactive step-by-step prayer guide with animations, what to say in each position with transliteration, forgetting (sahw), joining late, and special cases, with proofs and the views of the schools.">
+<link rel="canonical" href="https://deenyusr.com/salah/en.html">
+<link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/">
+<link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en.html">
+<link rel="alternate" hreflang="x-default" href="https://deenyusr.com/salah/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">
+<meta property="og:title" content="How to Pray, the Way the Prophet Prayed | Deen Yusr"><meta property="og:description" content="A simple, interactive step-by-step prayer guide with animations, what to say in each position with transliteration, forgetting (sahw), joining late, and special cases, with proofs and the views of the schools.">
+<meta property="og:url" content="https://deenyusr.com/salah/en.html"><meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#1E3F7A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F7;--surface:#FFFFFF;--surface2:#E9EDF3;--ink:#172033;--muted:#566176;
+  --lapis:#1E3F7A;--lapis-soft:#E3EAF6;--teal:#1C7269;--teal-soft:#DDF0EC;
+  --gold:#8F6A1E;--gold-soft:#F5ECD8;--plum:#6E3D84;--plum-soft:#EFE4F4;
+  --slate:#4A566C;--slate-soft:#E6E9EF;--line:#D7DDE6;--focus:#2F6FD6;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1424;--surface:#142039;--surface2:#1A2A48;--ink:#E8EDF6;--muted:#9EABC2;
+    --lapis:#8FB1EE;--lapis-soft:#1D3157;--teal:#6CCBBE;--teal-soft:#16363A;
+    --gold:#E0BD6E;--gold-soft:#3A3020;--plum:#D2A6E6;--plum-soft:#352542;
+    --slate:#B7C2D6;--slate-soft:#26324A;--line:#273657;--focus:#8FB1EE;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1424;--surface:#142039;--surface2:#1A2A48;--ink:#E8EDF6;--muted:#9EABC2;
+  --lapis:#8FB1EE;--lapis-soft:#1D3157;--teal:#6CCBBE;--teal-soft:#16363A;
+  --gold:#E0BD6E;--gold-soft:#3A3020;--plum:#D2A6E6;--plum-soft:#352542;
+  --slate:#B7C2D6;--slate-soft:#26324A;--line:#273657;--focus:#8FB1EE;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:18px;line-height:1.85}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3,.kufi{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:700;line-height:1.4;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:42px 0 30px;border-bottom:1px solid var(--line)}
+.hero svg.pattern{position:absolute;inset-inline-start:-80px;top:-60px;width:320px;height:320px;color:var(--lapis);opacity:.12;pointer-events:none}
+.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);color:var(--lapis);letter-spacing:0}
+.hero p.hadith{font-family:"Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.7rem;margin:10px 0 2px}
+.hero p.src{color:var(--muted);font-size:.9rem;margin:0}
+.theme-btn{position:absolute;inset-inline-end:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;cursor:pointer}
+
+/* Tabs */
+header.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.tablist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 18px;max-width:860px;margin:0 auto}
+.tablist::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:transparent;padding:8px 14px;border-radius:10px;cursor:pointer;font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:1rem;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--lapis);color:var(--surface)}
+main{padding:26px 0 60px}
+section.view{display:none}
+section.view.active{display:block}
+.lead{color:var(--muted);margin:4px 0 20px}
+
+/* Badges */
+.badge{display:inline-block;font-size:.8rem;padding:1px 10px;border-radius:6px;font-weight:600;line-height:1.8}
+.b-rukn{background:var(--gold-soft);color:var(--gold)}
+.b-wajib{background:var(--plum-soft);color:var(--plum)}
+.b-sunna{background:var(--teal-soft);color:var(--teal)}
+.b-shart{background:var(--slate-soft);color:var(--slate)}
+.b-move{background:var(--lapis-soft);color:var(--lapis)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+
+/* Stepper */
+.progress{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress span{display:block;height:100%;background:var(--lapis);transition:width .3s}
+.stepnav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px;scrollbar-width:thin}
+.dot{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.85rem}
+.dot.done{background:var(--lapis-soft);border-color:transparent}
+.dot.cur{background:var(--lapis);color:var(--surface);border-color:transparent}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.star{flex:0 0 auto;width:58px;height:58px;color:var(--lapis)}
+.star text{fill:var(--surface);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:22px}
+.step-head h2{font-size:1.6rem}
+.step-head .sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+h3.part{font-size:1.05rem;color:var(--lapis);margin:18px 0 8px}
+ul.do{margin:0;padding-inline-start:22px}
+ul.do li{margin-bottom:4px}
+.dhikr{background:var(--surface2);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.dhikr .ar{font-family:"Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.75rem;line-height:2.1;margin:0}
+.dhikr .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.dhikr .who{font-size:.85rem;color:var(--teal);font-weight:600;margin-bottom:2px}
+.cnt{background:var(--lapis);color:var(--surface);border-radius:6px;padding:0 8px;font-weight:700}
+.ev{border-inline-start:3px solid var(--gold);padding:4px 12px;margin:8px 0;font-size:.95rem}
+.note{background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:.92rem;margin-top:12px}
+.note b{color:var(--gold)}
+.nav-btns{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 18px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--lapis);color:var(--surface);border-color:transparent}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.allsteps .card{margin-bottom:14px}
+
+/* 3D posture figure and motion */
+.figure{background:radial-gradient(ellipse at 50% 35%,var(--surface) 0%,var(--surface2) 78%);border-radius:14px;padding:10px 12px 12px;margin:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stage{width:100%;max-width:460px;position:relative}
+.inset{position:absolute;top:8px;left:8px;width:31%;max-width:150px;opacity:0;transform:scale(.85);transform-origin:top left;transition:opacity .35s,transform .35s;pointer-events:none;z-index:2}
+.inset.on{opacity:1;transform:none}
+.inset-art{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fffaf0;border:3px solid #c9a24a;box-shadow:0 4px 14px rgba(40,30,10,.18)}
+.inset-art svg{display:block;width:100%;height:100%}
+.inset-cap{display:none;max-width:460px;width:100%;background:var(--gold-soft);border-radius:10px;padding:6px 12px;font-size:.92rem;line-height:1.6;font-weight:500;color:var(--ink);text-align:center}
+.inset-cap.on{display:block}
+@media (prefers-reduced-motion:reduce){.inset{transition:none}}
+.stage svg{display:block;width:100%;height:auto;aspect-ratio:.86;border-radius:10px;max-height:62vh}
+.fig-err{color:var(--muted);text-align:center;padding:30px 10px;margin:0}
+.fig-cap{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:1.15rem;min-height:2.1em;text-align:center;line-height:1.6}
+.fig-ctrl{display:flex;gap:10px;align-items:center;width:100%;max-width:600px}
+.fig-ctrl .btn{padding:4px 12px;font-size:.9rem;white-space:nowrap;min-width:92px}
+.scrub{flex:1;min-width:80px;accent-color:var(--lapis)}
+.fig-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fig-dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .2s,transform .2s}
+.fig-dots button.on{background:var(--lapis);transform:scale(1.35)}
+.cams{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.cams button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:2px 12px;font-size:.85rem;cursor:pointer}
+.cams button[aria-pressed="true"]{background:var(--lapis);color:var(--surface);border-color:transparent}
+.fig-hint{font-size:.88rem;color:var(--muted);margin:0;text-align:center}
+@media (max-width:520px){.fig-ctrl .btn{min-width:0;padding:4px 8px;font-size:.82rem}}
+@keyframes inFromLeft{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes inFromRight{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+.enter-next{animation:inFromLeft .35s ease-out}
+.enter-prev{animation:inFromRight .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1);opacity:1}100%{transform:scale(1)}}
+.dot.cur{animation:pop .3s ease-out}
+@keyframes press{0%{transform:scale(1)}40%{transform:scale(.95)}100%{transform:scale(1)}}
+.tap.bump{animation:press .18s ease-out}
+
+/* Prayers */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;cursor:pointer;font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--lapis);color:var(--surface);border-color:transparent}
+.toggle{display:flex;align-items:center;gap:8px;margin:6px 0 16px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--lapis)}
+.pinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.pinfo div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pinfo small{display:block;color:var(--muted);font-size:.8rem}
+.pinfo strong{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:1.1rem}
+.rakaat{display:grid;gap:12px}
+.rakah{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rakah h3{font-size:1.15rem;margin-bottom:6px}
+.rakah ol{margin:0;padding-inline-start:22px}
+.rakah li{margin-bottom:2px}
+.tag{font-size:.75rem;padding:0 7px;border-radius:5px;margin-inline-start:6px;background:var(--teal-soft);color:var(--teal)}
+.tag.sirr{background:var(--slate-soft);color:var(--slate)}
+.tash{border-color:var(--gold);background:var(--gold-soft)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+
+/* Sahw */
+.wiz q{quotes:none}
+.wiz .question{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:1.3rem;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 16px;cursor:pointer}
+.opt:hover{border-color:var(--lapis)}
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.verdict{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:1.25rem;display:inline-block;padding:4px 14px;border-radius:8px;margin-bottom:10px}
+.v-before{background:var(--plum-soft);color:var(--plum)}
+.v-after{background:var(--teal-soft);color:var(--teal)}
+.v-none{background:var(--slate-soft);color:var(--slate)}
+.v-redo{background:var(--gold-soft);color:var(--gold)}
+
+/* Cases */
+.search{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:14px}
+details.case{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+details.case summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.case summary::-webkit-details-marker{display:none}
+details.case summary::after{content:"+";color:var(--lapis);font-size:1.3rem;line-height:1}
+details.case[open] summary::after{content:"−"}
+details.case .body{padding:0 16px 14px}
+details.case .body p{margin:0 0 8px}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.msum{background:var(--lapis-soft);border-radius:12px;padding:10px 14px;margin:18px 0 10px;font-weight:600}
+.mtl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mtl li{border:1px solid var(--line);border-inline-start-width:4px;border-radius:12px;padding:10px 14px;background:var(--surface)}
+.mtl li.imam{border-inline-start-color:var(--slate)}
+.mtl li.count{border-inline-start-color:var(--teal)}
+.mtl li.sit{border-inline-start-color:var(--gold);background:var(--gold-soft)}
+.mtl li.make{border-inline-start-color:var(--lapis)}
+.mtl small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+
+/* Adhkar */
+.counter{display:flex;align-items:center;gap:12px;margin-top:10px}
+.tap{flex:1;border:0;border-radius:12px;padding:12px;background:var(--lapis);color:var(--surface);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:1.15rem;cursor:pointer;touch-action:manipulation}
+.tap.full{background:var(--teal)}
+.reset{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;cursor:pointer}
+.adk{margin-bottom:14px}
+
+/* Rules */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid2 .card h2{font-size:1.25rem;margin-bottom:8px}
+.grid2 ol{margin:0;padding-inline-start:22px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.85rem}
+@media (max-width:520px){
+  body{font-size:17px}
+  .card{padding:16px}
+  .dhikr .ar{font-size:1.55rem}
+  .step-head h2{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.verdict{animation:pop .35s ease-out}
+.lang-btn{position:absolute;inset-inline-start:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink);text-decoration:none;font-weight:600}
+.hadith{font-family:inherit;font-style:italic}.dhikr .ar{direction:rtl;text-align:right}.dhikr .tl{margin:.5rem 0 0;font-style:italic;font-weight:600;line-height:1.6}.dhikr .mean{margin:.35rem 0 0;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg class="pattern" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="44"/></g></svg>
+  <div class="wrap">
+    <a class="lang-btn" href="ar.html" lang="ar">العربية</a>
+    <button class="theme-btn" id="themeBtn" type="button">Dark mode</button>
+    <h1>Pray the way the Prophet ﷺ prayed</h1>
+    <p class="hadith">“Pray as you have seen me praying.”</p>
+    <p class="src">Reported by al-Bukhari (631) from Malik ibn al-Huwayrith</p>
+  </div>
+</div>
+
+<header class="tabs">
+  <nav class="tablist" role="tablist" aria-label="Guide sections">
+    <button class="tab" role="tab" data-view="steps">How to pray</button>
+    <button class="tab" role="tab" data-view="prayers">The five prayers</button>
+    <button class="tab" role="tab" data-view="sahw">Forgetting (sahw)</button>
+    <button class="tab" role="tab" data-view="cases">Special cases</button>
+    <button class="tab" role="tab" data-view="jamaah">Praying in a group</button>
+    <button class="tab" role="tab" data-view="adhkar">After-prayer dhikr</button>
+    <button class="tab" role="tab" data-view="rules">Rules</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="view" id="v-steps" aria-label="How to pray">
+    <p class="lead">Step by step: what to do, what to say, the proof, and where the schools of fiqh differ.</p>
+    <div class="legend">
+      <span class="badge b-shart">Condition</span><span class="badge b-rukn">Pillar: the prayer is invalid without it</span><span class="badge b-wajib">Obligatory: if forgotten, fix it with the sahw prostrations</span><span class="badge b-sunna">Sunnah</span><span class="badge b-move">Moving</span>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <span id="stepCount" class="kufi" style="color:var(--muted)"></span>
+      <button class="btn" id="modeBtn" type="button">Show all steps</button>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="stepnav" id="dots"></div>
+    <div id="stepBox"></div>
+    <div class="nav-btns" id="stepBtns">
+      <button class="btn" id="prevBtn" type="button">Previous</button>
+      <button class="btn primary" id="nextBtn" type="button">Next</button>
+    </div>
+    <div class="allsteps" id="allSteps" hidden></div>
+  </section>
+
+  <section class="view" id="v-prayers" aria-label="The five prayers">
+    <p class="lead">Pick a prayer to see its rak'ahs, what is recited aloud or quietly, and where you sit for tashahhud.</p>
+    <div class="chips" id="pchips"></div>
+    <label class="toggle" id="qasrWrap"><input type="checkbox" id="qasr"> I'm traveling (shorten 4-rak'ah prayers)</label>
+    <div class="pinfo" id="pinfo"></div>
+    <div class="rakaat" id="rakaat"></div>
+    <h2 style="font-size:1.3rem;margin:28px 0 10px">Sunnah prayers and Witr</h2>
+    <div class="tbl"><table>
+      <tr><th>Prayer</th><th>Before</th><th>After</th></tr>
+      <tr><td>Fajr</td><td>2 rak'ahs (the most important sunnah)</td><td>None</td></tr>
+      <tr><td>Dhuhr</td><td>4 rak'ahs</td><td>2 rak'ahs</td></tr>
+      <tr><td>Asr</td><td>No regular sunnah</td><td>None (prayer not allowed at this time)</td></tr>
+      <tr><td>Maghrib</td><td>No regular sunnah</td><td>2 rak'ahs</td></tr>
+      <tr><td>Isha</td><td>No regular sunnah</td><td>2 rak'ahs, then Witr</td></tr>
+    </table></div>
+    <p class="ev">“Whoever prays twelve rak'ahs in a day and night, a house will be built for him in Paradise.” Muslim (728); the details are in at-Tirmidhi (415).</p>
+    <div class="card" style="margin-top:14px">
+      <h3 class="part" style="margin-top:0">Witr</h3>
+      <p style="margin:0 0 8px">Its time is from after Isha until Fajr. The minimum is 1 rak'ah, and 3 is better. Most scholars say it is a strong sunnah; the Hanafis say it is obligatory (3 rak'ahs with one salam).</p>
+      <div class="dhikr"><div class="who">Qunut dua (said in Witr, after or before ruku)</div>
+        <p class="ar">اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ</p><p class="tl">Allahumma-hdini fiman hadayt, wa 'afini fiman 'afayt, wa tawallani fiman tawallayt, wa barik li fima a'tayt, wa qini sharra ma qadayt, fa innaka taqdi wa la yuqda 'alayk, wa innahu la yadhillu man walayt, tabarakta Rabbana wa ta'alayt.</p><p class="mean"><b>Meaning: </b>O Allah, guide me among those You guide, give me well-being among those You give well-being, take care of me among those You take care of, bless me in what You give, and protect me from the evil of what You decree. You decree and nothing is decreed over You. Whoever You take as a friend is never humbled. Blessed and High are You, our Lord.</p>
+        <div class="meta"><span>Abu Dawud (1425), at-Tirmidhi (464)</span></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-sahw" aria-label="Forgetting (sahw)">
+    <p class="lead">Answer the questions to know if you need the sahw prostrations, and where: before or after the salam.</p>
+    <div class="card wiz" id="wiz"></div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="part" style="margin-top:0">How do you do the sahw prostrations?</h3>
+      <ol style="margin:0;padding-inline-start:22px">
+        <li>Say Allahu Akbar and prostrate like a normal sujud, saying what you say in sujud.</li>
+        <li>Say Allahu Akbar and sit, then say Allahu Akbar and prostrate a second time.</li>
+        <li>If it is before the salam: sit up and end with salam. If it is after the salam: end with salam again after it.</li>
+      </ol>
+      <p class="note"><b>The schools:</b> The before/after rule used here (adding: after the salam; missing something: before; doubt: depends) is the view of Ibn Taymiyyah and Ibn Uthaymin, combining the hadiths; it is close to the Maliki view. The main Hanbali view is that all sahw prostrations are before the salam, except when you ended the prayer a rak'ah or more early. The Hanafis always prostrate after the salam, and the Shafi'is always before it. Most scholars say this difference is only about what is better: prostrating in either place is valid.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-cases" aria-label="Special cases">
+    <p class="lead">Illness, travel, coming late to the group prayer, doubt and more. Search a word or browse.</p>
+    <input class="search" id="caseSearch" type="search" placeholder="Search: travel, chair, plane, tayammum, late..." aria-label="Search the cases">
+    <div id="caseList"></div>
+  </section>
+
+  <section class="view" id="v-jamaah" aria-label="Praying in a group">
+    <p class="lead">When a rak'ah counts for you, when to sit for tashahhud if you came late, and whether you recite al-Fatiha behind the imam.</p>
+    <div class="card">
+      <h2 style="font-size:1.3rem;margin-bottom:6px">Late-joiner calculator</h2>
+      <h3 class="part" style="margin-top:0">Prayer</h3><div class="chips" id="mPrayer"></div>
+      <h3 class="part">Which of the imam's rak'ahs did you join?</h3><div class="chips" id="mRak"></div>
+      <h3 class="part">Where was the imam when you said Allahu Akbar?</h3><div class="chips" id="mState"></div>
+      <div id="mOut" aria-live="polite"></div>
+    </div>
+    <h2 style="font-size:1.3rem;margin:26px 0 10px">Group prayer questions</h2>
+    <div id="jList"></div>
+  </section>
+
+  <section class="view" id="v-adhkar" aria-label="After-prayer dhikr">
+    <p class="lead">Tap the counter with each dhikr. It turns green when you reach the number.</p>
+    <div class="row" style="margin-bottom:14px"><button class="btn" id="resetAll" type="button">Reset all counters</button></div>
+    <div id="adkList"></div>
+  </section>
+
+  <section class="view" id="v-rules" aria-label="Conditions, pillars, obligations and what breaks the prayer">
+    <p class="lead">The lists below follow the Hanbali school, since it is the most detailed and widely taught, with the main differences noted.</p>
+    <div class="grid2">
+      <div class="card"><h2>Conditions of prayer (9)</h2><ol>
+        <li>Being Muslim</li><li>Sanity</li><li>Being old enough to understand (about 7)</li><li>Purity from hadath (wudu, or ghusl)</li><li>No impurity (najasah) on the body, clothes or place</li><li>Covering the 'awrah</li><li>The prayer time has started</li><li>Facing the qiblah</li><li>Intention (niyyah)</li></ol></div>
+      <div class="card"><h2>Pillars of prayer (14)</h2><ol>
+        <li>Standing in obligatory prayers, if able</li><li>Opening takbir (takbirat al-ihram)</li><li>Reciting al-Fatiha</li><li>Bowing (ruku)</li><li>Rising from ruku</li><li>Standing straight after ruku</li><li>Prostrating (sujud) on the seven body parts</li><li>Rising from sujud</li><li>Sitting between the two sujuds</li><li>Calmness (tuma'ninah) in every pillar</li><li>The final tashahhud</li><li>Sitting for the final tashahhud and the salams</li><li>Salam</li><li>Doing the pillars in order</li></ol>
+        <p class="note"><b>Ruling:</b> Leaving one on purpose breaks the prayer. If you forget one, you must go back and do it; the sahw prostrations alone are not enough.</p></div>
+      <div class="card"><h2>Obligations of prayer (8)</h2><ol>
+        <li>Saying Allahu Akbar when moving between positions</li><li>Saying “Sami'allahu liman hamidah” (imam and person praying alone)</li><li>Saying “Rabbana wa lakal-hamd”</li><li>“Subhana Rabbiyal-'Azim” once in ruku</li><li>“Subhana Rabbiyal-A'la” once in sujud</li><li>“Rabbighfir li” between the two sujuds</li><li>The first tashahhud</li><li>Sitting for the first tashahhud</li></ol>
+        <p class="note"><b>Ruling:</b> Leaving one on purpose breaks the prayer; if forgotten, the sahw prostrations fix it. Most scholars (Malikis and Shafi'is) call these sunnah, except the first tashahhud, which they also fix with sahw prostrations.</p></div>
+      <div class="card"><h2>What breaks the prayer</h2><ol>
+        <li>Leaving a pillar or condition on purpose, or forgetting it and not making it up</li><li>Talking on purpose, for something not related to the prayer</li><li>Eating or drinking</li><li>Laughing out loud</li><li>Losing wudu</li><li>Uncovering the 'awrah on purpose</li><li>A lot of continuous movement without need</li><li>Turning the whole body away from the qiblah</li><li>Adding an extra ruku or sujud on purpose</li><li>Moving to a pillar before the imam on purpose</li></ol>
+        <p class="ev">“Nothing of people's normal speech is fit for this prayer.” Muslim (537).</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="part" style="margin-top:0">Calmness (tuma'ninah): the most common mistake</h3>
+      <p style="margin:0">The Prophet ﷺ said to a man who prayed badly: “Go back and pray, for you have not prayed.” Then he taught him: “Then bow until you are calm in ruku, then rise until you stand straight, then prostrate until you are calm in sujud.” al-Bukhari (757), Muslim (397). Calmness means every part of your body settles in place before you move on.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Hadith numbers: al-Bukhari as in Fath al-Bari, Muslim as numbered by Muhammad Fu'ad 'Abd al-Baqi, and Abu Dawud, at-Tirmidhi and Ibn Majah in the common numbering. This guide is for learning and is not a fatwa; for your own situation, ask trusted scholars.</p>
+  </div>
+</footer>
+
+<script>try{localStorage.setItem("salahLang","en")}catch(e){}</script>
+<script>
+/* 2D side-view prayer figure. Math coords: x forward (qibla, screen right), y up.
+   Angle convention for every segment: 0 = pointing down, 90 = forward, 180 = up, -90 = backward. */
+(function(root){
+"use strict";
+var L={torso:108,neck:33,ua:64,fa:56,hand:34,thigh:94,shin:90,foot:26,toe:13};
+var C={
+  robe:"#a7bccf",robeFar:"#8aa1b6",robeLine:"#33465b",fold:"#7f97ad",
+  skin:"#e9b892",skinFar:"#d6a17b",skinLine:"#9a5d3c",
+  beard:"#3b2b21",hair:"#3a2c23",cap:"#fbfaf5",capLine:"#7c8894",capDot:"#d9dde2",
+  eye:"#2a211b",lip:"#b8735a"
+};
+var OW=3; /* outline width */
+function rad(a){return a*Math.PI/180;}
+function dir(a){var r=rad(a);return [Math.sin(r),-Math.cos(r)];}
+function add(p,a,l){var d=dir(a);return [p[0]+d[0]*l,p[1]+d[1]*l];}
+function ang(v){return Math.atan2(v[0],-v[1])*180/Math.PI;}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1]];}
+function len(v){return Math.hypot(v[0],v[1]);}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+
+/* Forward kinematics from hip at origin. p = pose (absolute angles). */
+function fk(p){
+  var J={};J.hip=[0,0];
+  J.sh=add(J.hip,p.torso,L.torso);            /* shoulder line, top of torso */
+  J.sa=add(J.hip,p.torso,L.torso-10);         /* arm socket */
+  J.chest=add(J.hip,p.torso,L.torso*0.62);
+  J.head=add(J.sh,p.neckA==null?p.hd:p.neckA,L.neck*0.45);
+  J.head=add(J.head,p.hd,L.neck*0.55);
+  J.butt=add(J.hip,p.torso-205,11);
+  ["R","Lf"].forEach(function(s){
+    var g=p[s];
+    var k=add(J.hip,g.th,L.thigh),a=add(k,g.sh,L.shin),b=add(a,g.ft,L.foot),t=add(b,g.to,L.toe);
+    J[s+"knee"]=k;J[s+"ank"]=a;J[s+"ball"]=b;J[s+"tip"]=t;J[s+"heel"]=add(a,g.ft-105,9);
+    J[s+"hem"]=add(k,g.sh,L.shin*0.9);
+    if(g.fx){["ank","ball","tip","heel"].forEach(function(n){J[s+n]=[J[s+n][0]+g.fx,J[s+n][1]];});}
+    if(g.ax!=null){a=[g.ax,g.ay];b=add(a,g.ft,L.foot);t=add(b,g.to,L.toe);J[s+"ank"]=a;J[s+"ball"]=b;J[s+"tip"]=t;J[s+"heel"]=add(a,g.ft-105,9);}
+    var A=p["A"+s];
+    var ua=L.ua*(A.us||1),fa=L.fa*(A.fs||1);
+    var e=add(J.sa,A.ua,ua),w=add(e,A.fa,fa),f=add(w,A.hd,L.hand*(A.hs||1));
+    J[s+"elb"]=e;J[s+"wri"]=w;J[s+"fin"]=f;
+  });
+  /* head contact points */
+  J.fore=add(J.head,p.hd-50,21);J.nose=add(J.head,p.hd-92,24);
+  return J;
+}
+/* 2-bone IK: returns {ua,fa} angles; bend=+1 elbow on one side, -1 other */
+function ik(sa,target,bend,us,fs){
+  var a1=L.ua*(us||1),a2=L.fa*(fs||1),v=sub(target,sa),d=Math.max(1e-3,Math.min(a1+a2-0.01,len(v)));
+  var base=ang(v),al=Math.acos(Math.max(-1,Math.min(1,(a1*a1+d*d-a2*a2)/(2*a1*d))))*180/Math.PI;
+  var ua=base+bend*al,e=add(sa,ua,a1),w=add(sa,base,d);
+  return {ua:ua,fa:ang(sub(w,e))};
+}
+/* Place pose: ground the lowest contact on y=0 and keep the near toe tip at x=0 */
+function place(p){
+  var J=fk(p),cs=[["Rtip",3],["Rball",7],["Rheel",6],["Lftip",3],["Lfball",7],["Lfheel",6],["Rknee",15],["Lfknee",15],["butt",12],["fore",3],["nose",3]];
+  var m=Infinity;cs.forEach(function(c){var y=J[c[0]][1]-c[1];if(y<m)m=y;});
+  var dx=-J.Rtip[0],dy=-m,out={};
+  Object.keys(J).forEach(function(k){out[k]=[J[k][0]+dx,J[k][1]+dy];});
+  return out;
+}
+
+/* ---------- drawing helpers (emit screen coords: y flipped) ---------- */
+function S(p){return (p[0]).toFixed(1)+","+(-p[1]).toFixed(1);}
+function pl(pts){return "M"+pts.map(S).join("L");}
+function smooth(pts,closed){
+  var n=pts.length,d="M"+S(pts[0]);
+  var g=function(i){return closed?pts[(i+n)%n]:pts[Math.max(0,Math.min(n-1,i))];};
+  var last=closed?n:n-1;
+  for(var i=0;i<last;i++){
+    var p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+    var c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+="C"+S(c1)+" "+S(c2)+" "+S(p2);
+  }
+  return d+(closed?"Z":"");
+}
+function stroke(d,col,w,extra){return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(extra||"")+'/>';}
+function fill(d,col,line,w){return '<path d="'+d+'" fill="'+col+'"'+(line?' stroke="'+line+'" stroke-width="'+(w||OW)+'" stroke-linejoin="round"':'')+'/>';}
+/* group of thick strokes + polygons that merge into one outlined silhouette */
+function blob(parts,col,line){
+  var o="",f="";
+  parts.forEach(function(q){
+    if(q.poly){o+=fill(pl(q.poly)+"Z",line,line,OW*2);f+=fill(pl(q.poly)+"Z",col,col,1);}
+    else{o+=stroke(q.d,line,q.w+OW*2);f+=stroke(q.d,col,q.w);}
+  });
+  return o+f;
+}
+function hull(P){
+  P=P.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});
+  var cr=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);},lo=[],up=[];
+  P.forEach(function(p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);});
+  P.slice().reverse().forEach(function(p){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);});
+  return lo.slice(0,-1).concat(up.slice(0,-1));
+}
+function perp(a,b,r){var v=sub(b,a),l=len(v)||1;return [-v[1]/l*r,v[0]/l*r];}
+function off(p,o,s){return [p[0]+o[0]*s,p[1]+o[1]*s];}
+
+/* local -> world for a frame at origin o with "up" angle a (segment angle), x local = side */
+function frame(o,a,sx,k){var u=dir(a),v=[u[1],-u[0]];sx=sx||1;k=k||1;return function(q){return [o[0]+(u[0]*q[1]+v[0]*q[0]*sx)*k,o[1]+(u[1]*q[1]+v[1]*q[0]*sx)*k];};}
+
+/* ---------- hand ---------- */
+/* Side views. Local coords: y runs from wrist (0) to fingertips (~35); for a hand pointing down, +x is backward.
+   hang  = arm hanging, back of hand toward camera, thumb in front
+   edge  = palm facing the qibla, fingers up (takbir); seen from the little-finger edge
+   flat  = palm down on floor or thigh, fingers forward
+   knee  = palm cupping the kneecap, fingers curling over it
+   fold  = right hand laid on the left wrist at the chest, fingers pointing across the body
+   point = tashahhud: fingers curled, index extended along the thigh */
+var HAND={
+  hang:{o:[[6,0],[7.5,8],[8,16],[7,24],[5.5,31],[2.5,35],[-1,35.5],[-4.5,33],[-6.5,26],[-7.5,16],[-7,6],[-6,0]],
+        th:[[-6.5,4],[-11,9],[-12.5,16],[-11,21],[-8.5,20],[-7.5,13]],
+        ln:[[[-3,21],[-3,32]],[[0.6,21],[0.6,33.5]],[[4,21],[4,31]]]},
+  edge:{o:[[-4.5,0],[-5,7],[-6.2,13],[-5.5,21],[-5,27],[-3.5,32.5],[-0.5,35],[2.5,34],[4,28.5],[4.6,18],[4.6,8],[4,0]],
+        th:[[4,5],[8.2,9.5],[8.8,15],[6.2,16.2],[4.4,12]],
+        ln:[[[1.6,14],[4.4,14]],[[0.4,25.5],[3.8,26.5]]]},
+  flat:{o:[[-4.5,0],[-5,7],[-6,13],[-5.4,21],[-4.6,27],[-3.2,32.5],[-0.3,35],[2.6,34.6],[4,30],[4.4,18],[4.4,8],[4,0]],
+        ln:[[[-1.5,27],[-1,33.5]],[[1.4,27],[1.8,33.8]]]},
+  knee:{o:[[-4.5,0],[-5.5,8],[-6,16],[-5.5,24],[-3.5,30],[0,33.5],[4,34.5],[6,32.5],[4.6,28.5],[4.4,20],[4.4,9],[4,0]],
+        ln:[[[0.6,24],[2.8,30.5]],[[-1.8,25],[0.6,31.5]]]},
+  fold:{o:[[-6.5,0],[-7.5,6],[-7,12],[-4,15.8],[0,16.4],[4,15.8],[7,12],[7.5,6],[6.5,0]],
+        ln:[[[-3.2,8.5],[-3.2,15]],[[0,8.5],[0,16]],[[3.2,8.5],[3.2,15]]]},
+  point:{o:[[-5,0],[-6.5,7],[-6,14],[-3,18],[2,19.5],[6.5,17],[8.5,11],[8,4],[5,0]],
+        ix:[[-5.4,12],[-5.6,24],[-5,33],[-3.1,36.4],[-0.9,35.4],[-0.6,24],[-0.8,13]],
+        ln:[[[1.5,7],[7.6,8.4]],[[1.8,11.5],[7.8,13]]]}
+};
+function hand(w,a,state,col,thumb,scale){
+  var sh=HAND[state]||HAND.hang,s=scale||1,T=frame(w,a,thumb||1),h="";
+  var q=function(pts){return pts.map(function(p){return T([p[0]*s,p[1]*s]);});};
+  if(sh.th&&state==="hang")h+=fill(smooth(q(sh.th),true),col,C.skinLine,2.2);
+  h+=fill(smooth(q(sh.o),true),col,C.skinLine,2.6);
+  if(sh.ix)h+=fill(smooth(q(sh.ix),true),col,C.skinLine,2.4);
+  if(sh.th&&state!=="hang")h+=fill(smooth(q(sh.th),true),col,C.skinLine,2);
+  (sh.ln||[]).forEach(function(l){h+=stroke(pl(q(l)),C.skinLine,1.2,' opacity=".6"');});
+  return h;
+}
+
+/* ---------- head ---------- */
+var HK=1.12;
+function headProfile(c,a,sx){
+  var T=frame(c,a,sx,HK),q=function(pts){return pts.map(T);},h="";
+  /* hair band at the back, under the cap */
+  h+=fill(smooth(q([[-20,1],[-21,9],[-15,13],[-6,12],[-10,4],[-14,-6],[-19,-7]]),true),C.hair,C.hair,1);
+  var face=q([[-19,-6],[-20,4],[-17,14],[-8,20],[4,21],[13,17],[18,9],[19.5,3],[21,-1],[25,-6.5],[21.5,-9.5],[22,-12],[21,-14.5],[19.5,-17],[16.5,-20.5],[11,-22.5],[4,-20],[-4,-15.5],[-12,-12]]);
+  h+=fill(smooth(face,true),C.skin,C.skinLine);
+  h+=stroke(smooth(q([[19,-11.8],[21.6,-12.2]]),false),C.lip,1.7);
+  h+=stroke(smooth(q([[-2,-9],[3,-15],[10,-19]]),false),C.skinLine,1.1,' opacity=".35"');
+  /* ear */
+  h+=fill(smooth(q([[-3,4],[-6,2],[-6.5,-4],[-3.5,-7],[-1,-4],[-1,2]]),true),C.skin,C.skinLine,2);
+  /* eye and brow */
+  h+=fill(smooth(q([[9.5,3.8],[12.5,6],[16,4.4],[13,2.4]]),true),"#fffaf3",null);
+  var e=T([13.6,4.1]);h+='<circle cx="'+e[0].toFixed(1)+'" cy="'+(-e[1]).toFixed(1)+'" r="1.7" fill="'+C.eye+'"/>';
+  h+=stroke(smooth(q([[9.3,4.5],[12.5,6.6],[16.2,4.6]]),false),C.skinLine,1.3);
+  h+=stroke(pl(q([[8.5,9],[13,10.3],[17,9.2]])),C.hair,2.4);
+  h+='<ellipse cx="'+T([11,-4])[0].toFixed(1)+'" cy="'+(-T([11,-4])[1]).toFixed(1)+'" rx="4" ry="2.6" fill="#e58f78" opacity=".28"/>';
+  /* kufi */
+  var cap=[];for(var i=0;i<=16;i++){var t=rad(158-i*(122/16));cap.push([Math.cos(t)*22.6,Math.sin(t)*22.6+1]);}
+  cap.push([16,10]);cap.push([2,12.5]);cap.push([-12,11.5]);cap.push([-21,8]);
+  h+=fill(smooth(q(cap),true),C.cap,C.capLine,2.4);
+  h+=stroke(pl(q([[-20.5,10.5],[-10,13.6],[3,14.6],[15.5,12.4]])),C.capLine,1.4,' opacity=".7"');
+  for(var r=0;r<3;r++)for(var k=0;k<5;k++){var pp=T([-14+k*7+(r%2)*3,15.5+r*2.4]);h+='<circle cx="'+pp[0].toFixed(1)+'" cy="'+(-pp[1]).toFixed(1)+'" r=".9" fill="'+C.capDot+'"/>';}
+  return h;
+}
+function headFront(c,a,sx){
+  var T=frame(c,a,sx,HK),q=function(pts){return pts.map(T);},h="";
+  h+=fill(smooth(q([[-16,-2],[-18,6],[-15,14],[0,18],[15,14],[18,6],[16,-2]]),true),C.hair,C.hair,1);
+  [-1,1].forEach(function(s){h+=fill(smooth(q([[s*16,4],[s*21,3],[s*21,-5],[s*16,-6]]),true),C.skin,C.skinLine,2);});
+  h+=fill(smooth(q([[-17,6],[-16.5,-6],[-12,-17],[-5,-22],[0,-23],[5,-22],[12,-17],[16.5,-6],[17,6],[13,15],[0,18],[-13,15]]),true),C.skin,C.skinLine);
+  h+=stroke(smooth(q([[-5,-12.5],[0,-13.6],[5,-12.5]]),false),C.lip,1.7);
+  h+=stroke(pl(q([[0,3],[-1.5,-4],[1.5,-4.5]])),C.skinLine,1.4,' opacity=".7"');
+  [-1,1].forEach(function(s){var e=T([s*7,3]);h+='<circle cx="'+e[0].toFixed(1)+'" cy="'+(-e[1]).toFixed(1)+'" r="1.9" fill="'+C.eye+'"/>';h+=stroke(pl(q([[s*3.5,8],[s*7.5,9],[s*11,8]])),C.hair,2.2);});
+  var cap=[];for(var i=0;i<=16;i++){var t=rad(170-i*(160/16));cap.push([Math.cos(t)*19.5,Math.sin(t)*17+6]);}
+  cap.push([14,10]);cap.push([0,11.5]);cap.push([-14,10]);
+  h+=fill(smooth(q(cap),true),C.cap,C.capLine,2.4);
+  h+=stroke(pl(q([[-18,10.5],[0,13],[18,10.5]])),C.capLine,1.4,' opacity=".7"');
+  return h;
+}
+function headBack(c,a,sx){
+  var T=frame(c,a,sx,HK),q=function(pts){return pts.map(T);},h="";
+  [-1,1].forEach(function(s){h+=fill(smooth(q([[s*16,4],[s*21,3],[s*21,-5],[s*16,-6]]),true),C.skin,C.skinLine,2);});
+  h+=fill(smooth(q([[-17,6],[-16,-8],[-9,-18],[0,-20],[9,-18],[16,-8],[17,6],[12,15],[0,18],[-12,15]]),true),C.skin,C.skinLine);
+  h+=fill(smooth(q([[-16.5,9],[-16,3],[-11,-1],[0,-2.5],[11,-1],[16,3],[16.5,9],[10,13],[-10,13]]),true),"#5a4636",null,1);
+  var cap=[];for(var i=0;i<=16;i++){var t=rad(170-i*(160/16));cap.push([Math.cos(t)*19.5,Math.sin(t)*17+6]);}
+  cap.push([14,10]);cap.push([0,11.5]);cap.push([-14,10]);
+  h+=fill(smooth(q(cap),true),C.cap,C.capLine,2.4);
+  return h;
+}
+function head(J,p){
+  var t=p.turn||0,c=J.head,a=p.hd,at=Math.abs(t);
+  /* turning: cross-fade profile and front/back views instead of squashing one flat */
+  if(at<0.02)return headProfile(c,a,1);
+  var other=t>0?headFront:headBack,po=Math.max(0,Math.min(1,(0.55-at)/0.12)),fo=Math.max(0,Math.min(1,(at-0.45)/0.12)),h="";
+  if(po>0)h+='<g opacity="'+po.toFixed(2)+'">'+headProfile(c,a,1-0.25*at)+'</g>';
+  if(fo>0)h+='<g opacity="'+fo.toFixed(2)+'">'+other(c,a,0.8+0.2*at)+'</g>';
+  return h;
+}
+
+/* ---------- shapes ---------- */
+/* tapered capsule from a (radius r1) to b (radius r2) as a polygon */
+function capsule(a,b,r1,r2){
+  var v=sub(b,a),l=len(v)||1,u=[v[0]/l,v[1]/l],n=[-u[1],u[0]],pts=[],i,t;
+  for(i=0;i<=8;i++){t=-Math.PI/2+Math.PI*i/8;pts.push([b[0]+(u[0]*Math.cos(t)+n[0]*Math.sin(t))*r2,b[1]+(u[1]*Math.cos(t)+n[1]*Math.sin(t))*r2]);}
+  for(i=0;i<=8;i++){t=Math.PI/2+Math.PI*i/8;pts.push([a[0]+(u[0]*Math.cos(t)+n[0]*Math.sin(t))*r1,a[1]+(u[1]*Math.cos(t)+n[1]*Math.sin(t))*r1]);}
+  return pts;
+}
+function blob2(parts,col,line,shade){
+  var o="",f="",d=parts.map(function(q){return q.poly?smooth(q.poly,true):smooth(q,true);});
+  d.forEach(function(x){o+=fill(x,line,line,OW*2);});
+  d.forEach(function(x){f+=fill(x,col,col,0.6);});
+  return o+f+(shade||"");
+}
+/* ---------- feet ---------- */
+function foot(J,s,col){
+  var A=J[s+"ank"],B=J[s+"ball"],T=J[s+"tip"],H=J[s+"heel"];
+  var parts=[capsule(H,B,6,5.2),capsule(A,B,6.5,5),capsule(B,T,4.6,3.6),capsule(A,H,6,5.6)];
+  var h=blob2(parts,col,C.skinLine);
+  var o=perp(B,T,3.2);[-1,0,1].forEach(function(i){var m=lerp(B,T,.55);h+=stroke(pl([off(m,o,i*.8),off(T,o,i*.7)]),C.skinLine,0.9,' opacity=".45"');});
+  return h;
+}
+/* ---------- arm (sleeve + hand) ---------- */
+function arm(J,p,s,robe,skin){
+  var A=p["A"+s],h="";
+  var E=J[s+"elb"],W=J[s+"wri"],cuff=lerp(E,W,0.88);
+  h+=blob2([capsule(J.sa,E,12.5,10.5),capsule(E,cuff,10.5,10)],robe,C.robeLine);
+  var o=perp(E,cuff,10.5);h+=stroke(pl([off(cuff,o,1),off(cuff,o,-1)]),C.robeLine,1.6,' opacity=".55"');
+  h+=stroke(pl([off(lerp(J.sa,E,.15),perp(J.sa,E,6),1),off(lerp(J.sa,E,.85),perp(J.sa,E,6),1)]),"#ffffff",2,' opacity=".18"');
+  h+=hand(W,A.hd,A.st||"hang",skin,1,A.hs);
+  return h;
+}
+/* ---------- robe body ---------- */
+function torsoPoly(J,p){
+  var H=J.hip,Sh=J.sh,pts=[],prof=[[0,25,24],[0.3,23,22],[0.62,22.5,24.5],[0.86,21,22],[1,15,16]];
+  var u=dir(p.torso),n=[u[1],-u[0]];/* n: toward back */
+  var back=[],front=[];
+  prof.forEach(function(q){var c=add(H,p.torso,L.torso*q[0]);back.push([c[0]+n[0]*q[1],c[1]+n[1]*q[1]]);front.push([c[0]-n[0]*q[2],c[1]-n[1]*q[2]]);});
+  return back.concat(front.reverse());
+}
+function body(J,p,col){
+  var parts=[{poly:torsoPoly(J,p)}];
+  parts.push({poly:capsule(J.hip,J.butt,18,12)});
+  ["Lf","R"].forEach(function(s){parts.push({poly:capsule(J.hip,J[s+"knee"],19,15)});parts.push({poly:capsule(J[s+"knee"],J[s+"hem"],15,15)});});
+  var pts=[J.butt,J.hip];
+  ["Lf","R"].forEach(function(s){
+    var k=J[s+"knee"],m=J[s+"hem"],o=perp(k,m,14);
+    var fl=Math.abs(J[s+"knee"][1]-J[s+"hem"][1])>60?2.3:1.5;pts.push(off(k,o,1.1),off(k,o,-1.1),off(m,o,fl),off(m,o,-fl));
+    var o2=perp(J.hip,k,17);pts.push(off(lerp(J.hip,k,.5),o2,1),off(lerp(J.hip,k,.5),o2,-1));
+  });
+  parts.push({poly:hull(pts)});
+  var o="",f="";
+  parts.forEach(function(q){var d=q.poly.length>12&&q!==parts[parts.length-1]?smooth(q.poly,true):pl(q.poly)+"Z";o+=fill(d,C.robeLine,C.robeLine,OW*2);f+=fill(d,col,col,0.6);});
+  var h=o+f;
+  /* soft shading on the back edge and the lap */
+  var u=dir(p.torso),n=[u[1],-u[0]];
+  var b1=add(J.hip,p.torso,8),b2=add(J.hip,p.torso,L.torso*0.9);
+  h+=stroke(pl([[b1[0]+n[0]*17,b1[1]+n[1]*17],[b2[0]+n[0]*15,b2[1]+n[1]*15]]),C.robeFar,5,' opacity=".28"');
+  /* collar, front placket, hem line */
+  var c1=add(J.sh,p.torso-90,9),c2=add(J.sh,p.torso+90,9);
+  h+=stroke(smooth([c1,add(J.sh,p.torso+180,3),c2],false),C.robeLine,2.2,' opacity=".75"');
+  var pk=add(J.sh,p.torso-90,15);
+  h+=stroke(pl([add(pk,p.torso+180,4),add(pk,p.torso+180,40)]),C.robeLine,1.4,' opacity=".45"');
+  ["R"].forEach(function(s){var k=J[s+"knee"],mid=lerp(J.hip,k,.55),q=perp(J.hip,k,8);
+    h+=stroke(smooth([off(lerp(J.hip,k,.2),q,1),off(mid,q,1.4),off(lerp(J.hip,k,.92),q,1)],false),C.fold,2,' opacity=".7"');
+    var m=J[s+"hem"],kk=J[s+"knee"],q2=perp(kk,m,14);
+    h+=stroke(pl([off(lerp(kk,m,.55),q2,-.4),off(lerp(kk,m,.95),q2,-.9)]),C.fold,1.6,' opacity=".6"');});
+  return h;
+}
+function shadow(J){
+  var xs=["Rtip","Rheel","Lftip","Rknee","Lfknee","butt","fore","Rfin","Lffin"].map(function(k){return J[k];}).filter(function(q){return q[1]<30;}).map(function(q){return q[0];});
+  if(!xs.length)return "";
+  var a=Math.min.apply(null,xs)-14,b=Math.max.apply(null,xs)+14;
+  return '<ellipse cx="'+((a+b)/2).toFixed(1)+'" cy="2" rx="'+((b-a)/2).toFixed(1)+'" ry="6" fill="#5b4a35" opacity=".18"/>';
+}
+/* ---------- full figure ---------- */
+function figure(p){
+  var J=place(p),h="";
+  h+=shadow(J);
+  h+=arm(J,p,"Lf",C.robeFar,C.skinFar);
+  if(!p.leftFootFront)h+=foot(J,"Lf",C.skinFar);
+  h+=blob2([capsule(add(J.sh,p.torso+180,4),J.head,9,8.5)],C.skin,C.skinLine);
+  h+=body(J,p,C.robe);
+  h+=foot(J,"R",C.skin);
+  if(p.leftFootFront)h+=foot(J,"Lf",C.skin);
+  h+=head(J,p);
+  h+=arm(J,p,"R",C.robe,C.skin);
+  return {svg:h,J:J};
+}
+/* ---------- scene: wall, qibla niche, carpet ---------- */
+function scene(x0,w,top,floorH){
+  var g="";
+  g+='<defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#ece2d0"/></linearGradient>'+
+     '<linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb790"/><stop offset="1" stop-color="#bfa67c"/></linearGradient></defs>';
+  g+='<rect x="'+x0+'" y="'+(-top)+'" width="'+w+'" height="'+top+'" fill="url(#sw)"/>';
+  var mx=arguments[4]!=null?arguments[4]:x0+w-46;
+  g+='<path d="M'+(mx-30)+',0 L'+(mx-30)+',-150 Q'+(mx-30)+',-196 '+mx+',-214 Q'+(mx+30)+',-196 '+(mx+30)+',-150 L'+(mx+30)+',0Z" fill="#e6d8bf" stroke="#cdb995" stroke-width="2"/>';
+  g+='<path d="M'+(mx-20)+',0 L'+(mx-20)+',-146 Q'+(mx-20)+',-180 '+mx+',-194 Q'+(mx+20)+',-180 '+(mx+20)+',-146 L'+(mx+20)+',0Z" fill="#ddcca9"/>';
+  g+='<rect x="'+x0+'" y="-6" width="'+w+'" height="6" fill="#e2d4bb"/>';
+  g+='<rect x="'+x0+'" y="0" width="'+w+'" height="'+floorH+'" fill="url(#sf)"/>';
+  for(var i=0;i<4;i++)g+='<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+(6+i*9)+'" y2="'+(6+i*9)+'" stroke="#b49a70" stroke-width="1" opacity=".35"/>';
+  return g;
+}
+var api={scene:scene,L:L,C:C,fk:fk,ik:ik,place:place,figure:figure,dir:dir,add:add,ang:ang,sub:sub,len:len,lerp:lerp};
+if(typeof module!=="undefined")module.exports=api;else root.SalahRig=api;
+})(window);
+
+/* Key postures. Each arm is placed by an explicit elbow (E) and wrist (W) in the hip frame, i.e. its
+   side-view projection; us/fs carry the resulting foreshortened segment lengths. */
+(function(root){
+"use strict";
+var R=root.SalahRig||require("./rig.js");
+var L=R.L;
+function leg(th,sh,ft,to){return {th:th,sh:sh,ft:ft,to:to};}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function addv(a,b){return [a[0]+b[0],a[1]+b[1]];}
+function rot(v,t){var f=R.dir(t-90),u=R.dir(t);return [f[0]*v[0]+u[0]*v[1],f[1]*v[0]+u[1]*v[1]];}
+function arm0(){return {ua:0,fa:0,hd:0,us:1,fs:1,hs:1,st:"hang",plant:0};}
+/* set arm s of pose p from elbow E and wrist W (hip frame), hand angle hd, hand state st */
+function setEW(p,s,E,W,hd,st,extra){
+  var J=R.fk(p),A=p["A"+s]=p["A"+s]||arm0();
+  var ue=R.sub(E,J.sa),fw=R.sub(W,E);
+  A.ua=R.ang(ue);A.us=R.len(ue)/L.ua;A.fa=R.ang(fw);A.fs=R.len(fw)/L.fa;A.hd=hd;A.st=st;
+  for(var k in extra||{})A[k]=extra[k];
+}
+/* lowest leg/body contact in the hip frame */
+function floorY(p){
+  var J=R.fk(p),cs=[["Rtip",3],["Rball",7],["Rheel",6],["Rknee",15],["Lfknee",15],["butt",12]];
+  var m=Infinity;cs.forEach(function(c){m=Math.min(m,J[c[0]][1]-c[1]);});return m;
+}
+function body(torso,hd,R_,Lf){return {torso:torso,hd:hd,R:R_,Lf:Lf,AR:arm0(),ALf:arm0()};}
+/* both arms hanging relaxed beside the body */
+function hang(p){
+  var J=R.fk(p);
+  var Er=addv(J.sa,rot([-3,-60],p.torso)),Wr=addv(Er,rot([6,-53],p.torso));
+  setEW(p,"R",Er,Wr,p.torso-176,"hang");
+  setEW(p,"Lf",addv(Er,[2,0]),addv(Wr,[2,0]),p.torso-176,"hang");
+}
+/* copy arms of src into p, keeping their pose relative to the torso */
+function armsLike(p,src){
+  var Js=R.fk(src),J=R.fk(p);
+  ["R","Lf"].forEach(function(s){
+    var d=src.torso,t=p.torso,A=src["A"+s];
+    var El=R.sub(Js[s+"elb"],Js.sa),Wl=R.sub(Js[s+"wri"],Js.sa);
+    var back=function(v){var f=R.dir(d-90),u=R.dir(d);return [v[0]*f[0]+v[1]*f[1],v[0]*u[0]+v[1]*u[1]];};
+    setEW(p,s,addv(J.sa,rot(back(El),t)),addv(J.sa,rot(back(Wl),t)),A.hd-d+t,A.st);
+  });
+}
+
+var STAND_LEG=leg(1,0,62,90);
+var P={};
+P.stand=body(180,170,STAND_LEG,STAND_LEG);hang(P.stand);
+
+/* takbir: wrists at shoulder height beside the ears, fingers up, palms toward the qibla.
+   The upper arm swings out to the side, so in side view it is short. */
+P.takbir=body(180,172,STAND_LEG,STAND_LEG);
+(function(p){var J=R.fk(p);
+  var W=[J.head[0]-11,J.sh[1]-3],E=[J.sa[0]+11,J.sa[1]-31];
+  setEW(p,"R",E,W,178,"edge");setEW(p,"Lf",[E[0]+2,E[1]],[W[0]+3,W[1]],178,"edge");})(P.takbir);
+
+/* fold: right hand on the left wrist, on the chest; forearms run across the body, so they look short */
+P.fold=body(180,170,STAND_LEG,STAND_LEG);
+(function(p){var J=R.fk(p);
+  setEW(p,"Lf",[-4,50],[12,62],78,"fold");
+  setEW(p,"R",[-7,52],[11,65],76,"fold");})(P.fold);
+
+/* ruku: back flat, arms straight, palms over the kneecaps */
+P.ruku=body(90,90,leg(-3,0,62,90),leg(-3,0,62,90));
+(function(p){var J=R.fk(p);
+  ["R","Lf"].forEach(function(s,i){var K=J[s+"knee"],W=[K[0]+17+i*2,K[1]+19];
+    setEW(p,s,R.lerp(J.sa,W,.52).map(function(v,j){return v+(j?3:-2);}),W,-9,"knee");});})(P.ruku);
+P.rukuMid=body(135,128,leg(-2,0,62,90),leg(-2,0,62,90));
+(function(p){var J=R.fk(p);
+  ["R","Lf"].forEach(function(s,i){var K=J[s+"knee"],W=[K[0]+18+i*2,K[1]+40];
+    setEW(p,s,R.lerp(J.sa,W,.5).map(function(v,j){return v+(j?2:-6);}),W,-6,"knee");});})(P.rukuMid);
+/* rising from ruku with the hands raised as in takbir */
+P.rise=body(135,135,leg(-2,0,62,90),leg(-2,0,62,90));armsLike(P.rise,P.takbir);
+
+/* sujud: forehead and nose on the floor, palms flat beside the head, elbows raised, forearms off the floor */
+var SUJ_LEG=leg(0,-102,2,92);
+P.sujud=(function(){
+  var p=body(62,72,SUJ_LEG,SUJ_LEG),lo=20,hi=110;
+  for(var i=0;i<40;i++){var mid=(lo+hi)/2;p.torso=mid;var J=R.fk(p);if(J.fore[1]>floorY(p)+1)hi=mid;else lo=mid;}
+  var J=R.fk(p),fy=floorY(p);
+  ["R","Lf"].forEach(function(s,i){
+    var W=[J.sa[0]-22-i*2,fy+4.2],E=[W[0]-8,fy+31];
+    setEW(p,s,E,W,90,"flat",{plant:1});});
+  return p;})();
+
+/* sitting between the prostrations (iftirash): sit on the left foot, right foot upright, hands flat on the thighs */
+function onThigh(p,s,frac,lift){var J=R.fk(p),k=J[s+"knee"],th=p[s].th,n=R.dir(th+90);
+  var c=R.lerp(J.hip,k,frac);return [c[0]+n[0]*lift,c[1]+n[1]*lift];}
+function sitArms(p,pointR){
+  var J=R.fk(p);
+  var Wr=onThigh(p,"R",.42,17),Wl=onThigh(p,"Lf",.4,16);
+  setEW(p,"R",[J.sa[0]+7,J.sa[1]-52],Wr,pointR?p.R.th+8:p.R.th+2,pointR?"point":"flat");
+  setEW(p,"Lf",[J.sa[0]+8,J.sa[1]-52],Wl,p.Lf.th+2,"flat");
+}
+var SIT_R=leg(76,-100,6,92);SIT_R.fx=-12;var SIT_L=leg(78,-90,-88,-90);
+P.sit=body(180,172,SIT_R,SIT_L);sitArms(P.sit,false);
+P.tash=body(180,172,SIT_R,SIT_L);sitArms(P.tash,true);
+
+/* tawarruk: seat on the floor, left foot out under the right shin */
+var TW_R=leg(84,-102,4,92),TW_L=leg(88,-93,-95,-95);TW_R.fx=-12;TW_L.fx=34;
+(function(){var p=body(180,172,TW_R,TW_L),J=R.fk(p),fy=floorY(p);TW_L.ax=J.Rank[0]+20;TW_L.ay=fy+6;TW_L.ft=88;TW_L.to=90;})();
+P.tawar=body(180,172,TW_R,TW_L);P.tawar.leftFootFront=true;sitArms(P.tawar,false);
+P.tawarP=body(180,172,TW_R,TW_L);P.tawarP.leftFootFront=true;sitArms(P.tawarP,true);
+P.salamR=clone(P.tawar);P.salamR.turn=1;P.salamR.hd=178;
+P.salamL=clone(P.tawar);P.salamL.turn=-1;P.salamL.hd=178;
+
+/* going down and coming up */
+P.crouch=body(128,120,leg(55,-35,62,90),leg(55,-35,62,90));
+(function(p){var J=R.fk(p);["R","Lf"].forEach(function(s,i){var K=J[s+"knee"],W=[K[0]+15-i*2,K[1]+18];
+  setEW(p,s,R.lerp(J.sa,W,.5).map(function(v,j){return v+(j?2:-6);}),W,-4,"knee");});})(P.crouch);
+P.kneel=body(172,165,leg(6,-102,2,92),leg(6,-102,2,92));hang(P.kneel);
+/* hands reach the floor at exactly the spot they keep in sujud (same legs, so same hip frame) */
+P.kneelHands=body(100,95,SUJ_LEG,SUJ_LEG);
+(function(p){var J=R.fk(p);
+  ["R","Lf"].forEach(function(s){var Js=R.fk(P.sujud),W=Js[s+"wri"],E=R.lerp(J.sa,W,.5).map(function(v,j){return v+(j?6:-8);});
+    setEW(p,s,E,W,90,"flat",{plant:1});});})(P.kneelHands);
+
+if(typeof module!=="undefined")module.exports=P;else root.SalahPoses=P;
+})(window);
+
+/* Close-up hand details shown beside the side-view figure. viewBox 0 0 120 120. */
+(function(root){
+"use strict";
+var SK="#e9b892",SKL="#9a5d3c",RB="#a7bccf",RBD="#8aa1b6",RBL="#33465b",CAP="#fbfaf5",CAPL="#7c8894",BRD="#3b2b21";
+function P(d,f,s,w){return '<path d="'+d+'" fill="'+(f||"none")+'"'+(s?' stroke="'+s+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round"':'')+'/>';}
+function L(d,w,o){return '<path d="'+d+'" fill="none" stroke="'+SKL+'" stroke-width="'+(w||1.1)+'" stroke-linecap="round" opacity="'+(o||.55)+'"/>';}
+/* transform helper: point (a,b) in a hand frame at x,y, rotated by deg, mirrored by t, scaled by sc */
+function fr(x,y,deg,t,sc){var r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return function(a,b){a*=t*sc;b*=sc;return (x+a*c-b*s).toFixed(1)+","+(y+a*s+b*c).toFixed(1);};}
+/* closed hand, palm or back toward the viewer, fingers along -y; thumb on side t; wrist at (0,0) */
+function hand(x,y,deg,t,sc,lines){
+  var q=fr(x,y,deg,t,sc||1);
+  var o="M"+q(-8,0)+" C"+q(-9,-10)+" "+q(-9.4,-22)+" "+q(-8.4,-30)+" C"+q(-7.6,-36.5)+" "+q(-3,-38)+" "+q(0,-38)+" C"+q(4,-38)+" "+q(8,-36)+" "+q(8.4,-29)+" C"+q(9,-20)+" "+q(9,-10)+" "+q(8.4,0)+" Z";
+  var th="M"+q(8,-6)+" C"+q(13,-10)+" "+q(15.5,-16)+" "+q(15,-21)+" C"+q(14.4,-24.5)+" "+q(11,-24)+" "+q(10,-20)+" L"+q(8.4,-15)+" Z";
+  var h=P(th,SK,SKL,2)+P(o,SK,SKL,2.2);
+  if(lines!==false)h+=L("M"+q(-2.8,-23)+" L"+q(-2.8,-35))+L("M"+q(2.6,-23)+" L"+q(2.6,-35.5));
+  return h;
+}
+function sleeve(x1,y1,x2,y2,w,col){var dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l*w/2,ny=dx/l*w/2;
+  return P("M"+(x1+nx).toFixed(1)+","+(y1+ny).toFixed(1)+" L"+(x2+nx).toFixed(1)+","+(y2+ny).toFixed(1)+" L"+(x2-nx).toFixed(1)+","+(y2-ny).toFixed(1)+" L"+(x1-nx).toFixed(1)+","+(y1-ny).toFixed(1)+" Z",col||RB,RBL,2.2);}
+var A={};
+
+/* takbir: front view; palms at the shoulders, fingertips at the tops of the ears, fingers together, palms forward */
+A.takbir={cap:"Palms level with the shoulders, or up to the earlobes; fingers straight and together",svg:
+  P("M8,120 C10,104 24,94 44,90 L76,90 C96,94 110,104 112,120 Z",RB,RBL,2.4)+
+  P("M51,90 L52,78 L68,78 L69,90 Z",SK,SKL,2)+
+  P("M42,56 C40,50 37,56 39,61 C40,65 43,65 44,62 Z",SK,SKL,2)+P("M78,56 C80,50 83,56 81,61 C80,65 77,65 76,62 Z",SK,SKL,2)+
+  P("M43,50 C43,36 50,30 60,30 C70,30 77,36 77,50 C77,66 72,78 60,80 C48,78 43,66 43,50 Z",SK,SKL,2.2)+
+  '<path d="M54,68 Q60,71 66,68" fill="none" stroke="#b8735a" stroke-width="1.8" stroke-linecap="round"/>'+
+  '<circle cx="53.5" cy="52" r="1.9" fill="#2a211b"/><circle cx="66.5" cy="52" r="1.9" fill="#2a211b"/>'+
+  P("M42,44 C42,30 50,24 60,24 C70,24 78,30 78,44 C70,41 50,41 42,44 Z",CAP,CAPL,2)+
+  sleeve(24,120,26,98,17)+sleeve(96,120,94,98,17)+
+  hand(28,98,0,1,1.18)+hand(92,98,0,-1,1.18)};
+
+/* fold: front view of the chest; left forearm across, right hand laid over the left wrist */
+A.fold={cap:"Right hand on the back of the left hand and wrist; on the chest or below it, both are fine",svg:
+  P("M8,0 L112,0 L112,120 L8,120 Z",RB,null)+
+  P("M42,0 C46,10 74,10 78,0",null,RBL,2.2)+'<path d="M60,8 L60,30" stroke="'+RBL+'" stroke-width="1.4" opacity=".45"/>'+
+  sleeve(122,50,72,48,20,RBD)+
+  hand(72,48,-90,1,1.0)+
+  sleeve(-4,80,46,64,21)+
+  hand(46,64,72,-1,1.08)};
+
+/* ruku: front view of the knees; palms on the kneecaps, fingers spread, thumbs on the inner side */
+function kneeHand(x,t){
+  var q=fr(x,0,0,t,1),h=sleeve(x-1*t,0,x,34,17);
+  h+=P("M"+q(-9,32)+" C"+q(-11,40)+" "+q(-10,48)+" "+q(-7,52)+" L"+q(8,52)+" C"+q(11,47)+" "+q(11,40)+" "+q(9,32)+" Z",SK,SKL,2.2);
+  [[-7.5,-11],[-3,-4],[1.8,3],[6.2,10]].forEach(function(f){
+    var a=f[0],b=f[1],d="M"+q(a,50)+" C"+q(a+b*.25,58)+" "+q(a+b*.42,63)+" "+q(a+b*.5,66);
+    h+='<path d="'+d+'" fill="none" stroke="'+SKL+'" stroke-width="7.2" stroke-linecap="round"/>'+'<path d="'+d+'" fill="none" stroke="'+SK+'" stroke-width="4.6" stroke-linecap="round"/>';});
+  var th="M"+q(9,40)+" C"+q(13,46)+" "+q(13,53)+" "+q(10,58);
+  h+='<path d="'+th+'" fill="none" stroke="'+SKL+'" stroke-width="7.2" stroke-linecap="round"/>'+'<path d="'+th+'" fill="none" stroke="'+SK+'" stroke-width="4.6" stroke-linecap="round"/>';
+  return h;
+}
+A.ruku={cap:"Palms on the knees, fingers spread",svg:
+  P("M12,0 L52,0 C54,30 57,46 56,62 C55,82 52,100 50,120 L14,120 C12,100 10,82 10,62 C10,44 10,26 12,0 Z",RB,RBL,2.4)+
+  P("M68,0 L108,0 C110,26 110,44 110,62 C110,82 108,100 106,120 L70,120 C68,100 65,82 64,62 C63,46 66,30 68,0 Z",RB,RBL,2.4)+
+  '<ellipse cx="33" cy="62" rx="14" ry="10" fill="'+RBD+'" opacity=".35"/><ellipse cx="87" cy="62" rx="14" ry="10" fill="'+RBD+'" opacity=".35"/>'+
+  kneeHand(33,1)+kneeHand(87,-1)};
+
+/* sujud: front view from the qibla; palms flat beside the head, fingers together toward the qibla, elbows raised */
+function flatFront(x,t){
+  var q=fr(x,100,0,t,1);
+  return P("M"+q(-11,0)+" C"+q(-11,-5)+" "+q(-6,-7)+" "+q(0,-7)+" C"+q(6,-7)+" "+q(11,-5)+" "+q(11,0)+" C"+q(11,3)+" "+q(6,4)+" "+q(0,4)+" C"+q(-6,4)+" "+q(-11,3)+" "+q(-11,0)+" Z",SK,SKL,2)+
+    L("M"+q(-5,0)+" L"+q(-5,3.2))+L("M"+q(0,0.2)+" L"+q(0,3.8))+L("M"+q(5,0)+" L"+q(5,3.2));
+}
+A.sujud={cap:"Forehead and nose on the floor, palms by the head, elbows raised away from the sides",svg:
+  P("M0,100 L120,100 L120,120 L0,120 Z","#cdb790",null)+
+  P("M28,96 C30,60 44,36 60,36 C76,36 90,60 92,96 Z",RB,RBL,2.4)+
+  /* upper arms out to raised elbows, forearms down to the hands */
+  P("M40,64 C30,62 20,60 14,62 C10,64 10,70 14,72 C22,74 32,76 42,78 Z",RB,RBL,2.2)+
+  P("M80,64 C90,62 100,60 106,62 C110,64 110,70 106,72 C98,74 88,76 78,78 Z",RB,RBL,2.2)+
+  P("M10,68 C12,62 19,62 21,68 L33,96 L22,97 Z",RB,RBL,2.2)+P("M110,68 C108,62 101,62 99,68 L87,96 L98,97 Z",RB,RBL,2.2)+
+  flatFront(28,1)+flatFront(92,-1)+
+  P("M46,90 C46,76 52,70 60,70 C68,70 74,76 74,90 C74,96 68,100 60,100 C52,100 46,96 46,90 Z",SK,SKL,2.2)+
+  P("M46,88 C46,74 52,68 60,68 C68,68 74,74 74,88 C68,84 52,84 46,88 Z",CAP,CAPL,2)};
+
+/* sitting: top view as the worshipper sees his own lap, knees at the top */
+function thighs(){
+  return P("M10,120 C10,80 12,40 16,24 C20,10 50,10 54,24 C58,40 60,80 60,120 Z",RB,RBL,2.4)+
+         P("M60,120 C60,80 62,40 66,24 C70,10 100,10 104,24 C108,40 110,80 110,120 Z",RB,RBL,2.4)+
+         '<path d="M60,40 L60,120" stroke="'+RBL+'" stroke-width="2.4"/>';
+}
+function thighHand(x,t,y){return sleeve(x-2*t,124,x,y+2,18)+hand(x,y,0,t,1.05);}
+A.sit={cap:"Palms on the thighs near the knees, fingers together, pointing to the qiblah",svg:thighs()+thighHand(35,1,72)+thighHand(85,-1,72)};
+
+/* tashahhud: left hand flat; right hand with little and ring fingers curled, thumb touching the middle finger, index pointing forward */
+A.tash={cap:"Right hand: little and ring fingers folded, thumb and middle finger make a ring, index finger points to the qiblah",svg:thighs()+thighHand(35,1,72)+
+  sleeve(87,124,85,74,18)+
+  /* back of the hand */
+  P("M77,74 C76,66 77,58 80,54 L92,54 C95,58 96,66 94,74 Z",SK,SKL,2.2)+
+  /* curled little and ring fingers (knuckles) */
+  P("M86,55 C86,49 90,48 92,50 C94,52 94,56 92,58",SK,SKL,2)+P("M90,56 C90,51 94,50 96,53 C97,56 96,59 94,60",SK,SKL,2)+
+  /* middle finger curled to meet the thumb: a ring */
+  P("M80,56 C79,50 83,47 85,50 C86,53 84,56 81,57",SK,SKL,2)+
+  P("M76,66 C72,62 72,56 76,53 C79,51 82,52 82,55",SK,SKL,2)+
+  /* index finger, normal length, toward the qibla */
+  P("M79,55 C79,46 79.5,40 80.5,35 C81,32 84.5,32 85,35 C85.8,40 86,46 86,55 Z",SK,SKL,2.2)+
+  L("M80,44 L85,44")+
+  '<path d="M82.8,22 L79,29 L86.6,29 Z" fill="#e0a030"/>'};
+
+if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
+})(window);
+
+</script>
+<script>
+(function(){
+"use strict";
+
+/* Theme */
+var root=document.documentElement, themeBtn=document.getElementById("themeBtn");
+function isDark(){var t=root.getAttribute("data-theme");if(t)return t==="dark";return window.matchMedia("(prefers-color-scheme: dark)").matches;}
+function paintThemeBtn(){themeBtn.textContent=isDark()?"Light mode":"Dark mode";}
+try{var saved=localStorage.getItem("salah-theme");if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);}catch(e){}
+paintThemeBtn();
+themeBtn.addEventListener("click",function(){var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("salah-theme",next);}catch(e){}paintThemeBtn();});
+
+/* Helpers */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var BADGE={shart:["b-shart","Condition"],rukn:["b-rukn","Pillar"],wajib:["b-wajib","Obligatory"],sunna:["b-sunna","Sunnah"],move:["b-move","Moving"]};
+function badge(k,label){var b=BADGE[k];return '<span class="badge '+b[0]+'">'+(label||b[1])+'</span>';}
+var TL={"اللَّهُ أَكْبَرُ": ["Allahu akbar", "Allah is the Greatest."], "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ": ["Allahumma ba'id bayni wa bayna khatayaya kama ba'adta baynal-mashriqi wal-maghrib. Allahumma naqqini minal-khataya kama yunaqqath-thawbul-abyadu minad-danas. Allahummaghsil khatayaya bil-ma'i wath-thalji wal-barad.", "O Allah, put distance between me and my sins as You put distance between the east and the west. O Allah, clean me of sins as a white garment is cleaned of dirt. O Allah, wash away my sins with water, snow and hail."], "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ": ["Subhanakallahumma wa bihamdik, wa tabarakasmuk, wa ta'ala jadduk, wa la ilaha ghayruk.", "Glory and praise be to You, O Allah. Blessed is Your name, high is Your majesty, and there is no god but You."], "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ": ["A'udhu billahi minash-shaytanir-rajim", "I seek refuge in Allah from Satan, the outcast."], "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ": ["Bismillahir-Rahmanir-Rahim", "In the name of Allah, the Most Merciful, the Most Kind."], "آمِين": ["Amin", "O Allah, answer our prayer."], "سُبْحَانَ رَبِّيَ الْعَظِيمِ": ["Subhana Rabbiyal-'Azim", "Glory be to my Lord, the Most Great."], "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي": ["Subhanakallahumma Rabbana wa bihamdik, Allahummaghfir li", "Glory and praise be to You, O Allah, our Lord. O Allah, forgive me."], "سُبُّوحٌ قُدُّوسٌ، رَبُّ الْمَلَائِكَةِ وَالرُّوحِ": ["Subbuhun Quddus, Rabbul-mala'ikati war-ruh", "Perfect and Holy, Lord of the angels and of the Spirit (Jibril)."], "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ": ["Sami'allahu liman hamidah", "Allah hears whoever praises Him."], "رَبَّنَا وَلَكَ الْحَمْدُ": ["Rabbana wa lakal-hamd", "Our Lord, all praise is Yours."], "حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ": ["Hamdan kathiran tayyiban mubarakan fih", "Much praise, good and blessed."], "مِلْءَ السَّمَاوَاتِ وَمِلْءَ الْأَرْضِ، وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ": ["Mil'as-samawati wa mil'al-ardi wa mil'a ma shi'ta min shay'in ba'd", "Praise that fills the heavens and the earth, and whatever else You will."], "سُبْحَانَ رَبِّيَ الْأَعْلَى": ["Subhana Rabbiyal-A'la", "Glory be to my Lord, the Most High."], "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي": ["Rabbighfir li, Rabbighfir li", "My Lord, forgive me. My Lord, forgive me."], "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاجْبُرْنِي، وَاهْدِنِي، وَارْزُقْنِي": ["Allahummaghfir li, warhamni, wajburni, wahdini, warzuqni", "O Allah, forgive me, have mercy on me, mend me, guide me, and provide for me."], "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ": ["Allahumma inni a'udhu bika min 'adhabi jahannam, wa min 'adhabil-qabr, wa min fitnatil-mahya wal-mamat, wa min sharri fitnatil-masihid-dajjal", "O Allah, I seek refuge in You from the punishment of Hell, from the punishment of the grave, from the trials of life and death, and from the evil of the trial of the False Messiah (ad-Dajjal)."], "اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ": ["Allahumma inni zalamtu nafsi zulman kathiran, wa la yaghfirudh-dhunuba illa ant, faghfir li maghfiratan min 'indik, warhamni, innaka antal-Ghafurur-Rahim", "O Allah, I have wronged myself greatly, and no one forgives sins but You. So forgive me with forgiveness from You, and have mercy on me. You are the Forgiving, the Merciful."], "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ": ["As-salamu 'alaykum wa rahmatullah", "Peace and the mercy of Allah be upon you."], "أَسْتَغْفِرُ اللَّهَ": ["Astaghfirullah", "I ask Allah for forgiveness."], "اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ": ["Allahumma antas-salam, wa minkas-salam, tabarakta ya dhal-jalali wal-ikram", "O Allah, You are Peace, and from You comes peace. Blessed are You, Owner of majesty and honor."], "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ": ["La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir. Allahumma la mani'a lima a'tayt, wa la mu'tiya lima mana't, wa la yanfa'u dhal-jaddi minkal-jadd", "There is no god but Allah alone, with no partner. His is the kingdom and His is the praise, and He has power over everything. O Allah, no one can hold back what You give, no one can give what You hold back, and no one's wealth or status helps him against You."], "سُبْحَانَ اللَّهِ": ["Subhanallah", "Glory be to Allah."], "الْحَمْدُ لِلَّهِ": ["Al-hamdu lillah", "All praise is for Allah."], "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ": ["La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir", "There is no god but Allah alone, with no partner. His is the kingdom and His is the praise, and He has power over everything."], "سورة الإخلاص، وسورة الفلق، وسورة الناس": ["Qul huwa Allahu ahad... / Qul a'udhu bi Rabbil-falaq... / Qul a'udhu bi Rabbin-nas...", "The last three surahs of the Quran: al-Ikhlas (112), al-Falaq (113) and an-Nas (114)."], "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ": ["La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, yuhyi wa yumit, wa huwa 'ala kulli shay'in qadir", "There is no god but Allah alone, with no partner. His is the kingdom and His is the praise. He gives life and causes death, and He has power over everything."]};function tlHtml(t){var v=TL[t];if(!v){for(var k in TL){if(k.length>40&&t.indexOf(k.slice(0,30))===0){v=TL[k];break;}}}return v?'<p class="tl">'+esc(v[0])+'</p><p class="mean"><b>Meaning: </b>'+esc(v[1])+'</p>':"";}
+TL["اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ"]=["Allahu la ilaha illa huwal-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay'in min 'ilmihi illa bima sha'. Wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifzuhuma, wa huwal-'Aliyyul-'Azim.", "Allah: there is no god but Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs all that is in the heavens and the earth. Who can intercede with Him except by His permission? He knows what is before them and what is behind them, and they grasp nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, guarding them does not tire Him, and He is the Most High, the Most Great."];
+function dhikr(d){
+  return '<div class="dhikr">'+(d.who?'<div class="who">'+esc(d.who)+'</div>':'')+
+    '<p class="ar">'+esc(d.t)+'</p>'+tlHtml(d.t)+'<div class="meta">'+(d.n?'<span class="cnt">× '+d.n+'</span>':'')+(d.src?'<span>'+esc(d.src)+'</span>':'')+'</div></div>';
+}
+
+var FATIHA="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾";
+var TASHAHHUD="التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ";
+var IBRAHIMIYYA="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ";
+TL[FATIHA]=["Bismillahir-Rahmanir-Rahim (1). Al-hamdu lillahi Rabbil-'alamin (2). Ar-Rahmanir-Rahim (3). Maliki yawmid-din (4). Iyyaka na'budu wa iyyaka nasta'in (5). Ihdinas-siratal-mustaqim (6). Siratal-ladhina an'amta 'alayhim, ghayril-maghdubi 'alayhim wa lad-dallin (7).", "In the name of Allah, the Most Merciful, the Most Kind. All praise is for Allah, Lord of all the worlds, the Most Merciful, the Most Kind, Master of the Day of Judgment. You alone we worship, and You alone we ask for help. Guide us to the straight path: the path of those You have blessed, not of those who earned Your anger, nor of those who went astray."];TL[TASHAHHUD]=["At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu 'alayka ayyuhan-Nabiyyu wa rahmatullahi wa barakatuh. As-salamu 'alayna wa 'ala 'ibadillahis-salihin. Ash-hadu an la ilaha illallah, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.", "All greetings, prayers and good words are for Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and messenger."];TL[IBRAHIMIYYA]=["Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad, kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad, kama barakta 'ala Ibrahima wa 'ala ali Ibrahim, innaka Hamidun Majid.", "O Allah, send Your prayers upon Muhammad and the family of Muhammad, as You sent prayers upon Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious. O Allah, bless Muhammad and the family of Muhammad, as You blessed Ibrahim and the family of Ibrahim; You are Praiseworthy, Glorious."];
+
+/* Steps data */
+var STEPS=[
+ {t:"Before you start",r:[["shart","Conditions"]],
+  d:["Make sure you have wudu, or ghusl if you need it (janabah).","Make sure your body, clothes and prayer place are clean.","Cover your 'awrah: for men, from the navel to the knee (and the shoulders, or one of them, if possible); for women, the whole body except the face and hands.","Make sure the prayer time has started.","Face the qiblah with your whole body.","Put a sutrah (barrier) in front of you, like a wall, pillar or tall object, if you lead or pray alone."],
+  ev:["“O you who believe, when you rise for prayer, wash your faces...” Quran 5:6","“No prayer is accepted without purity.” Muslim (224)","“When one of you prays, let him pray toward a sutrah and come close to it.” Abu Dawud (698)"]},
+ {t:"Intention (niyyah)",r:[["shart","Condition"]],
+  d:["Decide in your heart which prayer you are praying: Dhuhr or Asr, obligatory or voluntary, leading or following.","Make the intention with the opening takbir, or just before it."],
+  ev:["“Actions are only by intentions.” al-Bukhari (1), Muslim (1907)"],
+  note:"The intention is in the heart. The Prophet ﷺ was not reported to say it out loud. Some Shafi'is and Hanbalis liked saying it quietly; most scholars say it is better not to."},
+ {t:"Opening takbir",r:[["rukn"]],
+  d:["Stand straight, facing the qiblah.","Raise your hands as you say Allahu Akbar, level with your shoulders or up to your earlobes, fingers together and straight. Many scholars like the palms to face the qiblah.","Look at the place where you will prostrate."],
+  s:[{t:"اللَّهُ أَكْبَرُ",src:"Said aloud by the imam, and quietly by followers and people praying alone"}],
+  ev:["Level with the shoulders: al-Bukhari (735), Muslim (390), from Ibn Umar","Up to the earlobes: Muslim (391), from Malik ibn al-Huwayrith","“Its opening is the takbir and its closing is the salam.” Abu Dawud (61), at-Tirmidhi (3)"],
+  note:"For most scholars the prayer only starts with the words “Allahu Akbar”; the Hanafis accept any words that glorify Allah. Standing is a pillar in obligatory prayers for anyone able."},
+ {t:"Right hand over the left",r:[["sunna"]],
+  d:["Put your right palm on the back of your left hand, wrist and forearm, or hold your left hand with it."],
+  ev:["Hadith of Wa'il ibn Hujr: “Then he placed his right hand on his left.” Muslim (401)"],
+  note:"Where to place them: below the chest and above the navel for the Shafi'is, below the navel for the Hanafis and Hanbalis, and “on his chest” is reported by Ibn Khuzaymah (479). The well-known Maliki view is to let the hands hang in obligatory prayers. There is room here."},
+ {t:"Opening dua (istiftah)",r:[["sunna"]],
+  d:["Quietly recite one of the authentic opening duas, in the first rak'ah only."],
+  s:[{t:"اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ",src:"al-Bukhari (744), Muslim (598)"},
+     {who:"or",t:"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ",src:"Abu Dawud (775), at-Tirmidhi (243)"}],
+  note:"The Malikis do not say the opening dua in obligatory prayers. If you join late and fear missing al-Fatiha, skip it."},
+ {t:"Seeking refuge and Bismillah",r:[["sunna"]],
+  d:["Quietly seek refuge in Allah, then quietly say Bismillah before al-Fatiha in every rak'ah."],
+  s:[{t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"},{t:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"}],
+  ev:["“When you recite the Quran, seek refuge in Allah from Satan, the outcast.” Quran 16:98"],
+  note:"For the Shafi'is, Bismillah is a verse of al-Fatiha, so they say it aloud in loud prayers. Most scholars say it quietly."},
+ {t:"Reciting al-Fatiha",r:[["rukn"]],
+  d:["Recite all of al-Fatiha, slowly, verse by verse, in every rak'ah.","Aloud in Fajr, Jumu'ah, and the first two rak'ahs of Maghrib and Isha; quietly in the others.","When you finish, say “Amin” (aloud in loud prayers)."],
+  s:[{t:FATIHA},{t:"آمِين",src:"“When the imam says Amin, say Amin.” al-Bukhari (780), Muslim (410)"}],
+  ev:["“There is no prayer for whoever does not recite al-Fatiha.” al-Bukhari (756), Muslim (394)"],
+  note:"Behind the imam in loud prayers: the Shafi'is say you must recite it; the Malikis and Hanbalis say listening to the imam is enough; the Hanafis say you do not recite behind the imam. In quiet prayers, most scholars say you recite it. If you have not memorized it yet, recite what you can or remember Allah until you learn it."},
+ {t:"A surah after al-Fatiha",r:[["sunna"]],
+  d:["In the first two rak'ahs only: recite a surah or any part of the Quran.","Usually: longer in Fajr, medium in Dhuhr and Isha, shorter in Asr and Maghrib.","In the 3rd and 4th rak'ahs, al-Fatiha alone is enough."],
+  ev:["Abu Qatadah: “The Prophet ﷺ used to recite al-Fatiha and a surah in the first two rak'ahs of Dhuhr and Asr, and al-Fatiha alone in the last two.” al-Bukhari (776)"]},
+ {t:"Bowing (ruku)",r:[["rukn"],["wajib","The tasbih: obligatory"]],
+  d:["Say Allahu Akbar, raising your hands as in the opening takbir, and bow.","Put your palms on your knees, fingers spread, as if gripping them.","Keep your back flat and your head in line with it: not raised, not lowered.","Keep your elbows away from your sides, and be calm."],
+  s:[{t:"سُبْحَانَ رَبِّيَ الْعَظِيمِ",n:3,src:"Muslim (772), from Hudhayfah. Once is obligatory; three times is the minimum of the complete form"},
+     {who:"You can also add",t:"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",src:"al-Bukhari (794), Muslim (484)"},
+     {who:"or",t:"سُبُّوحٌ قُدُّوسٌ، رَبُّ الْمَلَائِكَةِ وَالرُّوحِ",src:"Muslim (487)"}],
+  ev:["Raising the hands for ruku and when rising from it: al-Bukhari (735), Muslim (390)","A flat back: “When he bowed, he neither raised his head nor lowered it.” Muslim (498)"],
+  note:"Raising the hands for ruku and when rising from it is sunnah for the Shafi'is and Hanbalis; the Hanafis and the well-known Maliki view raise them only in the opening takbir."},
+ {t:"Rising from ruku",r:[["rukn"],["wajib","Saying both phrases: obligatory"]],
+  d:["Raise your head and hands saying “Sami'allahu liman hamidah” if you are the imam or praying alone.","Stand fully straight until every bone settles in place, and be calm.","For most scholars, the follower does not say “Sami'allahu liman hamidah”; he says “Rabbana wa lakal-hamd”."],
+  s:[{who:"Imam and person praying alone, while rising",t:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ"},
+     {who:"Everyone, once standing straight",t:"رَبَّنَا وَلَكَ الْحَمْدُ",src:"“When the imam says Sami'allahu liman hamidah, say: Rabbana wa lakal-hamd.” al-Bukhari (796), Muslim (409)"},
+     {who:"You can also add",t:"حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",src:"al-Bukhari (799)"},
+     {who:"or",t:"مِلْءَ السَّمَاوَاتِ وَمِلْءَ الْأَرْضِ، وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ",src:"Muslim (476)"}],
+  note:"Hands after rising: let them hang, or place the right over the left. Scholars differ on this."},
+ {t:"Prostration (sujud)",r:[["rukn"],["wajib","The tasbih: obligatory"]],
+  d:["Say Allahu Akbar and go down to sujud, without raising your hands.","Prostrate on seven parts: forehead with the nose, both palms, both knees, and the toes of both feet.","Put your palms level with your shoulders or ears, fingers together, pointing to the qiblah.","Keep your upper arms away from your sides and your belly away from your thighs; do not lay your forearms on the floor.","Be calm, and make a lot of dua."],
+  s:[{t:"سُبْحَانَ رَبِّيَ الْأَعْلَى",n:3,src:"Muslim (772). Once is obligatory; three times is the minimum of the complete form"},
+     {who:"You can also add",t:"سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",src:"al-Bukhari (794)"}],
+  ev:["“I was commanded to prostrate on seven bones.” al-Bukhari (812), Muslim (490)","“The closest a servant is to his Lord is while prostrating, so make a lot of dua.” Muslim (482)","“None of you should spread his forearms on the ground like a dog.” al-Bukhari (822), Muslim (493)"],
+  note:"Knees down before the hands: Hanafis, Shafi'is and the well-known Hanbali view; hands before knees: Malikis. Each side has a hadith in Abu Dawud (838, 840), and scholars discussed the strength of both."},
+ {t:"Sitting between the two sujuds",r:[["rukn"],["wajib","“Rabbighfir li”: obligatory"]],
+  d:["Say Allahu Akbar and raise your head.","Lay your left foot down and sit on it, and keep your right foot upright with its toes toward the qiblah (iftirash).","Put your hands on your thighs or knees, and be calm."],
+  s:[{t:"رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",src:"Abu Dawud (874), Ibn Majah (897)"},
+     {who:"or",t:"اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاجْبُرْنِي، وَاهْدِنِي، وَارْزُقْنِي",src:"at-Tirmidhi (284); Abu Dawud (850) has “wa 'afini” (and give me well-being)"}]},
+ {t:"The second sujud",r:[["rukn"]],
+  d:["Say Allahu Akbar and prostrate again, exactly like the first, in form, words and calmness."],
+  s:[{t:"سُبْحَانَ رَبِّيَ الْأَعْلَى",n:3}]},
+ {t:"Standing for the next rak'ah",r:[["move"]],
+  d:["Say Allahu Akbar and stand for the next rak'ah, pushing on your knees or hands, whatever is easier for you.","Resting sit (jalsat al-istirahah): a short sit after the second sujud, before standing up in the 1st and 3rd rak'ahs.","Pray the 2nd rak'ah like the 1st, without the opening takbir and the opening dua."],
+  ev:["Resting sit: hadith of Malik ibn al-Huwayrith, al-Bukhari (823)"],
+  note:"The resting sit is sunnah for the Shafi'is; for the Hanafis, Malikis and the well-known Hanbali view, it is only for a need, like old age or heaviness."},
+ {t:"The first tashahhud",r:[["wajib","Obligatory (for the Hanbalis)"]],
+  d:["Only in 3- and 4-rak'ah prayers: sit after the 2nd rak'ah in iftirash.","Put your left hand flat on your left thigh.","Put your right hand on your right thigh, fold its fingers, and point with your index finger toward the qiblah.","Recite the tashahhud, then stand for the 3rd rak'ah."],
+  s:[{t:TASHAHHUD,src:"Tashahhud of Ibn Mas'ud: al-Bukhari (831), Muslim (402)"}],
+  ev:["Pointing with the index finger: Muslim (580), from Ibn Umar","Whoever forgets it does the sahw prostrations: hadith of 'Abdullah ibn Buhaynah, al-Bukhari (829), Muslim (570)"],
+  note:"The first tashahhud is obligatory for the Hanbalis and Hanafis and sunnah for the Malikis and Shafi'is; everyone fixes forgetting it with the sahw prostrations. The Shafi'is also like sending prayers on the Prophet ﷺ in it."},
+ {t:"The 3rd and 4th rak'ahs",r:[["move"]],
+  d:["Stand up saying Allahu Akbar and raising your hands.","Recite al-Fatiha only, quietly (sometimes adding a surah in Dhuhr is fine).","Complete the rak'ah as before: ruku, rising, and two sujuds."],
+  ev:["Raising the hands when standing from the 2nd rak'ah: al-Bukhari (739), from Ibn Umar"]},
+ {t:"The final tashahhud",r:[["rukn"]],
+  d:["In prayers with two tashahhuds, sit in tawarruk: bring your left foot out from under your right shin, sit with your seat on the floor, and keep the right foot upright.","Place your hands as in the first tashahhud, and point with the index finger.","Recite the tashahhud, then the prayer on the Prophet, then seek refuge from four things, then make any dua you like."],
+  s:[{who:"1. The tashahhud",t:TASHAHHUD},
+     {who:"2. Prayer on the Prophet (as-salat al-Ibrahimiyyah)",t:IBRAHIMIYYA,src:"al-Bukhari (3370), Muslim (406)"},
+     {who:"3. Seeking refuge from four things",t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",src:"Muslim (588)"},
+     {who:"4. Then make any dua you like, such as",t:"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",src:"al-Bukhari (834), Muslim (2705)"}],
+  ev:["Tawarruk in the last sitting: hadith of Abu Humayd as-Sa'idi, al-Bukhari (828)"],
+  note:"Tawarruk in every final tashahhud for the Shafi'is (even in 2-rak'ah prayers); only in the final tashahhud of 3- and 4-rak'ah prayers for the Hanbalis; the Hanafis sit in iftirash in all. Sending prayers on the Prophet ﷺ is a pillar for the Shafi'is and Hanbalis, and sunnah for the Hanafis and Malikis."},
+ {t:"Salam",r:[["rukn"]],
+  d:["Turn your head to the right saying the salam, then to the left.","The salam ends the prayer. Then start the after-prayer dhikr."],
+  s:[{who:"Right, then left",t:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",n:2,src:"Muslim (582), Abu Dawud (996)"}],
+  note:"The first salam is a pillar for the Malikis and Shafi'is and the second is sunnah; both are pillars in obligatory prayers for the Hanbalis; for the Hanafis the salam is obligatory, not a pillar.",
+  link:true}
+];
+
+/* ===== 2D figure: side-view cartoon, keyframed timeline, animated camera ===== */
+var RIG=window.SalahRig,PZ=window.SalahPoses;
+var REDUCE=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* defaults so every pose has the same numeric leaves */
+var DEF={turn:0,neckA:null};
+var LEGD={th:0,sh:0,ft:62,to:90,fx:0},ARMD={ua:0,fa:0,hd:0,us:1,fs:1,hs:1,plant:0};
+/* arms are interpolated as elbow and wrist positions relative to the shoulder, in the torso's own frame,
+   so hands travel on short natural paths; a planted hand (on the floor) is held at its spot */
+function toLoc(v,t){var f=RIG.dir(t-90),u=RIG.dir(t);return [v[0]*f[0]+v[1]*f[1],v[0]*u[0]+v[1]*u[1]];}
+function toWld(v,t){var f=RIG.dir(t-90),u=RIG.dir(t);return [f[0]*v[0]+u[0]*v[1],f[1]*v[0]+u[1]*v[1]];}
+function wrapA(a){a=((a+180)%360+360)%360-180;return a;}
+function addArmFrame(q){
+  var J=RIG.fk(q);
+  ["R","Lf"].forEach(function(s){var A=q["A"+s];
+    var E=toLoc(RIG.sub(J[s+"elb"],J.sa),q.torso),W=toLoc(RIG.sub(J[s+"wri"],J.sa),q.torso);
+    A.ex=E[0];A.ey=E[1];A.wx=W[0];A.wy=W[1];A.ha=wrapA(A.hd-q.torso);A.hx=J[s+"wri"][0];A.hy=J[s+"wri"][1];});
+}
+function applyArms(p){
+  var J=RIG.fk(p),La=RIG.L;
+  ["R","Lf"].forEach(function(s){var A=p["A"+s];
+    var E=RIG.sub(J.sa,[0,0]),W;
+    var El=toWld([A.ex,A.ey],p.torso),Wl=toWld([A.wx,A.wy],p.torso);
+    E=[J.sa[0]+El[0],J.sa[1]+El[1]];W=[J.sa[0]+Wl[0],J.sa[1]+Wl[1]];
+    if(A.plant>0.001){var dx=(A.hx-W[0])*A.plant,dy=(A.hy-W[1])*A.plant;W=[W[0]+dx,W[1]+dy];E=[E[0]+dx*.5,E[1]+dy*.5];}
+    var ue=RIG.sub(E,J.sa),fw=RIG.sub(W,E);
+    A.ua=RIG.ang(ue);A.us=Math.max(.15,RIG.len(ue)/La.ua);A.fa=RIG.ang(fw);A.fs=Math.max(.15,RIG.len(fw)/La.fa);A.hd=A.ha+p.torso;});
+  return p;
+}
+function normPose(p){
+  var q=JSON.parse(JSON.stringify(p));if(q.turn==null)q.turn=0;q.leftFootFront=!!q.leftFootFront;
+  ["R","Lf"].forEach(function(s){for(var k in LEGD)if(q[s][k]==null)q[s][k]=LEGD[k];});
+  ["AR","ALf"].forEach(function(s){for(var k in ARMD)if(q[s][k]==null)q[s][k]=ARMD[k];if(!q[s].st)q[s].st="hang";});
+  addArmFrame(q);
+  return q;
+}
+/* map numeric leaves of objects with the same shape; strings/booleans come from `pick` */
+function comb(fn,objs,pick){
+  var a=objs[0];
+  if(typeof a==="number")return fn.apply(null,objs);
+  if(a===null||typeof a!=="object")return objs[pick];
+  var r={};for(var k in a)r[k]=comb(fn,objs.map(function(o){return o[k];}),pick);return r;
+}
+function mixPose(a,b,e){return comb(function(x,y){return x+(y-x)*e;},[a,b],e<0.5?0:1);}
+var P={};Object.keys(PZ).forEach(function(k){P[k]=normPose(PZ[k]);});
+P.kneelBow=P.kneelHands;
+P.sujudRise=mixPose(P.sujud,P.sit,0.45);
+
+var TR=[
+ [["stand","Stand facing the qiblah, in a clean place",0,2200,"angle",null]],
+ [["stand","The intention is in the heart, not said out loud",0,2200,"front","head"]],
+ [["stand","Stand straight and look at your place of sujud",0,900,"angle",null],["takbir","“Allahu Akbar”, raising the hands level with the shoulders",1200,1600,"hands","hands"],["fold","Then place the right hand over the left",1200,1600,"hands","hands"]],
+ [["stand","Before folding",0,800,"hands",null],["fold","Right hand over the left (on the chest or below it)",1300,2000,"hands","rhand"]],
+ [["fold","Opening dua quietly, eyes on the place of sujud",0,2200,"angle","head"]],
+ [["fold","Seeking refuge and Bismillah, quietly",0,2200,"angle",null]],
+ [["fold","Al-Fatiha in every rak'ah, then “Amin”",0,2200,"angle",null]],
+ [["fold","A surah after al-Fatiha in the first two rak'ahs",0,2200,"angle",null]],
+ [["fold","After reciting",0,700,"angle",null],["takbir","“Allahu Akbar”, raising the hands",1100,700,"hands","hands"],["rukuMid","Bow and keep your back flat",700,40,"side","back"],["ruku",null,800,1300,"side","back"],["ruku","Palms on the knees, fingers spread",0,1700,"knees","hands"],["ruku","“Subhana Rabbiyal-'Azim” three times",0,1600,"side",null]],
+ [["ruku","In ruku",0,700,"side",null],["rise","“Sami'allahu liman hamidah” while rising",900,0,"side","back"],["takbir","and raising the hands level with the shoulders",800,800,"angle","hands"],["stand","Stand straight: “Rabbana wa lakal-hamd”",1100,1800,"angle",null]],
+ [["stand","From standing",0,600,"angle",null],["crouch","“Allahu Akbar” and go down",1000,0,"side",null],["kneel","Knees first (view of most scholars)",900,500,"side","legs"],["kneelBow",null,1000,0,"low",null],["sujud","then the hands, then the forehead and nose",1000,1300,"low","seven"],["sujud","Sujud on seven body parts",0,1800,"angle","seven"],["sujud","“Subhana Rabbiyal-A'la” three times",0,1500,"low",null]],
+ [["sujud","In sujud",0,600,"low",null],["sujudRise","“Allahu Akbar”",900,0,"low",null],["sit","Sit in iftirash: left foot laid down, right foot upright",900,1600,"low","legs"],["sit","“Rabbighfir li, Rabbighfir li”",0,1600,"low",null]],
+ [["sit","Between the two sujuds",0,600,"low",null],["sujudRise","“Allahu Akbar”",900,0,"low",null],["sujud","Second sujud: “Subhana Rabbiyal-A'la”",1000,1800,"low","seven"]],
+ [["sujud","The second sujud",0,600,"low",null],["sit","A short resting sit",1100,600,"low",null],["kneel","“Allahu Akbar” and stand up",1000,0,"side",null],["crouch",null,900,0,"side",null],["stand",null,1000,500,"angle",null],["fold","Start the next rak'ah",1000,1400,"hands","hands"]],
+ [["sujud","Last sujud of the 2nd rak'ah",0,600,"low",null],["sujudRise",null,900,0,"low",null],["sit","Sit in iftirash",900,900,"low","legs"],["tash","Fold the right hand's fingers and point with the index",1100,2000,"tash","rindex"],["tash","Recite the tashahhud",0,1500,"angle",null]],
+ [["tash","After the first tashahhud",0,600,"angle",null],["kneel","“Allahu Akbar” and stand up",1100,0,"side",null],["crouch",null,900,0,"side",null],["stand",null,1000,200,"angle",null],["takbir","raising the hands",900,900,"hands","hands"],["fold","Al-Fatiha only, quietly",1000,1600,"hands","hands"]],
+ [["sujud","After the last sujud",0,600,"low",null],["sujudRise",null,900,0,"low",null],["tawar","Sit in tawarruk: left foot under the right shin",1100,1800,"low","legs"],["tawarP","Tashahhud, then the prayer on the Prophet, then dua",1100,2000,"tash","rindex"]],
+ [["tawarP","At the end of the tashahhud",0,800,"face",null],["salamR","“As-salamu 'alaykum wa rahmatullah” to the right",1200,1600,"face","head"],["tawar",null,900,200,"face",null],["salamL","“As-salamu 'alaykum wa rahmatullah” to the left",1200,1600,"face","head"],["tawar","The prayer is complete",1000,900,"angle",null]]
+];
+/* camera presets: "full" frames the whole prayer space; others follow joints */
+var FULL={cx:92,cy:-168,w:388};
+var CAMS={angle:FULL,side:FULL,front:FULL,low:{cx:96,cy:-150,w:388},
+  hands:{follow:["head","Rwri","Lfwri"],w:230,dy:-10},knees:{follow:["Rknee","Rwri","chest"],w:270,dy:0},
+  tash:{follow:["Rwri","head"],w:250,dy:6},face:{follow:["head","chest"],w:270,dy:-10}};
+var ASPECT=0.86;
+
+function prepTrack(i){
+  var tr=TR[i];if(tr.prep)return tr.prep;
+  var keys=tr.map(function(k){return {n:k[0],p:JSON.parse(JSON.stringify(P[k[0]])),cap:k[1],m:k[2],h:k[3],cam:k[4],f:k[5],v:null};});
+  keys.forEach(function(k,j){if(!j)return;["AR","ALf"].forEach(function(s){var a=keys[j-1].p[s].ha,b=k.p[s].ha;while(b-a>180)b-=360;while(b-a<-180)b+=360;k.p[s].ha=b;});});
+  var T=0;keys.forEach(function(k){k.ts=T;k.te=T+k.m;k.th=k.te+k.h;T=k.th;});
+  /* pass-through keys (no hold) get a velocity so motion flows through them */
+  keys.forEach(function(k,j){
+    var nx=keys[j+1],pv=keys[j-1];
+    if(pv&&nx&&k.h===0&&k.m>0&&nx.m>0)k.v=comb(function(a,b){return (b-a)/(k.m+nx.m);},[pv.p,nx.p],0);
+  });
+  var cap=null;keys.forEach(function(k){if(k.cap!==null)cap=k.cap;else k.cap=cap;});
+  tr.prep={keys:keys,total:T};return tr.prep;
+}
+function sample(tr,t){
+  var ks=tr.keys,i=0;while(i<ks.length-1&&t>=ks[i].th)i++;
+  var k=ks[i],out;
+  if(i>0&&t<k.te){
+    var a=ks[i-1],m=k.m,s=REDUCE?1:Math.max(0,(t-k.ts)/m),s2=s*s,s3=s2*s;
+    var h00=2*s3-3*s2+1,h10=s3-2*s2+s,h01=-2*s3+3*s2,h11=s3-s2;
+    var zero=comb(function(){return 0;},[k.p],0);
+    out=comb(function(pa,pb,va,vb){return h00*pa+h01*pb+h10*m*va+h11*m*vb;},[a.p,k.p,a.v||zero,k.v||zero],s<0.5?0:1);
+  }else out=k.p;
+  return {pose:out,i:i,key:k};
+}
+
+var G=null;
+var FOCUS={hands:["Rwri","Lfwri"],rhand:["Rwri"],rindex:["Rfin"],head:["head"],back:["chest"],legs:["Rknee","Lfknee"],seven:["fore","Rwri","Lfwri","Rknee","Lfknee","Rtip","Lftip"]};
+function build2D(stage){
+  var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("role","img");svg.setAttribute("aria-label","Animation of the praying person");
+  svg.innerHTML='<g class="scn"></g><g class="fx"></g><g class="fig"></g><g class="hl"></g>';
+  svg.querySelector(".scn").innerHTML=RIG.scene(-300,1000,560,200,240);
+  return {svg:svg,fig:svg.querySelector(".fig"),hl:svg.querySelector(".hl"),cam:{cx:FULL.cx,cy:FULL.cy,w:FULL.w},fw:{}};
+}
+function camGoal(name,J){
+  var c=CAMS[name]||FULL;
+  if(!c.follow)return {cx:c.cx,cy:c.cy,w:c.w};
+  var x=0,y=0;c.follow.forEach(function(n){x+=J[n][0];y+=J[n][1];});x/=c.follow.length;y/=c.follow.length;
+  return {cx:x-c.w*0.18,cy:-(y)+(c.dy||0),w:c.w};
+}
+function setView(){
+  var c=G.cam,h=c.w/ASPECT;
+  G.svg.setAttribute("viewBox",(c.cx-c.w/2).toFixed(1)+" "+(c.cy-h/2).toFixed(1)+" "+c.w.toFixed(1)+" "+h.toFixed(1));
+}
+function highlight(focus,J,dt,now){
+  var h="",pulse=0.6+0.4*Math.sin(now*4.5);
+  Object.keys(FOCUS).forEach(function(k){var cur=G.fw[k]||0;G.fw[k]=cur+((focus===k?1:0)-cur)*Math.min(1,dt*5);});
+  Object.keys(FOCUS).forEach(function(k){
+    var w=G.fw[k];if(w<0.02)return;
+    FOCUS[k].forEach(function(n){var q=J[n];if(!q)return;
+      var r=(k==="seven"?9:14)*(1+0.18*pulse);
+      h+='<circle cx="'+q[0].toFixed(1)+'" cy="'+(-q[1]).toFixed(1)+'" r="'+r.toFixed(1)+'" fill="none" stroke="#e0a030" stroke-width="3" opacity="'+(w*(0.45+0.45*pulse)).toFixed(2)+'"/>';});
+  });
+  G.hl.innerHTML=h;
+}
+function frameLoop(ts){
+  if(!G||!G.box||!G.box.isConnected){if(G)G.running=false;return;}
+  requestAnimationFrame(frameLoop);
+  var now=ts/1000,dt=G.last?Math.min(0.05,now-G.last):0;G.last=now;
+  if(document.hidden)return;
+  var tr=G.track;
+  if(G.playing){G.t+=dt*1000*G.speed;if(G.t>=tr.total){G.t=tr.total;G.playing=false;}}
+  var s=sample(tr,G.t),p=s.pose;
+  if(G.blend<1){G.blend=REDUCE?1:Math.min(1,G.blend+dt/0.6);p=mixPose(G.blendFrom,p,G.blend<.5?2*G.blend*G.blend:1-Math.pow(-2*G.blend+2,2)/2);}
+  applyArms(p);G.cur=p;
+  var f=RIG.figure(p);
+  showInset(s,G.t);G.fig.innerHTML=f.svg;
+  var goal=G.autoCam?camGoal(s.key.cam,f.J):FULL;
+  var k=REDUCE?1:1-Math.exp(-dt*2.4);
+  ["cx","cy","w"].forEach(function(q){G.cam[q]+=(goal[q]-G.cam[q])*k;});
+  setView();
+  highlight(s.key.f,f.J,dt,now);
+  updateFigUI(s);
+}
+function updateFigUI(s){
+  var u=G.ui;if(!u)return;
+  if(u.cap.textContent!==s.key.cap)u.cap.textContent=s.key.cap;
+  if(!u.scrubbing)u.scrub.value=Math.round(G.t/G.track.total*1000);
+  var lbl=G.playing?"Pause":(G.t>=G.track.total?"Replay":"Play");
+  if(u.play.textContent!==lbl)u.play.textContent=lbl;
+  if(u.lastI!==s.i){u.lastI=s.i;Array.prototype.forEach.call(u.dots,function(d,j){d.className=j===s.i?"on":"";});}
+}
+var INSET_FOR={takbir:"takbir",fold:"fold",ruku:"ruku",sujud:"sujud",sit:"sit",tawar:"sit",tash:"tash",tawarP:"tash"};
+function showInset(s,t){
+  var u=G.ui;if(!u||!u.inset)return;
+  var k=s.key,name=(t>=k.te-150&&k.h>0)?INSET_FOR[k.n]:null;
+  if(name!==u.insetName){u.insetName=name;
+    if(name){var d=window.SalahInsets[name];u.insetArt.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true">'+d.svg+'</svg>';u.insetCap.textContent="Hand detail: "+d.cap;u.inset.classList.add("on");u.insetCap.classList.add("on");}
+    else{u.inset.classList.remove("on");u.insetCap.classList.remove("on");}}
+}
+function initFig(box){
+  if(!box)return;
+  var stage=box.querySelector(".stage");
+  if(!G){G=build2D(stage);G.speed=1;G.autoCam=true;}
+  stage.appendChild(G.svg);
+  var tr=prepTrack(+box.dataset.step);
+  G.box=box;G.track=tr;G.t=0;G.playing=false;
+  G.blendFrom=G.cur;G.blend=G.cur?0:1;
+  var u=G.ui={inset:box.querySelector(".inset"),insetArt:box.querySelector(".inset-art"),insetCap:box.querySelector(".inset-cap"),insetName:null,cap:box.querySelector(".fig-cap"),scrub:box.querySelector(".scrub"),play:box.querySelector("[data-play]"),speed:box.querySelector("[data-speed]"),dots:box.querySelectorAll(".fig-dots button"),camBtns:box.querySelectorAll("[data-cam]"),lastI:-1,scrubbing:false};
+  function camMode(){Array.prototype.forEach.call(u.camBtns,function(b){b.setAttribute("aria-pressed",(b.dataset.cam==="auto")===G.autoCam?"true":"false");});}
+  u.speed.textContent=G.speed===1?"Speed ×1":"Speed ×½";
+  u.play.addEventListener("click",function(){if(G.t>=tr.total)G.t=0;G.playing=!G.playing;});
+  u.speed.addEventListener("click",function(){G.speed=G.speed===1?0.5:1;u.speed.textContent=G.speed===1?"Speed ×1":"Speed ×½";});
+  u.scrub.addEventListener("input",function(){u.scrubbing=true;G.playing=false;G.t=u.scrub.value/1000*tr.total;});
+  u.scrub.addEventListener("change",function(){u.scrubbing=false;});
+  Array.prototype.forEach.call(u.dots,function(d,j){d.addEventListener("click",function(){G.t=tr.keys[j].te;G.playing=false;});});
+  Array.prototype.forEach.call(u.camBtns,function(b){b.addEventListener("click",function(){G.autoCam=b.dataset.cam==="auto";camMode();});});
+  camMode();
+  setTimeout(function(){if(G.box===box&&box.isConnected)G.playing=true;},450);
+  if(!G.running){G.running=true;G.last=0;requestAnimationFrame(frameLoop);}
+}
+function figHtml(i){
+  var n=TR[i].length,d="";for(var j=0;j<n;j++)d+='<button type="button" aria-label="Stage '+(j+1)+'"></button>';
+  return '<div class="figure" data-step="'+i+'"><div class="stage"><div class="inset" aria-hidden="true"><div class="inset-art"></div></div></div><div class="fig-cap" aria-live="polite"></div><div class="inset-cap" aria-live="polite"></div>'+
+    '<div class="fig-ctrl"><button class="btn" type="button" data-play>Play</button>'+
+    '<input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Animation position">'+
+    '<button class="btn" type="button" data-speed>Speed ×1</button></div>'+
+    (n>1?'<div class="fig-dots">'+d+'</div>':'')+
+    '<div class="cams" role="group" aria-label="View"><button type="button" data-cam="auto">Auto zoom on the movement</button><button type="button" data-cam="full">Whole body</button></div>'+
+    '<p class="fig-hint">The person faces the qiblah, toward the mihrab. Drag the slider to watch slowly.</p></div>';
+}
+
+/* Steps render */
+var cur=0, listMode=false;
+var stepBox=document.getElementById("stepBox"), dots=document.getElementById("dots"), bar=document.getElementById("bar"), stepCount=document.getElementById("stepCount");
+var prevBtn=document.getElementById("prevBtn"), nextBtn=document.getElementById("nextBtn"), modeBtn=document.getElementById("modeBtn"), allSteps=document.getElementById("allSteps"), stepBtns=document.getElementById("stepBtns");
+var AR_NUM=["0","1","2","3","4","5","6","7","8","9"];
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return AR_NUM[d];});}
+function starSvg(n){
+  return '<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="18" y="18" width="64" height="64" rx="4"/><rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)"/></g><text x="50" y="58" text-anchor="middle">'+arNum(n)+'</text></svg>';
+}
+function stepHtml(s,i,withFig){
+  var h='<article class="card"><div class="step-head">'+starSvg(i+1)+'<div><h2>'+esc(s.t)+'</h2><div class="sub">'+s.r.map(function(r){return badge(r[0],r[1]);}).join("")+'</div></div></div>'+(withFig?figHtml(i):'');
+  h+='<h3 class="part">What to do</h3><ul class="do">'+s.d.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
+  if(s.s){h+='<h3 class="part">What to say</h3>'+s.s.map(dhikr).join("");}
+  if(s.ev){h+='<h3 class="part">The proof</h3>'+s.ev.map(function(e){return '<p class="ev">'+esc(e)+'</p>';}).join("");}
+  if(s.note){h+='<p class="note"><b>Note and differences: </b>'+esc(s.note)+'</p>';}
+  if(s.link){h+='<p style="margin-top:14px"><a href="#adhkar" style="color:var(--lapis);font-weight:700">Go to the after-prayer dhikr</a></p>';}
+  return h+'</article>';
+}
+STEPS.forEach(function(s,i){
+  var b=document.createElement("button");b.className="dot";b.type="button";b.textContent=arNum(i+1);b.setAttribute("aria-label","Step "+(i+1)+": "+s.t);
+  b.addEventListener("click",function(){go(i);});dots.appendChild(b);
+});
+allSteps.innerHTML=STEPS.map(function(s,i){return stepHtml(s,i,false);}).join("");
+function go(i){
+  var dir=i>cur?"enter-next":(i<cur?"enter-prev":"");
+  cur=Math.max(0,Math.min(STEPS.length-1,i));
+  stepBox.innerHTML=stepHtml(STEPS[cur],cur,true);
+  if(dir)stepBox.firstChild.classList.add(dir);
+  initFig(stepBox.querySelector(".figure"),true);
+  bar.style.width=((cur+1)/STEPS.length*100)+"%";
+  stepCount.textContent="Step "+arNum(cur+1)+" of "+arNum(STEPS.length);
+  Array.prototype.forEach.call(dots.children,function(d,k){d.className="dot"+(k===cur?" cur":k<cur?" done":"");});
+  var active=dots.children[cur];if(active&&active.scrollIntoView)active.scrollIntoView({block:"nearest",inline:"center"});
+  prevBtn.disabled=cur===0;nextBtn.disabled=cur===STEPS.length-1;
+}
+prevBtn.addEventListener("click",function(){go(cur-1);});
+nextBtn.addEventListener("click",function(){go(cur+1);});
+var touchX=null;
+stepBox.addEventListener("touchstart",function(e){touchX=e.target.tagName==="CANVAS"?null:e.touches[0].clientX;},{passive:true});
+stepBox.addEventListener("touchend",function(e){if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>60)go(dx>0?cur+1:cur-1);});
+document.addEventListener("keydown",function(e){
+  if(listMode||!document.getElementById("v-steps").classList.contains("active"))return;
+  if(e.target&&e.target.tagName==="INPUT")return;
+  if(e.key==="ArrowLeft")go(cur+1);if(e.key==="ArrowRight")go(cur-1);
+});
+modeBtn.addEventListener("click",function(){
+  listMode=!listMode;allSteps.hidden=!listMode;
+  [stepBox,stepBtns,dots,bar.parentNode].forEach(function(el){el.hidden=listMode;});
+  stepCount.hidden=listMode;modeBtn.textContent=listMode?"Step by step":"Show all steps";
+});
+go(0);
+
+/* Prayers */
+var PRAYERS=[
+ {k:"fajr",n:"Fajr",rak:2,jahr:2,time:"From true dawn until sunrise",sun:"2 rak'ahs before it"},
+ {k:"dhuhr",n:"Dhuhr",rak:4,jahr:0,time:"From when the sun passes its highest point until an object's shadow equals its length",sun:"4 before it and 2 after it"},
+ {k:"asr",n:"Asr",rak:4,jahr:0,time:"From the end of Dhuhr until the sun turns yellow; if you must, until sunset",sun:"No regular sunnah"},
+ {k:"maghrib",n:"Maghrib",rak:3,jahr:2,time:"From sunset until the red twilight disappears",sun:"2 rak'ahs after it"},
+ {k:"isha",n:"Isha",rak:4,jahr:2,time:"From the end of twilight until midnight (the preferred time)",sun:"2 rak'ahs after it, then Witr"},
+ {k:"jumuah",n:"Jumu'ah",rak:2,jahr:2,time:"Dhuhr time on Friday, after the khutbah",sun:"2 or 4 rak'ahs after it"}
+];
+var ORD=["1","2","3","4"];
+var pSel=0, pchips=document.getElementById("pchips"), qasr=document.getElementById("qasr"), qasrWrap=document.getElementById("qasrWrap");
+PRAYERS.forEach(function(p,i){
+  var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=p.n;
+  b.addEventListener("click",function(){pSel=i;renderPrayer();});pchips.appendChild(b);
+});
+qasr.addEventListener("change",renderPrayer);
+function renderPrayer(){
+  var p=PRAYERS[pSel];
+  Array.prototype.forEach.call(pchips.children,function(c,i){c.setAttribute("aria-pressed",i===pSel?"true":"false");});
+  var canQasr=p.rak===4;qasrWrap.style.display=canQasr?"flex":"none";
+  var n=(canQasr&&qasr.checked)?2:p.rak;
+  document.getElementById("pinfo").innerHTML=
+    '<div><small>Rak\'ahs</small><strong>'+arNum(n)+(n!==p.rak?' (shortened from '+arNum(p.rak)+')':'')+'</strong></div>'+
+    '<div><small>Recitation</small><strong>'+(p.jahr?'Aloud in the first two':'Quiet')+'</strong></div>'+
+    '<div><small>Time</small><strong style="font-size:.95rem;font-family:inherit">'+p.time+'</strong></div>'+
+    '<div><small>Sunnah prayers</small><strong style="font-size:.95rem;font-family:inherit">'+(qasr.checked&&canQasr?'Skipped when traveling, except the sunnah of Fajr and Witr':p.sun)+'</strong></div>';
+  var h="";
+  for(var r=1;r<=n;r++){
+    var jahr=r<=p.jahr, tag=jahr?'<span class="tag">Aloud</span>':'<span class="tag sirr">Quiet</span>';
+    var items=[];
+    if(r===1){items.push("Intention, then the opening takbir, raising your hands");items.push("Opening dua, quietly");}
+    else items.push("Stand up saying Allahu Akbar"+(r===3?", raising your hands":""));
+    items.push("Seeking refuge (more stressed in the 1st) and Bismillah, quietly");
+    items.push("Al-Fatiha"+tag+(r<=2?" then a surah"+tag:""));
+    items.push("Ruku: “Subhana Rabbiyal-'Azim” ×3");
+    items.push("Rising: “Sami'allahu liman hamidah, Rabbana wa lakal-hamd”");
+    items.push("1st sujud: “Subhana Rabbiyal-A'la” ×3");
+    items.push("Sitting: “Rabbighfir li” ×2");
+    items.push("2nd sujud: “Subhana Rabbiyal-A'la” ×3");
+    h+='<div class="rakah"><h3>Rak\'ah '+ORD[r-1]+'</h3><ol>'+items.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ol></div>';
+    if(r===2&&n>2)h+='<div class="rakah tash"><h3>First tashahhud</h3><ol><li>Sit in iftirash and recite the tashahhud</li><li>Stand for the 3rd rak\'ah saying Allahu Akbar</li></ol></div>';
+    if(r===n)h+='<div class="rakah tash"><h3>Final tashahhud and salam</h3><ol><li>Sit '+(n>2?'in tawarruk':'in iftirash (Shafi\'is sit in tawarruk)')+'</li><li>Tashahhud, then the prayer on the Prophet</li><li>Seeking refuge from four things, then dua</li><li>Salam to the right, then to the left</li></ol></div>';
+  }
+  if(p.k==="jumuah")h='<p class="note" style="margin-top:0"><b>Before it: </b>two khutbahs with the imam sitting between them; you must listen quietly. Whoever misses Jumu\'ah prays Dhuhr, 4 rak\'ahs.</p>'+h;
+  document.getElementById("rakaat").innerHTML=h;
+}
+renderPrayer();
+
+/* Sahw wizard */
+var W={
+ start:{q:"What happened in your prayer?",o:[
+  ["I added something by mistake (a rak'ah, a ruku or a sujud)","add"],
+  ["I missed a pillar (forgot a sujud, a ruku or al-Fatiha)","rukn"],
+  ["I ended with salam before finishing the prayer","salam"],
+  ["I forgot the first tashahhud","tash"],
+  ["I left another obligation (the tasbih of ruku or sujud, a moving takbir, “Rabbighfir li”)","wajib"],
+  ["I'm not sure how many rak'ahs I prayed (during the prayer)","doubt"],
+  ["I had a doubt after the salam","after"],
+  ["I'm following an imam and he is the one who forgot","imam"]]},
+ add:{q:"When did you notice the addition?",o:[["While doing it","add1"],["After it, or after the salam","add2"]]},
+ add1:{v:"after",title:"Go back right away, and do the sahw prostrations after the salam",s:["Stop the addition right away: if you stood for an extra rak'ah, sit down without saying Allahu Akbar.","If you have not recited the tashahhud yet, recite it, then end with salam.","Do the two sahw prostrations, then end with salam."],ev:"The Prophet ﷺ once prayed Dhuhr as five rak'ahs and did two prostrations after the salam: al-Bukhari (1226), Muslim (572)"},
+ add2:{v:"after",title:"Your prayer is valid; do the sahw prostrations after the salam",s:["If you noticed before the salam: finish the tashahhud, end with salam, then prostrate twice and end with salam.","If you noticed shortly after the salam: prostrate twice and end with salam."],ev:"al-Bukhari (1226), Muslim (572)"},
+ rukn:{q:"When did you remember the missed pillar?",o:[["Before reaching the same pillar in the next rak'ah","r1"],["After reaching it in the next rak'ah","r2"],["After the salam","r3"]]},
+ r1:{v:"after",title:"Go back to the missed pillar and do it, and what comes after it",s:["Example: you forgot the second sujud and stood up, then remembered before ruku: go back, sit, prostrate, then continue.","Finish your prayer, end with salam, then do the sahw prostrations and end with salam."],ev:"Going back to the missed pillar is the Hanbali and Shafi'i view. Prostrating after the salam here follows Ibn Taymiyyah's choice, because something was added; it is before the salam for the Shafi'is and in the main Hanbali view."},
+ r2:{v:"after",title:"The incomplete rak'ah is cancelled, and the next one takes its place",s:["Do not go back to the previous rak'ah.","Count the rak'ah you are in as a replacement, and add one rak'ah at the end of your prayer.","End with salam, then do the sahw prostrations and end with salam."],ev:"View of most scholars; the basis is supported by the hadith of Dhul-Yadayn in al-Bukhari (1229)."},
+ r3:{q:"Has a long time passed since the salam, or did you lose wudu?",o:[["No, I remembered soon after","r3a"],["Yes, a long time passed or I lost wudu","redo"]]},
+ r3a:{v:"after",title:"Pray one full rak'ah, then do the sahw prostrations after the salam",s:["If what you missed was the final tashahhud or the salam, just do that.","Otherwise, stand with the intention of completing the prayer and pray one full rak'ah in place of the incomplete one.","Recite the tashahhud and end with salam, then do the sahw prostrations and end with salam."],ev:"By analogy with the hadith of Dhul-Yadayn: al-Bukhari (1229), Muslim (573)"},
+ redo:{v:"redo",title:"Repeat the prayer",s:["A long gap or losing wudu breaks the link, so you cannot build on that prayer.","Repeat the whole prayer."],ev:"View of most jurists."},
+ salam:{q:"Has a long time passed, or did you lose wudu?",o:[["No, I remembered soon after","s1"],["Yes","redo"]]},
+ s1:{v:"after",title:"Complete what is left, then do the sahw prostrations after the salam",s:["Stand with the intention of completing it, without a new opening takbir (say Allahu Akbar as you stand).","Pray the remaining rak'ahs, then recite the tashahhud and end with salam.","Do the two sahw prostrations, then end with salam."],ev:"Hadith of Dhul-Yadayn: the Prophet ﷺ ended with salam after two rak'ahs, then completed the rest and prostrated after the salam. al-Bukhari (1229), Muslim (573)"},
+ tash:{q:"When did you remember?",o:[["Before I was fully standing","t1"],["After I was fully standing","t2"]]},
+ t1:{v:"none",title:"Go back and sit for the tashahhud",s:["Go back to sitting, recite the first tashahhud, then complete your prayer.","Scholars differ on whether you do the sahw prostrations in this case; there is room here."],ev:"“If one of you stands after two rak'ahs and is not fully standing, let him sit; if he is fully standing, let him not sit, and let him do the two sahw prostrations.” Abu Dawud (1036)"},
+ t2:{v:"before",title:"Do not go back; do the sahw prostrations before the salam",s:["Continue your prayer and do not go back to sitting.","In the final tashahhud, after the dua: prostrate twice, then end with salam."],ev:"Hadith of 'Abdullah ibn Buhaynah: the Prophet ﷺ stood after two rak'ahs without sitting, then prostrated twice before the salam. al-Bukhari (829), Muslim (570)"},
+ wajib:{v:"before",title:"Do the sahw prostrations before the salam",s:["If you remember after leaving its place, do not go back to it.","Prostrate twice before the salam."],ev:"This is the Hanbali view, which counts these as obligations. Most scholars count them as sunnah, so no prostration is required."},
+ doubt:{q:"Does one number feel more likely to you?",o:[["Yes, I mostly think it was a certain number","d1"],["No, both feel the same","d2"]]},
+ d1:{v:"after",title:"Go with what you think most likely, and prostrate after the salam",s:["Build on the number you think most likely and complete your prayer.","End with salam, then do the sahw prostrations and end with salam."],ev:"“Let him aim for what is correct and complete on that, then end with salam, then prostrate twice.” al-Bukhari (401), Muslim (572)"},
+ d2:{v:"before",title:"Build on the smaller number, and prostrate before the salam",s:["The smaller number is the certain one: if you are not sure whether you prayed 3 or 4, count it as 3.","Complete your prayer, then prostrate twice before the salam."],ev:"“Let him throw away the doubt and build on what he is sure of, then prostrate twice before the salam.” Muslim (571)"},
+ after:{v:"none",title:"Ignore the doubt",s:["A doubt after finishing an act of worship has no effect, unless you are sure there was a mistake.","The same goes for someone who doubts so often it has become waswas (obsessive doubt): ignore it."],ev:"A general rule of fiqh: “Doubt after finishing an act of worship does not matter.”"},
+ imam:{v:"none",title:"Follow your imam",s:["If the imam does the sahw prostrations, do them with him.","For most scholars, a follower does not prostrate for his own mistakes behind the imam.","If you joined late: if the imam prostrates after the salam, do not end with him; stand up and complete your prayer."],ev:"“The imam is there to be followed.” al-Bukhari (722), Muslim (414)"}
+};
+var VCLS={before:["v-before","Prostrate before the salam"],after:["v-after","Prostrate after the salam"],none:["v-none","No prostration"],redo:["v-redo","Repeat the prayer"]};
+var wiz=document.getElementById("wiz"), path=[];
+function renderWiz(){
+  var key=path.length?path[path.length-1].k:"start", node=W[key], h="";
+  if(path.length)h+='<div class="crumbs">'+path.map(function(p){return esc(p.l);}).join(", ")+'</div>';
+  if(node.q){
+    h+='<div class="question">'+esc(node.q)+'</div><div class="opts">'+node.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+esc(o[0])+'</button>';}).join("")+'</div>';
+  }else{
+    var v=VCLS[node.v];
+    h+='<span class="verdict '+v[0]+'">'+v[1]+'</span><h3 class="part" style="margin-top:4px;font-size:1.2rem;color:var(--ink)">'+esc(node.title)+'</h3><ol style="padding-inline-start:22px">'+node.s.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><p class="ev">'+esc(node.ev)+'</p>';
+  }
+  h+='<div class="nav-btns">'+(path.length?'<button class="btn" type="button" id="wBack">Back</button><button class="btn" type="button" id="wReset">Start over</button>':'')+'</div>';
+  wiz.innerHTML=h;
+  Array.prototype.forEach.call(wiz.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){var o=node.o[+b.dataset.i];path.push({k:o[1],l:o[0]});renderWiz();});
+  });
+  var back=document.getElementById("wBack"),rs=document.getElementById("wReset");
+  if(back)back.addEventListener("click",function(){path.pop();renderWiz();});
+  if(rs)rs.addEventListener("click",function(){path=[];renderWiz();});
+}
+renderWiz();
+
+/* Cases */
+var CASES=[
+ {t:"Sick and cannot stand",k:"sick illness unable sitting",b:["Pray standing; if you can't, sitting; if you can't, on your side (the right is better) facing the qiblah; if you can't, lying on your back with your feet toward the qiblah.","If you can't do ruku and sujud, gesture with your head, lower for sujud than for ruku.","The prayer is not dropped as long as you are conscious."],e:"“Pray standing; if you cannot, then sitting; if you cannot, then on your side.” al-Bukhari (1117)"},
+ {t:"Praying on a chair",k:"chair sick old age knee",b:["Standing is a pillar for whoever can: if you can stand, stand when standing is due, and sit only when you can't.","If you can prostrate on the floor, do it; otherwise gesture while sitting, lower for sujud than for ruku.","Do not put something raised to prostrate on; gesturing is enough.","Place the chair in the row so that you are not ahead of the people next to you."],e:"“So fear Allah as much as you are able.” Quran 64:16"},
+ {t:"Traveling: shortening the prayer",k:"traveler travel shorten qasr",b:["The 4-rak'ah prayers (Dhuhr, Asr, Isha) become 2. Fajr and Maghrib are not shortened.","You start shortening once you leave the buildings of your town.","For most scholars the travel distance is about 80 km; some scholars did not set a distance and went by what people call travel.","If you intend to stay more than four days, most scholars say pray in full; scholars differ on the number of days.","A traveler praying behind a local imam prays the full 4."],e:"“There is no blame on you for shortening the prayer.” Quran 4:101. Hadith of 'A'ishah: al-Bukhari (350), Muslim (685)"},
+ {t:"Combining two prayers",k:"combine travel rain sick early late jam",b:["Dhuhr is combined with Asr, and Maghrib with Isha, either early (in the time of the first) or late (in the time of the second).","Fajr is not combined with anything, and Asr is not combined with Maghrib.","Reasons: travel, heavy rain (for most scholars), illness, and real hardship (for some scholars).","Combining is not the same as shortening: a sick person at home combines but does not shorten.","The Hanafis only allow combining at 'Arafah and Muzdalifah."],e:"The Prophet ﷺ combined in Madinah without fear or rain. Ibn Abbas said: “He did not want to burden his ummah.” Muslim (705)"},
+ {t:"Praying on a plane, train or in a car",k:"plane train car travel vehicle",b:["Voluntary prayers: allowed on a vehicle while seated, facing any direction, with gestures.","Obligatory prayers: pray on the ground if you can, before takeoff or after landing, using combining if needed.","If the time will run out on the plane, pray standing toward the qiblah if you can; otherwise, as well as you can."],e:"The Prophet ﷺ prayed on his mount in whatever direction it faced, but for obligatory prayers he got down and faced the qiblah. al-Bukhari (400)"},
+ {t:"Joining late (you missed rak'ahs with the imam)",k:"late masbuq joining group imam rak'ah",b:["Walk to the prayer calmly; don't rush.","Say the opening takbir while standing, then join the imam in whatever position he is in: bowing, prostrating or sitting.","If you catch the ruku with the imam, you have caught the rak'ah (most scholars); if you join after he rises from ruku, that rak'ah does not count.","When the imam ends with salam, don't end with him: stand saying Allahu Akbar and complete what you missed."],e:"“When you come to the prayer, come calmly. Pray what you catch, and complete what you missed.” al-Bukhari (636), Muslim (602)"},
+ {t:"I slept through a prayer or forgot it",k:"slept forgot missed make up qada",b:["Pray it as soon as you wake up or remember, even at a time when prayer is normally not allowed.","If you missed several prayers, make them up in order.","If the current prayer's time is about to end, pray it first, then make up the missed one."],e:"“Whoever forgets a prayer, let him pray it when he remembers; there is no other expiation for it.” al-Bukhari (597), Muslim (684)"},
+ {t:"I left prayer on purpose for years",k:"left on purpose repent years make up",b:["Sincere repentance is a must, and keep praying from now on.","Most scholars (the four imams) say you must make them up, as much as you can, alongside your current prayers.","Some scholars, like Ibn Taymiyyah, say making up does not count for prayers left on purpose; instead you repent and pray many voluntary prayers."],e:"View of most scholars; there is a respected difference of opinion."},
+ {t:"Periods and post-natal bleeding",k:"period menstruation postnatal bleeding woman",b:["She does not pray, and does not make up the prayers afterwards, unlike fasting.","If she becomes pure before a prayer's time ends, she must pray that prayer.","Bleeding outside the normal period (istihadah): she prays, making wudu for each prayer."],e:"'A'ishah said: “We were told to make up the fasts, but not the prayers.” Muslim (335)"},
+ {t:"No water, or I can't use it",k:"tayammum water sick wound cold",b:["Tayammum: make the intention, strike the ground or dust once with your palms, wipe your face, then the backs of your hands.","Tayammum replaces both wudu and ghusl.","If you find water after finishing the prayer, you don't repeat it.","If you find water before or during the prayer, the tayammum ends."],e:"“If you find no water, then do tayammum with clean earth.” Quran 5:6. How: hadith of 'Ammar, al-Bukhari (338), Muslim (368). No repeating: Abu Dawud (338)"},
+ {t:"I'm not sure if I lost my wudu",k:"doubt wudu waswas wind",b:["You stay pure by default, so don't leave your prayer just because of a doubt.","Your wudu only breaks when you are sure."],e:"“Let him not leave the masjid until he hears a sound or smells something.” Muslim (362), al-Bukhari (137)"},
+ {t:"I don't know the qiblah direction",k:"qiblah direction travel hotel",b:["Ask local people, or use mihrabs, a compass, or a qiblah app.","If you can't find out, do your best and pray toward the direction you think most likely.","If you find out you were wrong after the prayer, your prayer is valid. If you find out during it, turn to the qiblah and continue."],e:"View of most jurists, supported by: “Wherever you turn, there is the face of Allah.” Quran 2:115"},
+ {t:"Times when prayer is not allowed",k:"forbidden time sunrise sunset noon",b:["After Fajr prayer until the sun has risen a little (about 15 minutes after sunrise).","When the sun is at its highest, until it passes (a few minutes before Dhuhr).","After Asr prayer until sunset.","You may make up missed obligatory prayers in these times. Prayers with a reason (greeting the masjid, the sunnah of wudu) are allowed by the Shafi'is and in one report from Ahmad; most scholars do not allow them."],e:"al-Bukhari (586), Muslim (831), from 'Uqbah ibn 'Amir"},
+ {t:"Passing in front of someone praying, and the sutrah",k:"passing in front sutrah",b:["Passing between a praying person and his sutrah is forbidden, or close in front of him if he has none.","The praying person may gently push the passer back.","The imam's sutrah covers those behind him, so walking between the rows of followers is allowed when needed."],e:"“If the one passing in front of a praying person knew the sin of it, waiting forty would be better for him than passing in front.” al-Bukhari (510), Muslim (507)"},
+ {t:"Talking or alerting someone during prayer",k:"talking alert clap subhanallah phone",b:["Talking on purpose about something unrelated to the prayer breaks it.","If you talk forgetting, or not knowing the rule, your prayer is not broken for the Shafi'is and in one Hanbali report; for the Hanafis it is broken.","To alert the imam or someone else: men say “Subhanallah”, and women clap."],e:"Hadith of Mu'awiyah ibn al-Hakam: Muslim (537). “Tasbih is for men, and clapping is for women.” al-Bukhari (1203), Muslim (422)"},
+ {t:"Moving during prayer (phone, child)",k:"movement phone child mobile",b:["A small movement for a need doesn't break the prayer, like silencing your phone or carrying a child.","A lot of continuous movement without need breaks it.","Fidgeting and turning your head without need are disliked."],e:"The Prophet ﷺ prayed carrying his granddaughter Umamah; he put her down when he prostrated and picked her up when he stood. al-Bukhari (516), Muslim (543)"},
+ {t:"Food is ready, or you need the toilet",k:"food toilet need focus khushu",b:["Praying is disliked when food you want is ready, or while you need to urinate or relieve yourself.","Use the toilet or eat first, as long as there is enough time."],e:"“No prayer when food is served, nor while holding back the call of nature.” Muslim (560)"},
+ {t:"Yawning and sneezing in prayer",k:"yawn sneeze",b:["Hold back a yawn as much as you can, and put your hand over your mouth.","If you sneeze, praise Allah quietly to yourself, and don't reply to others' sneezes.","Sneezing and yawning don't break the prayer."],e:"“When one of you yawns, let him cover his mouth with his hand.” Muslim (2995)"},
+ {t:"Women: what is specific to them in prayer",k:"woman women 'awrah group",b:["The way of praying is the same for men and women at its core.","She covers her whole body except the face and hands (and the feet for the Hanafis).","She lowers her voice in recitation around men who are not her family.","Jurists recommend she keeps her limbs closer together in ruku and sujud; there are reports from the early generations on this.","Her prayer at home is better, and she may pray in the masjid."],e:"“Do not prevent the female servants of Allah from the masjids of Allah, and their homes are better for them.” Abu Dawud (567)"},
+ {t:"Jumu'ah prayer",k:"jumuah friday khutbah dhuhr",b:["It is obligatory on adult men who are not traveling; not on women, travelers or the sick, but if they pray it, it counts instead of Dhuhr.","2 rak'ahs, recited aloud, after two khutbahs.","If you catch one rak'ah with the imam, complete it as Jumu'ah; if you catch less than a rak'ah, complete it as Dhuhr, 4 rak'ahs."],e:"“When the call is made for prayer on Friday, hurry to the remembrance of Allah.” Quran 62:9. “Whoever catches one rak'ah of Jumu'ah, let him add another to it.” Ibn Majah (1121)"},
+ {t:"I forgot al-Fatiha in a rak'ah",k:"fatiha forgot recitation",b:["If you remember before ruku, recite it.","If you remember after ruku, that rak'ah doesn't count: add a rak'ah at the end and do the sahw prostrations.","Behind the imam in loud prayers: see the difference of opinion in the al-Fatiha step."],e:"“There is no prayer for whoever does not recite al-Fatiha.” al-Bukhari (756)"},
+ {t:"I don't remember if I prayed the obligatory prayer",k:"forgot doubt prayed obligatory",b:["By default you haven't prayed, so pray it as long as you are not sure you did.","If you later become sure you had prayed it, the second one counts as voluntary."],e:"The rule “certainty is not removed by doubt”, based on a hadith in Muslim (362)"},
+ {t:"I prayed the obligatory prayer twice by mistake",k:"forgot twice repeated obligatory",b:["The first is the obligatory one, and the second is voluntary.","Nothing else is required."],e:"View of most jurists"},
+ {t:"I forgot a sunnah: the opening dua, the surah, or reciting aloud",k:"forgot sunnah surah istiftah aloud",b:["Your prayer is valid, and leaving a sunnah does not require the sahw prostrations.","Some scholars allow prostrating for it, but it is not required.","If you remember the surah before ruku, recite it."],e:"View of most jurists"},
+ {t:"Frequent doubt and waswas",k:"waswas obsessive doubt repeated",b:["If you doubt so often in wudu or prayer that it has become a habit: ignore it, and go with the larger number or what feels most likely.","Repeating over and over makes waswas stronger, not weaker.","If the waswas is severe, talk to a specialist; it can be treated."],e:"View of most jurists, to remove hardship: “He has not placed any hardship on you in the religion.” Quran 22:78"}
+];
+var caseList=document.getElementById("caseList"), caseSearch=document.getElementById("caseSearch");
+function norm(s){return s.toLowerCase().replace(/[\u064B-\u0652\u0670]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");}
+function renderCases(){
+  var q=norm(caseSearch.value.trim());
+  var f=CASES.filter(function(c){return !q||norm(c.t+" "+c.k+" "+c.b.join(" ")).indexOf(q)>-1;});
+  caseList.innerHTML=f.length?f.map(function(c){
+    return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
+  }).join(""):'<p class="empty">No case matches. Try another word, like: travel, sick, doubt.</p>';
+}
+caseSearch.addEventListener("input",renderCases);
+renderCases();
+
+/* Jama'ah: masbooq calculator */
+var MP=[["Fajr",2],["Dhuhr",4],["Asr",4],["Maghrib",3],["Isha",4],["Jumu'ah",2]];
+var mS={p:1,r:3,st:"before"};
+var ORDF=["1st","2nd","3rd","4th"];
+function chipRow(el,items,cur,on){
+  el.innerHTML=items.map(function(it,i){return '<button class="chip" type="button" aria-pressed="'+(it[0]===cur)+'" data-k="'+i+'">'+esc(it[1])+'</button>';}).join("");
+  Array.prototype.forEach.call(el.children,function(b,i){b.addEventListener("click",function(){on(items[i][0]);});});
+}
+function mLine(cls,title,sub){return '<li class="'+cls+'"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</li>';}
+function renderM(){
+  var n=MP[mS.p][1];if(mS.r>n)mS.r=n;
+  chipRow(document.getElementById("mPrayer"),MP.map(function(x,i){return [i,x[0]];}),mS.p,function(v){mS.p=v;renderM();});
+  var rk=[];for(var i=1;i<=n;i++)rk.push([i,""+ORDF[i-1]]);
+  chipRow(document.getElementById("mRak"),rk,mS.r,function(v){mS.r=v;renderM();});
+  chipRow(document.getElementById("mState"),[["before","Before he rose from ruku"],["after","After he rose from ruku"]],mS.st,function(v){mS.st=v;renderM();});
+  var r=mS.r,before=mS.st==="before",caught=n-r+(before?1:0),jum=mS.p===5,total=(jum&&caught===0)?4:n,missed=total-caught,h=[],own=0;
+  var sum=(jum&&caught===0)?"You did not catch a rak'ah of Jumu'ah: follow the imam, then complete it as Dhuhr, 4 rak'ahs.":("You caught "+arNum(caught)+" of "+arNum(n)+" rak'ahs, and make up "+arNum(missed)+" after the imam's salam.");
+  if(before)h.push(mLine("count","Say the opening takbir while standing, then follow the imam","If you find him in ruku, it is better to say a second Allahu Akbar and bow with him. If you settle in ruku before he rises, you caught the rak'ah, and al-Fatiha is dropped for that rak'ah."));
+  else h.push(mLine("imam","Say the opening takbir while standing, then say Allahu Akbar and go down to the imam's position","Don't wait for him to stand; join him prostrating or sitting, as he is."));
+  for(var j=r;j<=n;j++){
+    var counted=j>r||before;
+    if(counted){
+      own++;
+      h.push(mLine("count","Imam's "+ORDF[j-1]+" rak'ah: it counts for you as your "+ORDF[own-1],(own===2&&n>2&&j!==2&&j!==n)?"It is your 2nd, but the imam does not sit here, so don't sit: following him is a must, and your first tashahhud drops because of him.":""));
+    }else h.push(mLine("imam","Imam's "+ORDF[j-1]+" rak'ah: follow him, but it does not count for you",""));
+    if(j===2&&n>2)h.push(mLine("sit","The imam sits for the first tashahhud: sit with him",own===2?"This is your first tashahhud too.":"It is not your tashahhud place, but you follow him and recite the tashahhud."));
+    if(j===n)h.push(mLine("sit","The imam sits for the final tashahhud: sit with him",missed>0?(own===2&&n>2?"This is your first tashahhud: recite the first tashahhud, repeat it or make dua, and don't end with salam with him.":"Recite the tashahhud, repeat it or make dua, and don't end with salam with him."):"This is your final tashahhud too: tashahhud, then the prayer on the Prophet, then dua, then end with salam after him."));
+  }
+  if(missed>0){
+    h.push(mLine("make","The imam ends with salam: don't end with him; stand up saying Allahu Akbar after his second salam","then complete your prayer on your own."));
+    for(var k=1;k<=missed;k++){
+      own++;
+      h.push(mLine("make","Your "+ORDF[own-1]+" rak'ah (make-up)",k<=2?"Al-Fatiha and a surah for most scholars, because what you make up is the start of your prayer for recitation. For the Shafi'is, what you prayed with the imam is the start of your prayer, so here you recite al-Fatiha only if it is your 3rd or 4th.":"Al-Fatiha only."));
+      if(own===2&&total>2)h.push(mLine("sit","Sit for the first tashahhud, then stand","Because it is your 2nd rak'ah: what counts here is your own number of rak'ahs, not the imam's."));
+      if(own===total)h.push(mLine("sit","Final tashahhud, then salam","If the imam did the sahw prostrations after his salam, do them after you finish your prayer."));
+    }
+  }
+  document.getElementById("mOut").innerHTML='<p class="msum">'+sum+'</p><ol class="mtl">'+h.join("")+'</ol><p class="note"><b>The rule: </b>whatever you catch with the imam, follow him in everything, and a rak\'ah counts if you catch the ruku. After the imam\'s salam, go by your own number of rak\'ahs: sit for tashahhud after your 2nd and at the end of your prayer. “Pray what you catch, and complete what you missed.” al-Bukhari (636), Muslim (602).</p>';
+}
+renderM();
+var JCASES=[
+ {t:"Do I recite al-Fatiha behind the imam, or just listen?",b:["Shafi'is: the follower must recite it in every rak'ah, in quiet and loud prayers, during the imam's pauses or quietly.","Hanbalis: not required; it is recommended to recite it in quiet prayers and in the imam's pauses in loud prayers, and to listen when the imam recites.","Malikis: recommended in quiet prayers; disliked in loud prayers, where you listen.","Hanafis: the follower does not recite behind the imam, in quiet or loud prayers.","If you join late and catch the imam in ruku, al-Fatiha is dropped for that rak'ah (most scholars)."],e:"“There is no prayer for whoever does not recite al-Fatiha.” al-Bukhari (756). “When the Quran is recited, listen to it and be silent.” Quran 7:204. Hadith of 'Ubadah: “Do not do it, except for the Mother of the Book (al-Fatiha).” Abu Dawud (823)"},
+ {t:"When does a rak'ah with the imam count for me?",b:["It counts if you catch the imam in ruku and settle in ruku before he raises his head (most scholars).","If the imam rises before you bow, you missed that rak'ah: follow him in sujud, but don't count it.","If you're not sure whether you caught the ruku with him, assume you didn't: make up that rak'ah; many scholars say you also do the sahw prostrations."],e:"Abu Bakrah bowed before reaching the row, and the Prophet ﷺ did not tell him to repeat: al-Bukhari (783)"},
+ {t:"I arrived while the imam was in sujud or tashahhud: join or wait?",b:["Join right away: say the opening takbir standing, then go down to his position.","This rak'ah doesn't count for you, but you get the reward for what you caught."],e:"“When one of you comes to the prayer and the imam is in a position, let him do as the imam does.” at-Tirmidhi (591)"},
+ {t:"When do I sit for tashahhud if I joined late?",b:["With the imam: sit whenever he sits, even if it's not your tashahhud place, and stand whenever he stands, even if it's your 2nd.","After the imam's salam: go by your own number of rak'ahs: sit for the first tashahhud after your 2nd (in 3- and 4-rak'ah prayers), and for the final one at the end of your prayer.","Example: you caught one rak'ah of Maghrib: after the imam's salam, pray one rak'ah, sit for the first tashahhud, then pray the 3rd, then the final tashahhud.","Try the calculator above for any prayer."],e:"“Pray what you catch, and complete what you missed.” al-Bukhari (636), Muslim (602)"},
+ {t:"What do I say when I sit with the imam outside my tashahhud place?",b:["Recite the tashahhud, then repeat it or make dua until the imam stands or ends with salam.","Don't end with salam with the imam if part of your prayer is left."],e:"View of most jurists"},
+ {t:"When do I stand to make up what I missed?",b:["After the imam finishes both salams; don't stand before his salam.","Stand up saying Allahu Akbar, and complete what is left."],e:"View of most jurists, because following the imam is required until his prayer ends"},
+ {t:"I only said Allahu Akbar for ruku, not the opening takbir",b:["The opening takbir is a pillar, and it must be said while standing.","If you meant your single takbir, said while standing, as the opening takbir, it counts and you caught the rak'ah.","If you said it while going down to ruku and never said it standing, your prayer did not start (most scholars), so repeat it."],e:"“Its opening is the takbir and its closing is the salam.” Abu Dawud (61)"},
+ {t:"Following the imam: don't go ahead of him or lag behind",b:["Move after the imam finishes his move, not before him or with him.","Going ahead of the imam into a pillar on purpose breaks the prayer, according to many scholars.","Lagging far behind him without a reason is disliked."],e:"“The imam is there to be followed.” al-Bukhari (722). “Doesn't the one who raises his head before the imam fear that Allah will make his head like a donkey's?” al-Bukhari (691), Muslim (427)"},
+ {t:"Where do I stand in a group prayer?",b:["One follower stands to the imam's right, level with him.","Two or more stand behind him.","Women stand behind the men's rows.","Fill the first row, then the next, and close the gaps."],e:"Hadith of Ibn Abbas, who stood on the Prophet's ﷺ left and was moved to his right: al-Bukhari (699)"},
+ {t:"I prayed alone behind the row",b:["If you find a gap in the row, step into it.","If you pray a full rak'ah alone behind the row without a reason: invalid for the Hanbalis; valid but disliked for most scholars.","If the row is full, many scholars say it's fine."],e:"Hadith of Wabisah: the Prophet ﷺ saw a man praying alone behind the row and told him to repeat. Abu Dawud (682), at-Tirmidhi (230)"},
+ {t:"The iqamah was called and I wanted to pray the sunnah",b:["Don't start a voluntary prayer after the iqamah; join the imam.","If you were already in a voluntary prayer when the iqamah was called: finish it quickly if you won't miss the group prayer; otherwise, many scholars say stop it.","You can make up the sunnah of Fajr after the prayer, or after the sun has risen."],e:"“When the iqamah is called, there is no prayer except the obligatory one.” Muslim (710)"},
+ {t:"The imam made a mistake: how do I alert him? And what if he stands for an extra rak'ah?",b:["Men say “Subhanallah”, and women clap.","If the imam stands for an extra rak'ah and you are sure, don't follow him; wait sitting until he ends, then end with salam with him.","If he skips the first tashahhud and stands, follow him.","If he does the sahw prostrations, do them with him."],e:"“Tasbih is for men, and clapping is for women.” al-Bukhari (1203), Muslim (422)"},
+ {t:"I made a mistake while following the imam",b:["The imam carries the follower's mistakes, so you don't do the sahw prostrations (most scholars).","If you joined late and make a mistake in what you make up after the imam's salam, do the sahw prostrations.","If you missed a pillar like ruku, you must do it; the imam doesn't carry that."],e:"View of most jurists"},
+ {t:"A traveler behind a local imam, and a local behind a traveling imam",b:["A traveler praying behind a local imam prays the full 4.","A local behind a traveling imam who shortens: stand after the imam's salam and complete your prayer."],e:"Ibn Abbas was asked about a traveler praying 4 behind a local imam, and said: “That is the sunnah of Abul-Qasim ﷺ.” Muslim (688)"},
+ {t:"When do I get the reward of praying in a group?",b:["Hanafis, Shafi'is and Hanbalis: by catching any part of the prayer before the imam's salam.","Malikis: by catching a full rak'ah."],e:"A respected difference between the schools"},
+ {t:"I missed the whole group prayer",b:["Pray alone, or pray in a second group with others who missed it.","Someone who already prayed is encouraged to pray with a person who comes alone, so that person gets the group reward."],e:"“Who will give charity to this man by praying with him?” Abu Dawud (574), at-Tirmidhi (220)"}
+];
+document.getElementById("jList").innerHTML=JCASES.map(function(c){
+  return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
+}).join("");
+
+/* Adhkar */
+var ADK=[
+ {t:"أَسْتَغْفِرُ اللَّهَ",n:3,src:"Muslim (591)"},
+ {t:"اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",n:1,src:"Muslim (591)"},
+ {t:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",n:1,src:"al-Bukhari (844), Muslim (593)"},
+ {t:"سُبْحَانَ اللَّهِ",n:33,src:"Muslim (597)"},
+ {t:"الْحَمْدُ لِلَّهِ",n:33,src:"Muslim (597)"},
+ {t:"اللَّهُ أَكْبَرُ",n:33,src:"Muslim (597)"},
+ {who:"To complete one hundred",t:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:1,src:"“His sins are forgiven, even if they are like the foam of the sea.” Muslim (597)"},
+ {who:"Ayat al-Kursi",t:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",n:1,src:"Quran 2:255. Its virtue after every prayer: an-Nasa'i in as-Sunan al-Kubra, graded authentic by al-Albani"},
+ {who:"The last three surahs (al-Mu'awwidhat)",t:"سورة الإخلاص، وسورة الفلق، وسورة الناس",n:1,src:"Abu Dawud (1523), at-Tirmidhi (2903). Some scholars say read them 3 times after Fajr and Maghrib"},
+ {who:"After Fajr and Maghrib only",t:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:10,src:"at-Tirmidhi (3474)"}
+];
+var counts=ADK.map(function(){return 0;});
+var adkList=document.getElementById("adkList");
+function renderAdk(){
+  adkList.innerHTML=ADK.map(function(a,i){
+    var full=counts[i]>=a.n;
+    return '<div class="dhikr adk">'+(a.who?'<div class="who">'+esc(a.who)+'</div>':'')+'<p class="ar">'+esc(a.t)+'</p>'+tlHtml(a.t)+'<div class="meta"><span class="cnt">× '+arNum(a.n)+'</span><span>'+esc(a.src)+'</span></div>'+
+      '<div class="counter"><button class="tap'+(full?' full':'')+'" type="button" data-i="'+i+'" aria-live="polite">'+(full?'Done: ':'')+arNum(counts[i])+' / '+arNum(a.n)+'</button><button class="reset" type="button" data-r="'+i+'" aria-label="Reset counter">Reset</button></div></div>';
+  }).join("");
+}
+adkList.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.i!==undefined){var i=+t.dataset.i;if(counts[i]<ADK[i].n){counts[i]++;if(counts[i]===ADK[i].n&&navigator.vibrate){try{navigator.vibrate(60);}catch(err){}}}}
+  else if(t.dataset.r!==undefined){counts[+t.dataset.r]=0;}
+  var y=window.scrollY;renderAdk();window.scrollTo(0,y);
+  var key=t.dataset.i!==undefined?'[data-i="'+t.dataset.i+'"]':'[data-r="'+t.dataset.r+'"]';
+  var nb=adkList.querySelector(key);if(nb){nb.focus({preventScroll:true});if(t.dataset.i!==undefined)nb.classList.add("bump");}
+});
+document.getElementById("resetAll").addEventListener("click",function(){counts=counts.map(function(){return 0;});renderAdk();});
+renderAdk();
+
+/* Tabs routing */
+var VIEWS=["steps","prayers","sahw","cases","jamaah","adhkar","rules"];
+var tabs=document.querySelectorAll(".tab");
+function show(v){
+  if(VIEWS.indexOf(v)<0)v="steps";
+  VIEWS.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
+  Array.prototype.forEach.call(tabs,function(t){var on=t.dataset.view===v;t.setAttribute("aria-selected",on?"true":"false");if(on&&t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"center"});});
+}
+Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",function(){
+  if(location.hash==="#"+t.dataset.view)show(t.dataset.view);else location.hash=t.dataset.view;
+  window.scrollTo({top:document.querySelector("header.tabs").offsetTop,behavior:"smooth"});
+});});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
+show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
