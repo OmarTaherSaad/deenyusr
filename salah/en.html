@@ -6,9 +6,6 @@
 <title>How to Pray, the Way the Prophet Prayed | Deen Yusr</title>
 <meta name="description" content="A simple, interactive step-by-step prayer guide with animations, what to say in each position with transliteration, forgetting (sahw), joining late, and special cases, with proofs and the views of the schools.">
 <link rel="canonical" href="https://deenyusr.com/salah/en">
-<link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/">
-<link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en">
-<link rel="alternate" hreflang="x-default" href="https://deenyusr.com/salah/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">
 <meta property="og:title" content="How to Pray, the Way the Prophet Prayed | Deen Yusr"><meta property="og:description" content="A simple, interactive step-by-step prayer guide with animations, what to say in each position with transliteration, forgetting (sahw), joining late, and special cases, with proofs and the views of the schools.">
 <meta property="og:url" content="https://deenyusr.com/salah/en"><meta property="og:locale" content="en_US">
@@ -18,6 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=4755b2e6">
+<script src="/assets/site.js?v=0e8bca5d" defer></script>
+<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/">
+<link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en">
+<link rel="alternate" hreflang="x-default" href="https://deenyusr.com/salah/">
 <style>
 :root{
   --bg:#F2F4F7;--surface:#FFFFFF;--surface2:#E9EDF3;--ink:#172033;--muted:#566176;
@@ -60,7 +63,6 @@ button,input{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2.1rem,7vw,3.4rem);color:var(--lapis);letter-spacing:0}
 .hero p.hadith{font-family:"Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.7rem;margin:10px 0 2px}
 .hero p.src{color:var(--muted);font-size:.9rem;margin:0}
-.theme-btn{position:absolute;inset-inline-end:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;cursor:pointer}
 
 /* Tabs */
 header.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -222,17 +224,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .verdict{animation:pop .35s ease-out}
-.lang-btn{position:absolute;inset-inline-start:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink);text-decoration:none;font-weight:600}
 .hadith{font-family:inherit;font-style:italic}.dhikr .ar{direction:rtl;text-align:right}.dhikr .tl{margin:.5rem 0 0;font-style:italic;font-weight:600;line-height:1.6}.dhikr .mean{margin:.35rem 0 0;color:var(--muted);line-height:1.6}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="site-nav" aria-label="Main menu"><div class="site-nav-in"><a class="brand" href="/en"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>Deen Yusr</span></a><ul class="nav-links"><li><a href="/en">Home</a></li><li><a href="/salah/en" aria-current="page">Prayer guide</a></li></ul><div class="nav-tools"><a class="lang-switch" href="/salah/" hreflang="ar" lang="ar">العربية</a><button class="theme-toggle" id="themeBtn" type="button" data-dark="Dark mode" data-light="Light mode" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div></nav>
 
 <div class="hero">
   <svg class="pattern" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="44"/></g></svg>
   <div class="wrap">
-    <a class="lang-btn" href="ar" lang="ar">العربية</a>
-    <button class="theme-btn" id="themeBtn" type="button">Dark mode</button>
     <h1>Pray the way the Prophet ﷺ prayed</h1>
     <p class="hadith">“Pray as you have seen me praying.”</p>
     <p class="src">Reported by al-Bukhari (631) from Malik ibn al-Huwayrith</p>
@@ -251,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
   </nav>
 </header>
 
-<main class="wrap">
+<main id="content" class="wrap">
 
   <section class="view" id="v-steps" aria-label="How to pray">
     <p class="lead">Step by step: what to do, what to say, the proof, and where the schools of fiqh differ.</p>
@@ -363,8 +364,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     <p>Hadith numbers: al-Bukhari as in Fath al-Bari, Muslim as numbered by Muhammad Fu'ad 'Abd al-Baqi, and Abu Dawud, at-Tirmidhi and Ibn Majah in the common numbering. This guide is for learning and is not a fatwa; for your own situation, ask trusted scholars.</p>
   </div>
 </footer>
+<footer class="site-foot"><div class="site-foot-in"><p class="sadaqa"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>Made as a sadaqa on behalf of Omar Taher Saad</span></p><ul class="foot-links" aria-label="Site links"><li><a href="/en">Home</a></li><li><a href="/salah/en">Prayer guide</a></li><li><a href="/salah/" hreflang="ar" lang="ar">العربية</a></li></ul><p class="foot-note">For learning, not a fatwa.</p></div></footer>
 
-<script>try{localStorage.setItem("salahLang","en")}catch(e){}</script>
 <script>
 /* 2D side-view prayer figure. Math coords: x forward (qibla, screen right), y up.
    Angle convention for every segment: 0 = pointing down, 90 = forward, 180 = up, -90 = backward. */
@@ -893,14 +894,7 @@ if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
 (function(){
 "use strict";
 
-/* Theme */
-var root=document.documentElement, themeBtn=document.getElementById("themeBtn");
-function isDark(){var t=root.getAttribute("data-theme");if(t)return t==="dark";return window.matchMedia("(prefers-color-scheme: dark)").matches;}
-function paintThemeBtn(){themeBtn.textContent=isDark()?"Light mode":"Dark mode";}
-try{var saved=localStorage.getItem("salah-theme");if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);}catch(e){}
-paintThemeBtn();
-themeBtn.addEventListener("click",function(){var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("salah-theme",next);}catch(e){}paintThemeBtn();});
-
+/* Theme and language switch: /assets/site.js, shared by every page */
 /* Helpers */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var BADGE={shart:["b-shart","Condition"],rukn:["b-rukn","Pillar"],wajib:["b-wajib","Obligatory"],sunna:["b-sunna","Sunnah"],move:["b-move","Moving"]};
