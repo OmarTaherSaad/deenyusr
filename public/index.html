@@ -3,69 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دين يسر | Deen Yusr</title>
-<meta name="description" content="دين يسر: شروح إسلامية مبسّطة وتفاعلية للشباب، بالعربية والإنجليزية. Deen Yusr: simple, interactive Islamic guides for young people, in Arabic and English.">
+<title>دين يسر | شروح إسلامية مبسّطة للشباب</title>
+<meta name="description" content="دين يسر: شروح إسلامية مبسّطة وتفاعلية للشباب، بالعربية والإنجليزية.">
 <link rel="canonical" href="https://deenyusr.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">
-<meta property="og:title" content="دين يسر | Deen Yusr"><meta property="og:url" content="https://deenyusr.com/">
-<meta property="og:description" content="شروح إسلامية مبسّطة وتفاعلية للشباب. Simple, interactive Islamic guides for young people.">
+<meta property="og:title" content="دين يسر | شروح إسلامية مبسّطة للشباب"><meta property="og:description" content="دين يسر: شروح إسلامية مبسّطة وتفاعلية للشباب، بالعربية والإنجليزية.">
+<meta property="og:url" content="https://deenyusr.com/"><meta property="og:locale" content="ar_AR">
 <meta name="theme-color" content="#1E3F7A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=4755b2e6">
+<script src="/assets/site.js?v=0e8bca5d" defer></script>
+<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;try{if(document.referrer&&new URL(document.referrer).host===location.host)return}catch(e){}var p=null;try{p=localStorage.getItem("lang")||localStorage.getItem("salahLang")}catch(e){}var n=(navigator.language||"").toLowerCase();if(p==="en"||(!p&&n&&n.indexOf("ar")!==0))location.replace("/en"+location.search+location.hash)})()</script>
+<link rel="alternate" hreflang="ar" href="https://deenyusr.com/">
+<link rel="alternate" hreflang="en" href="https://deenyusr.com/en">
+<link rel="alternate" hreflang="x-default" href="https://deenyusr.com/">
 <style>
-:root{--bg:#F2F4F7;--surface:#FFFFFF;--ink:#172033;--muted:#566176;--lapis:#1E3F7A;--lapis-soft:#E3EAF6;--gold:#8F6A1E;--line:#D7DDE6;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0C1424;--surface:#142039;--ink:#E8EDF6;--muted:#9EABC2;--lapis:#8FB1EE;--lapis-soft:#1D3157;--gold:#E0BD6E;--line:#273657;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.6}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{padding:56px 0 28px;text-align:center}
-.mark{width:64px;height:64px;color:var(--lapis)}
-h1{margin:10px 0 4px;font-size:clamp(2rem,7vw,2.8rem);line-height:1.2;color:var(--lapis)}
-h1 span{display:block;text-align:center;font-size:.55em;font-weight:500;color:var(--muted);letter-spacing:.02em}
-.verse{font-family:"Scheherazade New",serif;font-size:1.6rem;margin:18px 0 0}
-.verse-en{margin:2px 0 0;color:var(--muted);font-style:italic}
+.intro{padding:48px 0 28px;text-align:center}
+.intro .mark{width:64px;height:64px;color:var(--lapis)}
+.intro h1{margin:10px 0 4px;font-size:clamp(2rem,7vw,2.8rem);line-height:1.2;color:var(--lapis)}
+.intro .tagline{margin:0;color:var(--muted);font-size:1.05rem}
+.verse{font-family:"Scheherazade New",serif;font-size:1.6rem;margin:22px 0 0}
+.verse-tr{margin:2px 0 0;color:var(--muted);font-style:italic}
 .src{color:var(--muted);font-size:.85rem;margin:2px 0 0}
-.cards{display:grid;gap:14px;margin:12px 0 40px}
-.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
-.card:hover{border-color:var(--lapis);transform:translateY(-2px)}
+main{padding-bottom:48px}
+.cards{display:grid;gap:14px;margin:12px 0 0}
+.card{position:relative;display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+a.card:hover{border-color:var(--lapis);transform:translateY(-2px);box-shadow:0 6px 20px rgba(20,32,57,.08)}
 .card h2{margin:0;font-size:1.35rem;color:var(--lapis)}
 .card p{margin:6px 0 0;color:var(--muted)}
-.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.langs a{background:var(--lapis-soft);color:var(--lapis);border-radius:999px;padding:6px 16px;text-decoration:none;font-weight:700}
-.soon{border-style:dashed;color:var(--muted)}
+.card .go{display:inline-block;margin-top:14px;background:var(--lapis);color:var(--surface);border-radius:999px;padding:6px 18px;font-weight:700}
+.soon{border-style:dashed}
 .soon h2{color:var(--muted)}
-footer{padding:0 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
-[lang="en"]{direction:ltr;text-align:start}
-.cards [lang="en"]{text-align:left}
+@media (prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="9" fill="currentColor"/></svg>
-  <h1>دين يسر<span lang="en">Deen Yusr</span></h1>
-  <p class="verse">«إِنَّ الدِّينَ يُسْرٌ»</p>
-  <p class="verse-en" lang="en" style="text-align:center">“The religion is ease.”</p>
-  <p class="src">البخاري (39) · al-Bukhari (39)</p>
+<a class="skip" href="#content">انتقل إلى المحتوى</a>
+<nav class="site-nav" aria-label="القائمة الرئيسية"><div class="site-nav-in"><a class="brand" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>دين يسر</span></a><ul class="nav-links"><li><a href="/" aria-current="page">الرئيسية</a></li><li><a href="/salah/">دليل الصلاة</a></li></ul><div class="nav-tools"><a class="lang-switch" href="/en" hreflang="en" lang="en">English</a><button class="theme-toggle" id="themeBtn" type="button" data-dark="الوضع الليلي" data-light="الوضع النهاري" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div></nav>
+<header class="intro wrap">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg>
+  <h1>دين يسر</h1>
+  <p class="tagline">شروح إسلامية مبسّطة وتفاعلية للشباب</p>
+  <p class="verse" lang="ar">«إِنَّ الدِّينَ يُسْرٌ»</p>
+    <p class="src">رواه البخاري (39)</p>
 </header>
-<main class="wrap">
+<main id="content" class="wrap">
   <div class="cards">
-    <div class="card">
+    <a class="card" href="/salah/">
       <h2>كيف تصلي كما صلّى النبي ﷺ</h2>
       <p>خطوة بخطوة مع رسوم متحركة: ماذا تفعل، وماذا تقول، والسهو، وصلاة الجماعة، والحالات الخاصة.</p>
-      <div lang="en"><h2 style="margin-top:14px">How to pray, the way the Prophet ﷺ prayed</h2>
-      <p>Step by step with animations: what to do, what to say, forgetting, group prayer and special cases.</p></div>
-      <div class="langs"><a href="/salah/ar">العربية</a><a href="/salah/en" lang="en">English</a></div>
-    </div>
+      <span class="go">ابدأ الدليل</span>
+    </a>
     <div class="card soon">
       <h2>شروح أخرى قريبا</h2>
-      <p lang="en">More guides are on the way.</p>
+      <p>نعمل على شروح جديدة، إن شاء الله.</p>
     </div>
   </div>
 </main>
-<footer class="wrap">
-  <p>للتعلّم وليس فتوى. · For learning, not a fatwa.</p>
-</footer>
+<footer class="site-foot"><div class="site-foot-in"><p class="sadaqa"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>صُنع هذا الموقع صدقةً عن عمر طاهر سعد</span></p><ul class="foot-links" aria-label="روابط الموقع"><li><a href="/">الرئيسية</a></li><li><a href="/salah/">دليل الصلاة</a></li><li><a href="/en" hreflang="en" lang="en">English</a></li></ul><p class="foot-note">للتعلّم وليس فتوى.</p></div></footer>
 </body>
 </html>
