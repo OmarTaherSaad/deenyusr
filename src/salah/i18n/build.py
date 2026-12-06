@@ -5,7 +5,7 @@ Every Arabic string in the source page is looked up in translations.json by its 
 (null keeps the source text) and "en" the English ("__KEEP__" keeps the Arabic, for words
 said in prayer). Run from anywhere: python3 src/salah/i18n/build.py
 """
-import json, re, os
+import json, re, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 SRC = os.path.join(HERE, '..', 'salah_source.html')
@@ -117,16 +117,17 @@ def build(lang):
 ar = build('ar')
 en = build('en')
 
-# switch links and page language
-SW_CSS = '.lang-btn{position:absolute;inset-inline-start:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink);text-decoration:none;font-weight:600}'
-def common(h, other_href, other_label):
-    h = h.replace('</style>', SW_CSS + '\n</style>', 1)
-    h = h.replace('<button class="theme-btn" id="themeBtn" type="button">', '<a class="lang-btn" href="' + other_href + '" lang="' + ('en' if other_href == 'en' else 'ar') + '">' + other_label + '</a>\n    <button class="theme-btn" id="themeBtn" type="button">', 1)
-    h = h.replace('<script>', '<script>try{localStorage.setItem("salahLang","' + ('ar' if other_href == 'en' else 'en') + '")}catch(e){}</script>\n<script>', 1)
+# site navigation bar, footer and shared assets (src/site/layout.py)
+sys.path.insert(0, os.path.join(ROOT, 'src', 'site'))
+import layout
+
+def common(h, lang, redirect=False):
+    h = h.replace('<style>', layout.head(lang, 'salah', redirect) + '<style>', 1)
+    h = h.replace('<body>\n', '<body>\n' + layout.nav(lang, 'salah'), 1)
+    h = h.replace('<main class="wrap">', '<main id="content" class="wrap">', 1)
+    h = h.replace('</footer>\n', '</footer>\n' + layout.footer(lang, 'salah'), 1)
     return h
 
-ar = common(ar, 'en', 'English')
-en = common(en, 'ar', 'العربية')
 en = en.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">', 1)
 assert '<html lang="en" dir="ltr">' in en
 
@@ -168,9 +169,6 @@ def seo(h, lang, url):
         title, desc = 'How to Pray, the Way the Prophet Prayed | Deen Yusr', 'A simple, interactive step-by-step prayer guide with animations, what to say in each position with transliteration, forgetting (sahw), joining late, and special cases, with proofs and the views of the schools.'
     tags = ('<meta name="description" content="' + desc + '">\n'
             '<link rel="canonical" href="' + url + '">\n'
-            '<link rel="alternate" hreflang="ar" href="' + SITE + '/salah/">\n'
-            '<link rel="alternate" hreflang="en" href="' + SITE + '/salah/en">\n'
-            '<link rel="alternate" hreflang="x-default" href="' + SITE + '/salah/">\n'
             '<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">\n'
             '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">\n'
             '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + ('ar_AR' if lang == 'ar' else 'en_US') + '">\n'
@@ -179,9 +177,10 @@ def seo(h, lang, url):
     h = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', h, count=1, flags=re.S)
     return h.replace('</title>', '</title>\n' + tags, 1)
 
-# Arabic main page: sends English-language visitors to en unless they chose Arabic before (never bots)
-RED = '<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var p=null;try{p=localStorage.getItem("salahLang")}catch(e){}var n=(navigator.language||"").toLowerCase();if(p==="en"||(!p&&n&&n.indexOf("ar")!==0)){location.replace("en"+location.hash);}})();</script>\n'
-main = ar.replace('<script>try{localStorage', RED + '<script>try{localStorage', 1)
+# /salah/ sends visitors who chose English (or whose browser is not Arabic) to /salah/en; ar.html never redirects
+main = common(ar, 'ar', redirect=True)
+ar = common(ar, 'ar')
+en = common(en, 'en')
 os.makedirs(OUT, exist_ok=True)
 for name, html, lang, url in [('index.html', main, 'ar', SITE + '/salah/'), ('ar.html', ar, 'ar', SITE + '/salah/'), ('en.html', en, 'en', SITE + '/salah/en')]:
     open(os.path.join(OUT, name), 'w', encoding='utf-8').write(seo(html, lang, url))

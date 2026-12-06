@@ -26,10 +26,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Rebuild the salah pages and fail if public/ is stale
+      - name: Rebuild the site and fail if public/ is stale
         run: |
-          python3 src/salah/i18n/build.py
-          git diff --exit-code -- public/ || { echo "::error::public/ is out of date. Run: python3 src/salah/i18n/build.py and commit."; exit 1; }
+          python3 src/site/build.py
+          if [ -n "$(git status --porcelain -- public/)" ]; then git status --short -- public/; echo "::error::public/ is out of date. Run: python3 src/site/build.py and commit."; exit 1; fi
 
       - name: Push public/ to the hostinger branch
         run: |

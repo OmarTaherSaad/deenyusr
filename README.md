@@ -6,19 +6,27 @@ The site is plain static HTML (no server code, no database), so it runs on any s
 
 | Page | URL |
 |---|---|
-| Home | `/` |
-| How to pray (Arabic, sends non-Arabic browsers to English) | `/salah/` |
-| How to pray, Arabic | `/salah/ar.html` |
-| How to pray, English | `/salah/en.html` (also `/salah/en`) |
+| Home, Arabic (sends visitors who chose English, or non-Arabic browsers, to `/en`) | `/` |
+| Home, English | `/en` |
+| How to pray, Arabic (same redirect, to `/salah/en`) | `/salah/` |
+| How to pray, Arabic, never redirects | `/salah/ar` |
+| How to pray, English | `/salah/en` |
+
+Every page shares one navigation bar (with language switch and dark mode) and one footer. The language of the last page read is saved site-wide, and the redirects above only happen when a visitor arrives from outside the site.
 
 ## Layout
 
 ```
 public/                  what goes online (the web root)
-  index.html             home page
+  index.html, en.html    home page (built)
+  assets/                site.css, site.js (built)
   salah/                 built pages: index.html, ar.html, en.html (do not edit by hand)
   .htaccess              HTTPS, one host, clean URLs, cache and security headers
-  404.html, favicon.svg, robots.txt, sitemap.xml
+  404.html, sitemap.xml  built; favicon.svg, robots.txt by hand
+src/site/
+  build.py               builds the whole site (home, 404, sitemap, assets, then the salah guide)
+  layout.py              page map (Arabic and English URL of each page), nav bar, footer, UI strings
+  site.css, site.js      shared styles and script (theme, saved language)
 src/salah/
   salah_source.html      the salah page source (original Arabic, all logic, styles, animation)
   i18n/translations.json simplified Arabic and English for every Arabic string in the source
@@ -32,8 +40,8 @@ src/salah/
 
 1. Edit `src/salah/salah_source.html` (or `src/salah/figure/*.js`, then run `python3 src/salah/figure/inject.py`).
 2. Add or update the matching entries in `src/salah/i18n/translations.json`. Each Arabic text maps to a list of `{"ar": ..., "en": ...}`. `"ar": null` keeps the source Arabic, `"en": "__KEEP__"` keeps the Arabic on the English page (words said in prayer, which get transliteration and meaning from `build.py`). The build stops and names any text with no entry.
-3. Run `python3 src/salah/i18n/build.py`.
-4. Open `public/salah/en.html` and `public/salah/ar.html` in a browser, then commit `src/` and `public/` together.
+3. Run `python3 src/site/build.py`.
+4. Serve `public/` and open `/salah/en` and `/salah/ar`, then commit `src/` and `public/` together.
 
 CI fails if `public/` does not match a fresh build.
 

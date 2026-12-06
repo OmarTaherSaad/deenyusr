@@ -6,9 +6,6 @@
 <title>كيف تصلي كما صلّى النبي ﷺ | دين يسر</title>
 <meta name="description" content="دليل تفاعلي مبسّط لصفة الصلاة خطوة بخطوة مع رسوم متحركة، وماذا تقول في كل ركن، وسجود السهو، والمسبوق، والحالات الخاصة، بالأدلة وأقوال المذاهب.">
 <link rel="canonical" href="https://deenyusr.com/salah/">
-<link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/">
-<link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en">
-<link rel="alternate" hreflang="x-default" href="https://deenyusr.com/salah/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">
 <meta property="og:title" content="كيف تصلي كما صلّى النبي ﷺ | دين يسر"><meta property="og:description" content="دليل تفاعلي مبسّط لصفة الصلاة خطوة بخطوة مع رسوم متحركة، وماذا تقول في كل ركن، وسجود السهو، والمسبوق، والحالات الخاصة، بالأدلة وأقوال المذاهب.">
 <meta property="og:url" content="https://deenyusr.com/salah/"><meta property="og:locale" content="ar_AR">
@@ -18,6 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=4755b2e6">
+<script src="/assets/site.js?v=0e8bca5d" defer></script>
+<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;try{if(document.referrer&&new URL(document.referrer).host===location.host)return}catch(e){}var p=null;try{p=localStorage.getItem("lang")||localStorage.getItem("salahLang")}catch(e){}var n=(navigator.language||"").toLowerCase();if(p==="en"||(!p&&n&&n.indexOf("ar")!==0))location.replace("/salah/en"+location.search+location.hash)})()</script>
+<link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/">
+<link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en">
+<link rel="alternate" hreflang="x-default" href="https://deenyusr.com/salah/">
 <style>
 :root{
   --bg:#F2F4F7;--surface:#FFFFFF;--surface2:#E9EDF3;--ink:#172033;--muted:#566176;
@@ -60,7 +64,6 @@ button,input{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2.1rem,7vw,3.4rem);color:var(--lapis);letter-spacing:0}
 .hero p.hadith{font-family:"Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;font-size:1.7rem;margin:10px 0 2px}
 .hero p.src{color:var(--muted);font-size:.9rem;margin:0}
-.theme-btn{position:absolute;inset-inline-end:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;cursor:pointer}
 
 /* Tabs */
 header.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -222,16 +225,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .verdict{animation:pop .35s ease-out}
-.lang-btn{position:absolute;inset-inline-start:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
+<a class="skip" href="#content">انتقل إلى المحتوى</a>
+<nav class="site-nav" aria-label="القائمة الرئيسية"><div class="site-nav-in"><a class="brand" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>دين يسر</span></a><ul class="nav-links"><li><a href="/">الرئيسية</a></li><li><a href="/salah/" aria-current="page">دليل الصلاة</a></li></ul><div class="nav-tools"><a class="lang-switch" href="/salah/en" hreflang="en" lang="en">English</a><button class="theme-toggle" id="themeBtn" type="button" data-dark="الوضع الليلي" data-light="الوضع النهاري" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div></nav>
 
 <div class="hero">
   <svg class="pattern" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="44"/></g></svg>
   <div class="wrap">
-    <a class="lang-btn" href="en" lang="en">English</a>
-    <button class="theme-btn" id="themeBtn" type="button">الوضع الليلي</button>
     <h1>صلِّ كما صلّى النبي ﷺ</h1>
     <p class="hadith">«صلّوا كما رأيتموني أصلّي»</p>
     <p class="src">رواه البخاري (631) عن مالك بن الحويرث</p>
@@ -250,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
   </nav>
 </header>
 
-<main class="wrap">
+<main id="content" class="wrap">
 
   <section class="view" id="v-steps" aria-label="كيف تصلي">
     <p class="lead">خطوة بخطوة: ماذا تفعل، وماذا تقول، والدليل، وأين يختلف العلماء.</p>
@@ -362,9 +364,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     <p>أرقام البخاري على ترقيم فتح الباري، وأرقام مسلم على ترقيم محمد فؤاد عبد الباقي، وأبو داود والترمذي وابن ماجه على الترقيم المشهور. هذا الدليل للتعلّم وليس فتوى، وفي حالتك الخاصة اسأل أهل العلم الموثوقين.</p>
   </div>
 </footer>
+<footer class="site-foot"><div class="site-foot-in"><p class="sadaqa"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>صُنع هذا الموقع صدقةً عن عمر طاهر سعد</span></p><ul class="foot-links" aria-label="روابط الموقع"><li><a href="/">الرئيسية</a></li><li><a href="/salah/">دليل الصلاة</a></li><li><a href="/salah/en" hreflang="en" lang="en">English</a></li></ul><p class="foot-note">للتعلّم وليس فتوى.</p></div></footer>
 
-<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var p=null;try{p=localStorage.getItem("salahLang")}catch(e){}var n=(navigator.language||"").toLowerCase();if(p==="en"||(!p&&n&&n.indexOf("ar")!==0)){location.replace("en"+location.hash);}})();</script>
-<script>try{localStorage.setItem("salahLang","ar")}catch(e){}</script>
 <script>
 /* 2D side-view prayer figure. Math coords: x forward (qibla, screen right), y up.
    Angle convention for every segment: 0 = pointing down, 90 = forward, 180 = up, -90 = backward. */
@@ -893,14 +894,7 @@ if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
 (function(){
 "use strict";
 
-/* Theme */
-var root=document.documentElement, themeBtn=document.getElementById("themeBtn");
-function isDark(){var t=root.getAttribute("data-theme");if(t)return t==="dark";return window.matchMedia("(prefers-color-scheme: dark)").matches;}
-function paintThemeBtn(){themeBtn.textContent=isDark()?"الوضع النهاري":"الوضع الليلي";}
-try{var saved=localStorage.getItem("salah-theme");if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);}catch(e){}
-paintThemeBtn();
-themeBtn.addEventListener("click",function(){var next=isDark()?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("salah-theme",next);}catch(e){}paintThemeBtn();});
-
+/* Theme and language switch: /assets/site.js, shared by every page */
 /* Helpers */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var BADGE={shart:["b-shart","شرط"],rukn:["b-rukn","ركن"],wajib:["b-wajib","واجب"],sunna:["b-sunna","سنة"],move:["b-move","انتقال"]};

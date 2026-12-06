@@ -4,8 +4,10 @@ Static bilingual (Arabic/English) site for deenyusr.com: simple Islamic guides f
 
 ## Rules for this repo
 
-- Never edit `public/salah/*.html` by hand. They are generated. Edit `src/salah/salah_source.html` and `src/salah/i18n/translations.json`, then run `python3 src/salah/i18n/build.py`, and commit `src/` and `public/` together (CI rejects a stale `public/`).
-- Figure/animation code lives in `src/salah/figure/`. After editing it, run `python3 src/salah/figure/inject.py`, then the build.
+- Never edit generated files by hand: `public/index.html`, `public/en.html`, `public/404.html`, `public/sitemap.xml`, `public/assets/*`, `public/salah/*.html`. Run `python3 src/site/build.py` (builds everything, salah included) and commit `src/` and `public/` together (CI rejects a stale `public/`).
+- Navigation bar, footer, theme toggle and language switch are shared: `src/site/layout.py` (page map `PAGES`, UI strings `T`), `src/site/site.css`, `src/site/site.js`. A new page goes in `PAGES` with its Arabic and English URL so the language switch and the saved language (`localStorage.lang`) work on it. Home page content: `src/site/build.py`.
+- Salah content: edit `src/salah/salah_source.html` and `src/salah/i18n/translations.json`.
+- Figure/animation code lives in `src/salah/figure/`. After editing it, run `python3 src/salah/figure/inject.py`, then `python3 src/site/build.py`.
 - Every Arabic string in the source needs an entry in `translations.json` (keyed by the exact Arabic text; the n-th occurrence of a text uses the n-th entry). The build fails and names missing ones.
 - Arabic on the site is simple Modern Standard Arabic (Fusha) for young readers. English is plain and short. Words said in prayer stay in Arabic on the English page with transliteration and meaning (the `TL` table in `build.py`).
 - Religious content: keep Quran and hadith text verbatim, cite the source (al-Bukhari as in Fath al-Bari, Muslim as numbered by 'Abd al-Baqi), and note where the four schools differ instead of presenting one view as agreed. Do not add rulings without a verifiable source.
@@ -14,5 +16,5 @@ Static bilingual (Arabic/English) site for deenyusr.com: simple Islamic guides f
 
 ## Check before committing
 
-- `python3 src/salah/i18n/build.py` runs clean.
-- Open `public/salah/ar.html` and `public/salah/en.html`: no console errors, the language switch works, the step animation plays.
+- `python3 src/site/build.py` runs clean.
+- Open `public/salah/ar.html` and `public/salah/en.html`: no console errors, the language switch and nav work, the step animation plays. Links are extensionless, so serve `public/` with a server that maps `/x` to `x.html`.
