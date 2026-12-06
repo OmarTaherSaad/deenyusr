@@ -4,11 +4,11 @@
   <url>
     <loc>https://deenyusr.com/salah/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en"/>
   </url>
   <url>
-    <loc>https://deenyusr.com/salah/en.html</loc>
+    <loc>https://deenyusr.com/salah/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en"/>
   </url>
 </urlset>

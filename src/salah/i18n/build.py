@@ -121,12 +121,12 @@ en = build('en')
 SW_CSS = '.lang-btn{position:absolute;inset-inline-start:18px;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.85rem;color:var(--ink);text-decoration:none;font-weight:600}'
 def common(h, other_href, other_label):
     h = h.replace('</style>', SW_CSS + '\n</style>', 1)
-    h = h.replace('<button class="theme-btn" id="themeBtn" type="button">', '<a class="lang-btn" href="' + other_href + '" lang="' + ('en' if other_href == 'en.html' else 'ar') + '">' + other_label + '</a>\n    <button class="theme-btn" id="themeBtn" type="button">', 1)
-    h = h.replace('<script>', '<script>try{localStorage.setItem("salahLang","' + ('ar' if other_href == 'en.html' else 'en') + '")}catch(e){}</script>\n<script>', 1)
+    h = h.replace('<button class="theme-btn" id="themeBtn" type="button">', '<a class="lang-btn" href="' + other_href + '" lang="' + ('en' if other_href == 'en' else 'ar') + '">' + other_label + '</a>\n    <button class="theme-btn" id="themeBtn" type="button">', 1)
+    h = h.replace('<script>', '<script>try{localStorage.setItem("salahLang","' + ('ar' if other_href == 'en' else 'en') + '")}catch(e){}</script>\n<script>', 1)
     return h
 
-ar = common(ar, 'en.html', 'English')
-en = common(en, 'ar.html', 'العربية')
+ar = common(ar, 'en', 'English')
+en = common(en, 'ar', 'العربية')
 en = en.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">', 1)
 assert '<html lang="en" dir="ltr">' in en
 
@@ -169,7 +169,7 @@ def seo(h, lang, url):
     tags = ('<meta name="description" content="' + desc + '">\n'
             '<link rel="canonical" href="' + url + '">\n'
             '<link rel="alternate" hreflang="ar" href="' + SITE + '/salah/">\n'
-            '<link rel="alternate" hreflang="en" href="' + SITE + '/salah/en.html">\n'
+            '<link rel="alternate" hreflang="en" href="' + SITE + '/salah/en">\n'
             '<link rel="alternate" hreflang="x-default" href="' + SITE + '/salah/">\n'
             '<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">\n'
             '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">\n'
@@ -179,10 +179,10 @@ def seo(h, lang, url):
     h = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', h, count=1, flags=re.S)
     return h.replace('</title>', '</title>\n' + tags, 1)
 
-# Arabic main page: sends English-language visitors to en.html unless they chose Arabic before (never bots)
-RED = '<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var p=null;try{p=localStorage.getItem("salahLang")}catch(e){}var n=(navigator.language||"").toLowerCase();if(p==="en"||(!p&&n&&n.indexOf("ar")!==0)){location.replace("en.html"+location.hash);}})();</script>\n'
+# Arabic main page: sends English-language visitors to en unless they chose Arabic before (never bots)
+RED = '<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;var p=null;try{p=localStorage.getItem("salahLang")}catch(e){}var n=(navigator.language||"").toLowerCase();if(p==="en"||(!p&&n&&n.indexOf("ar")!==0)){location.replace("en"+location.hash);}})();</script>\n'
 main = ar.replace('<script>try{localStorage', RED + '<script>try{localStorage', 1)
 os.makedirs(OUT, exist_ok=True)
-for name, html, lang, url in [('index.html', main, 'ar', SITE + '/salah/'), ('ar.html', ar, 'ar', SITE + '/salah/'), ('en.html', en, 'en', SITE + '/salah/en.html')]:
+for name, html, lang, url in [('index.html', main, 'ar', SITE + '/salah/'), ('ar.html', ar, 'ar', SITE + '/salah/'), ('en.html', en, 'en', SITE + '/salah/en')]:
     open(os.path.join(OUT, name), 'w', encoding='utf-8').write(seo(html, lang, url))
 print('built public/salah: index.html, ar.html, en.html (arabic left in en outside prayer text: %d)' % len(left))
