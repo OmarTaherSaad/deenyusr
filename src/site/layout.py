@@ -22,14 +22,14 @@ T = {
         'brand': 'دين يسر', 'home': 'الرئيسية', 'salah': 'دليل الصلاة',
         'skip': 'انتقل إلى المحتوى', 'menu': 'القائمة الرئيسية', 'other': 'English',
         'dark': 'الوضع الليلي', 'light': 'الوضع النهاري',
-        'sadaqa': 'صُنع هذا الموقع صدقةً عن عمر طاهر سعد',
+        'sadaqa': 'صنعه عمر طاهر سعد صدقةً',
         'note': 'للتعلّم وليس فتوى.', 'foot_nav': 'روابط الموقع',
     },
     'en': {
         'brand': 'Deen Yusr', 'home': 'Home', 'salah': 'Prayer guide',
         'skip': 'Skip to content', 'menu': 'Main menu', 'other': 'العربية',
         'dark': 'Dark mode', 'light': 'Light mode',
-        'sadaqa': 'Made as a sadaqa on behalf of Omar Taher Saad',
+        'sadaqa': 'Made by Omar Taher Saad as a sadaqa',
         'note': 'For learning, not a fatwa.', 'foot_nav': 'Site links',
     },
 }
