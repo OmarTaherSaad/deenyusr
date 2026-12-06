@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deenyusr.com/sitemap.xml
