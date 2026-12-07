@@ -7,8 +7,8 @@
 
   var btn=document.getElementById("themeBtn");
   if(!btn)return;
-  var mq=window.matchMedia("(prefers-color-scheme: dark)");
-  function dark(){var t=d.getAttribute("data-theme");return t?t==="dark":mq.matches;}
+  // light unless the visitor picked dark
+  function dark(){return d.getAttribute("data-theme")==="dark";}
   function paint(){
     var k=dark();
     d.classList.toggle("is-dark",k);
@@ -16,7 +16,6 @@
     btn.setAttribute("aria-label",label);btn.title=label;
   }
   paint();
-  if(mq.addEventListener)mq.addEventListener("change",paint);
   btn.addEventListener("click",function(){
     var next=dark()?"light":"dark";
     d.setAttribute("data-theme",next);

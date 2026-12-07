@@ -177,7 +177,7 @@ def seo(h, lang, url):
     h = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', h, count=1, flags=re.S)
     return h.replace('</title>', '</title>\n' + tags, 1)
 
-# /salah/ sends visitors who chose English (or whose browser is not Arabic) to /salah/en; ar.html never redirects
+# /salah/ sends visitors who chose English to /salah/en; ar.html never redirects
 main = common(ar, 'ar', redirect=True)
 ar = common(ar, 'ar')
 en = common(en, 'en')
