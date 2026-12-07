@@ -171,6 +171,9 @@ details.case summary::after{content:"+";color:var(--lapis);font-size:1.3rem;line
 details.case[open] summary::after{content:"−"}
 details.case .body{padding:0 16px 14px}
 details.case .body p{margin:0 0 8px}
+details.refs{margin-top:12px;border-top:1px dashed var(--line);padding-top:6px}
+details.refs summary{cursor:pointer;color:var(--muted);font-size:.9rem;font-weight:600;padding:4px 0}
+details.refs[open] summary{margin-bottom:4px}
 .empty{color:var(--muted);text-align:center;padding:24px}
 .msum{background:var(--lapis-soft);border-radius:12px;padding:10px 14px;margin:18px 0 10px;font-weight:600}
 .mtl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -262,7 +265,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
       <tr><td>المغرب</td><td>لا راتبة مؤكدة</td><td>ركعتان</td></tr>
       <tr><td>العشاء</td><td>لا راتبة مؤكدة</td><td>ركعتان، ثم الوتر</td></tr>
     </table></div>
-    <p class="ev">«من صلّى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة» رواه مسلم (728)، وتفصيلها عند الترمذي (415).</p>
+    <details class="refs"><summary>الدليل والتفصيل</summary><p class="ev">«من صلّى اثنتي عشرة ركعة في يوم وليلة بُني له بهن بيت في الجنة» رواه مسلم (728)، وتفصيلها عند الترمذي (415).</p></details>
     <div class="card" style="margin-top:14px">
       <h3 class="part" style="margin-top:0">الوتر</h3>
       <p style="margin:0 0 8px">وقته من بعد صلاة العشاء إلى طلوع الفجر، وأقله ركعة واحدة، وأدنى الكمال ثلاث. وهو سنة مؤكدة عند الجمهور، وواجب عند الحنفية (ثلاث ركعات بتسليمة واحدة).</p>
@@ -324,7 +327,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
         <p class="note"><b>حكمها:</b> تُبطل الصلاة بتركها عمدا، ويُجبر تركها سهوا بسجود السهو. وهي عند الجمهور (المالكية والشافعية) سنن، ما عدا التشهد الأول فيُجبر عندهم أيضا بالسجود.</p></div>
       <div class="card"><h2>مبطلات الصلاة</h2><ol>
         <li>ترك ركن أو شرط عمدا، أو سهوا دون تداركه</li><li>الكلام عمدا لغير مصلحة الصلاة</li><li>الأكل والشرب</li><li>الضحك بصوت (القهقهة)</li><li>انتقاض الوضوء</li><li>انكشاف العورة عمدا</li><li>الحركة الكثيرة المتوالية لغير ضرورة</li><li>الانحراف عن القبلة بالبدن كله</li><li>زيادة ركن فعلي عمدا (ركوع أو سجود)</li><li>تعمد سبق الإمام بركن</li></ol>
-        <p class="ev">«إن هذه الصلاة لا يصلح فيها شيء من كلام الناس» رواه مسلم (537).</p></div>
+        <details class="refs"><summary>الدليل والتفصيل</summary><p class="ev">«إن هذه الصلاة لا يصلح فيها شيء من كلام الناس» رواه مسلم (537).</p></details></div>
     </div>
     <div class="card" style="margin-top:14px">
       <h3 class="part" style="margin-top:0">الطمأنينة: الخطأ الأكثر شيوعا</h3>
@@ -870,6 +873,7 @@ if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
 /* Theme and language switch: /assets/site.js, shared by every page */
 /* Helpers */
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+var REFS='<details class="refs"><summary>'+"الدليل والتفصيل"+'</summary>';
 var BADGE={shart:["b-shart","شرط"],rukn:["b-rukn","ركن"],wajib:["b-wajib","واجب"],sunna:["b-sunna","سنة"],move:["b-move","انتقال"]};
 function badge(k,label){var b=BADGE[k];return '<span class="badge '+b[0]+'">'+(label||b[1])+'</span>';}
 function dhikr(d){
@@ -1180,8 +1184,9 @@ function stepHtml(s,i,withFig){
   var h='<article class="card"><div class="step-head">'+starSvg(i+1)+'<div><h2>'+esc(s.t)+'</h2><div class="sub">'+s.r.map(function(r){return badge(r[0],r[1]);}).join("")+'</div></div></div>'+(withFig?figHtml(i):'');
   h+='<h3 class="part">ماذا تفعل</h3><ul class="do">'+s.d.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
   if(s.s){h+='<h3 class="part">ماذا تقول</h3>'+s.s.map(dhikr).join("");}
-  if(s.ev){h+='<h3 class="part">الدليل</h3>'+s.ev.map(function(e){return '<p class="ev">'+esc(e)+'</p>';}).join("");}
-  if(s.note){h+='<p class="note"><b>ملاحظة وخلاف: </b>'+esc(s.note)+'</p>';}
+  if(s.ev||s.note){h+=REFS+(s.ev||[]).map(function(e){return '<p class="ev">'+esc(e)+'</p>';}).join("");
+    if(s.note){h+='<p class="note"><b>ملاحظة وخلاف: </b>'+esc(s.note)+'</p>';}
+    h+='</details>';}
   if(s.link){h+='<p style="margin-top:14px"><a href="#adhkar" style="color:var(--lapis);font-weight:700">انتقل إلى أذكار ما بعد الصلاة</a></p>';}
   return h+'</article>';
 }
@@ -1308,7 +1313,7 @@ function renderWiz(){
     h+='<div class="question">'+esc(node.q)+'</div><div class="opts">'+node.o.map(function(o,i){return '<button class="opt" type="button" data-i="'+i+'">'+esc(o[0])+'</button>';}).join("")+'</div>';
   }else{
     var v=VCLS[node.v];
-    h+='<span class="verdict '+v[0]+'">'+v[1]+'</span><h3 class="part" style="margin-top:4px;font-size:1.2rem;color:var(--ink)">'+esc(node.title)+'</h3><ol style="padding-inline-start:22px">'+node.s.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><p class="ev">'+esc(node.ev)+'</p>';
+    h+='<span class="verdict '+v[0]+'">'+v[1]+'</span><h3 class="part" style="margin-top:4px;font-size:1.2rem;color:var(--ink)">'+esc(node.title)+'</h3><ol style="padding-inline-start:22px">'+node.s.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'+REFS+'<p class="ev">'+esc(node.ev)+'</p></details>';
   }
   h+='<div class="nav-btns">'+(path.length?'<button class="btn" type="button" id="wBack">رجوع</button><button class="btn" type="button" id="wReset">ابدأ من جديد</button>':'')+'</div>';
   wiz.innerHTML=h;
