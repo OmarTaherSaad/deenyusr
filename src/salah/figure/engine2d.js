@@ -55,7 +55,7 @@ var ASPECT=0.86;
 
 function prepTrack(i){
   var tr=TR[i];if(tr.prep)return tr.prep;
-  var keys=tr.map(function(k){return {n:k[0],p:JSON.parse(JSON.stringify(P[k[0]])),cap:k[1],m:k[2],h:k[3],cam:k[4],f:k[5],v:null};});
+  var keys=tr.map(function(k){return {n:k[0],p:JSON.parse(JSON.stringify(P[k[0]])),cap:k[1],stop:k[1]!==null&&k[3]>0,m:k[2],h:k[3],cam:k[4],f:k[5],v:null};});
   keys.forEach(function(k,j){if(!j)return;["AR","ALf"].forEach(function(s){var a=keys[j-1].p[s].ha,b=k.p[s].ha;while(b-a>180)b-=360;while(b-a<-180)b+=360;k.p[s].ha=b;});});
   var T=0;keys.forEach(function(k){k.ts=T;k.te=T+k.m;k.th=k.te+k.h;T=k.th;});
   /* pass-through keys (no hold) get a velocity so motion flows through them */
@@ -64,7 +64,9 @@ function prepTrack(i){
     if(pv&&nx&&k.h===0&&k.m>0&&nx.m>0)k.v=comb(function(a,b){return (b-a)/(k.m+nx.m);},[pv.p,nx.p],0);
   });
   var cap=null;keys.forEach(function(k){if(k.cap!==null)cap=k.cap;else k.cap=cap;});
-  tr.prep={keys:keys,total:T};return tr.prep;
+  /* the animation pauses when each captioned phase is reached and waits for the user to continue */
+  var stops=keys.filter(function(k){return k.stop&&k.te>0&&k.te<T;});
+  tr.prep={keys:keys,total:T,stops:stops};return tr.prep;
 }
 function sample(tr,t){
   var ks=tr.keys,i=0;while(i<ks.length-1&&t>=ks[i].th)i++;
@@ -114,7 +116,9 @@ function frameLoop(ts){
   var now=ts/1000,dt=G.last?Math.min(0.05,now-G.last):0;G.last=now;
   if(document.hidden)return;
   var tr=G.track;
-  if(G.playing){G.t+=dt*1000*G.speed;if(G.t>=tr.total){G.t=tr.total;G.playing=false;}}
+  if(G.playing){var t0=G.t;G.t+=dt*1000*G.speed;
+    tr.stops.some(function(k){if(t0<k.te&&G.t>=k.te){G.t=k.te;G.playing=false;return true;}});
+    if(G.t>=tr.total){G.t=tr.total;G.playing=false;}}
   var s=sample(tr,G.t),p=s.pose;
   if(G.blend<1){G.blend=REDUCE?1:Math.min(1,G.blend+dt/0.6);p=mixPose(G.blendFrom,p,G.blend<.5?2*G.blend*G.blend:1-Math.pow(-2*G.blend+2,2)/2);}
   applyArms(p);G.cur=p;
@@ -127,11 +131,12 @@ function frameLoop(ts){
   highlight(s.key.f,f.J,dt,now);
   updateFigUI(s);
 }
+function stopAt(t){var r=null;G.track.stops.forEach(function(k){if(Math.abs(t-k.te)<1)r=k;});return r;}
 function updateFigUI(s){
   var u=G.ui;if(!u)return;
   if(u.cap.textContent!==s.key.cap)u.cap.textContent=s.key.cap;
   if(!u.scrubbing)u.scrub.value=Math.round(G.t/G.track.total*1000);
-  var lbl=G.playing?"إيقاف مؤقت":(G.t>=G.track.total?"إعادة":"تشغيل");
+  var lbl=G.playing?"إيقاف مؤقت":(G.t>=G.track.total?"إعادة":(stopAt(G.t)?"الحركة التالية":"تشغيل"));
   if(u.play.textContent!==lbl)u.play.textContent=lbl;
   if(u.lastI!==s.i){u.lastI=s.i;Array.prototype.forEach.call(u.dots,function(d,j){d.className=j===s.i?"on":"";});}
 }
@@ -154,7 +159,13 @@ function initFig(box){
   var u=G.ui={inset:box.querySelector(".inset"),insetArt:box.querySelector(".inset-art"),insetCap:box.querySelector(".inset-cap"),insetName:null,cap:box.querySelector(".fig-cap"),scrub:box.querySelector(".scrub"),play:box.querySelector("[data-play]"),speed:box.querySelector("[data-speed]"),dots:box.querySelectorAll(".fig-dots button"),camBtns:box.querySelectorAll("[data-cam]"),lastI:-1,scrubbing:false};
   function camMode(){Array.prototype.forEach.call(u.camBtns,function(b){b.setAttribute("aria-pressed",(b.dataset.cam==="auto")===G.autoCam?"true":"false");});}
   u.speed.textContent=G.speed===1?"السرعة ×١":"السرعة ×½";
-  u.play.addEventListener("click",function(){if(G.t>=tr.total)G.t=0;G.playing=!G.playing;});
+  u.play.addEventListener("click",function(){
+    if(G.playing){G.playing=false;return;}
+    if(G.t>=tr.total){G.t=0;G.playing=true;return;}
+    var k=stopAt(G.t);
+    /* skip the hold of the paused phase; if the next phase only changes the caption, show it and stay paused */
+    if(k){G.t=k.th;if(stopAt(G.t))return;}
+    G.playing=true;});
   u.speed.addEventListener("click",function(){G.speed=G.speed===1?0.5:1;u.speed.textContent=G.speed===1?"السرعة ×١":"السرعة ×½";});
   u.scrub.addEventListener("input",function(){u.scrubbing=true;G.playing=false;G.t=u.scrub.value/1000*tr.total;});
   u.scrub.addEventListener("change",function(){u.scrubbing=false;});

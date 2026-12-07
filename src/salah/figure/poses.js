@@ -51,6 +51,12 @@ P.takbir=body(180,172,STAND_LEG,STAND_LEG);
   var W=[J.sa[0]+2,J.sa[1]-4],E=[J.sa[0]+12,J.sa[1]-36];
   setEW(p,"R",E,W,178,"edge");setEW(p,"Lf",[E[0]+2,E[1]],[W[0]+3,W[1]],178,"edge");})(P.takbir);
 
+/* halfway up to takbir: forearms rising in front of the chest */
+P.takbirMid=body(180,171,STAND_LEG,STAND_LEG);
+(function(p){var J=R.fk(p);
+  var E=[J.sa[0]+12,J.sa[1]-50],W=[J.sa[0]+34,J.sa[1]-20];
+  setEW(p,"R",E,W,120,"hang");setEW(p,"Lf",[E[0]+2,E[1]],[W[0]+3,W[1]],120,"hang");})(P.takbirMid);
+
 /* fold: right hand on the left wrist, on the chest; forearms run across the body, so they look short */
 P.fold=body(180,170,STAND_LEG,STAND_LEG);
 (function(p){var J=R.fk(p);
