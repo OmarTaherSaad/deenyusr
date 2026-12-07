@@ -1,6 +1,5 @@
 /* Shared by every page: colours, navigation bar, footer. Built to /assets/site.css. */
 :root{--bg:#F2F4F7;--surface:#FFFFFF;--surface2:#E9EDF3;--ink:#172033;--muted:#566176;--lapis:#1E3F7A;--lapis-soft:#E3EAF6;--gold:#8F6A1E;--line:#D7DDE6;--focus:#2F6FD6;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1424;--surface:#142039;--surface2:#1A2A48;--ink:#E8EDF6;--muted:#9EABC2;--lapis:#8FB1EE;--lapis-soft:#1D3157;--gold:#E0BD6E;--line:#273657;--focus:#8FB1EE;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0C1424;--surface:#142039;--surface2:#1A2A48;--ink:#E8EDF6;--muted:#9EABC2;--lapis:#8FB1EE;--lapis-soft:#1D3157;--gold:#E0BD6E;--line:#273657;--focus:#8FB1EE;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.6}
 *,*::before,*::after{box-sizing:border-box}

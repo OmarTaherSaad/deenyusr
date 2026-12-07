@@ -60,7 +60,7 @@ def other(lang):
 
 def head(lang, page=None, redirect=False):
     """Tags for <head>: shared CSS/JS, saved theme applied before paint, and on Arabic entry pages
-    a redirect to English for visitors who chose English (or whose browser is not Arabic)."""
+    a redirect to English for visitors who chose English. Arabic is the default for everyone else."""
     h = ('<link rel="stylesheet" href="/assets/site.css?v=' + _ver('site.css') + '">\n'
          '<script src="/assets/site.js?v=' + _ver('site.js') + '" defer></script>\n'
          '<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");'
@@ -70,8 +70,7 @@ def head(lang, page=None, redirect=False):
         h += ('<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;'
               'try{if(document.referrer&&new URL(document.referrer).host===location.host)return}catch(e){}'
               'var p=null;try{p=localStorage.getItem("lang")||localStorage.getItem("salahLang")}catch(e){}'
-              'var n=(navigator.language||"").toLowerCase();'
-              'if(p==="en"||(!p&&n&&n.indexOf("ar")!==0))location.replace("' + PAGES[page]['en'] + '"+location.search+location.hash)})()</script>\n')
+              'if(p==="en")location.replace("' + PAGES[page]['en'] + '"+location.search+location.hash)})()</script>\n')
     if page:
         for l in ('ar', 'en'):
             h += '<link rel="alternate" hreflang="' + l + '" href="' + SITE + PAGES[page][l] + '">\n'
