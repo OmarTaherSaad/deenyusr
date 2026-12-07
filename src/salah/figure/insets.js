@@ -1,7 +1,7 @@
 /* Close-up hand details shown beside the side-view figure. viewBox 0 0 120 120. */
 (function(root){
 "use strict";
-var SK="#e9b892",SKL="#9a5d3c",RB="#a7bccf",RBD="#8aa1b6",RBL="#33465b",CAP="#fbfaf5",CAPL="#7c8894",BRD="#3b2b21";
+var SK="#f2c29c",SKL="#a0674a",RB="#93a6bd",RBD="#7a8fa8",RBL="#34445a",CAP="#ffffff",CAPL="#8b95a1",BRD="#2b2525";
 function P(d,f,s,w){return '<path d="'+d+'" fill="'+(f||"none")+'"'+(s?' stroke="'+s+'" stroke-width="'+(w||2)+'" stroke-linejoin="round" stroke-linecap="round"':'')+'/>';}
 function L(d,w,o){return '<path d="'+d+'" fill="none" stroke="'+SKL+'" stroke-width="'+(w||1.1)+'" stroke-linecap="round" opacity="'+(o||.55)+'"/>';}
 /* transform helper: point (a,b) in a hand frame at x,y, rotated by deg, mirrored by t, scaled by sc */
