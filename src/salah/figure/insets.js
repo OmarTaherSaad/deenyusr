@@ -43,7 +43,7 @@ function sleeve(x1,y1,x2,y2,w,col){var dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=
 function frontHead(){
   var h=P("M50,66 L49.6,93 L70.4,93 L70,66 Z",SK,SKL,1.2);
   h+=P("M47,85.6 L47,93 C52,96.4 68,96.4 73,93 L73,85.6 C68,89 52,89 47,85.6 Z",RB,RBL,1.4)+P("M60,95.6 L60,114",null,RBL,1.2);
-  return h+'<g transform="translate(60,57) scale(.78)">'+root.SalahRig.headFront([0,0],180,1)+'</g>';
+  return h+'<g transform="translate(60,56) scale(.95)">'+root.SalahRig.headFront([0,0],180,1)+'</g>';
 }
 var A={};
 
@@ -51,8 +51,8 @@ var A={};
 A.takbir={cap:"الكفّان حذو المنكبين، وأطراف الأصابع عند أعلى الأذنين، والأصابع مضمومة وباطن الكفين إلى القبلة",svg:
   P("M8,120 C10,104 24,94 44,90 L76,90 C96,94 110,104 112,120 Z",RB,RBL,1.5)+frontHead()+
   /* hands first, so each sleeve cuff covers its wrist */
-  hand(28,99,0,1,1.1,1.2,true)+hand(92,99,0,-1,1.1,1.2,true)+
-  sleeve(24,120,26,98,17)+sleeve(96,120,94,98,17)};
+  hand(24,92,0,1,0.9,1.2,true)+hand(96,92,0,-1,0.9,1.2,true)+
+  sleeve(20,120,22,91,15)+sleeve(100,120,98,91,15)};
 
 /* fold: front view of the chest; left forearm across, right hand laid over the left wrist */
 A.fold={cap:"اليد اليمنى فوق ظهر الكف اليسرى والرسغ، على الصدر",svg:
