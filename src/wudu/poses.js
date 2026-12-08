@@ -45,12 +45,19 @@ P.headB=pose(176,1,function(p){setEW(p,"R",[18,136],[-8,164],-24,"flat");setEW(p
 /* index fingers inside the ears, thumbs behind them */
 P.ears=pose(170,1,function(p){setEW(p,"R",[12,74],[-3,108],178,"edge");});
 P.earsOff=pose(170,1,function(p){setEW(p,"R",[12,70],[2,100],176,"edge");});
-/* sitting on a low stool, bent forward, hands washing the foot up to the ankle */
-var SIT=leg(90,-35,62,90);
-function feet(dx){var p=body(124,110,SIT,SIT,1);p.stool=1;
-  setEW(p,"R",[78+dx*.5,-6],[46+dx,-54],140,"flat");setEW(p,"Lf",[82+dx*.5,-2],[52+dx,-50],144,"flat");return p;}
-P.feetA=feet(0);P.feetB=feet(10);
-P.sitUp=body(176,170,SIT,SIT,1);P.sitUp.stool=1;hangArm(P.sitUp,"R");hangArm(P.sitUp,"Lf");
+/* sitting on a stool, shins upright; to wash a foot it goes forward, he bends over it and both palms rub it
+   from the toes to the ankle (near hand on top, far hand around the heel), right foot first, then the left */
+var SIT=leg(86,-4,62,90),OUT=leg(82,20,62,90);
+function reach(p,s,W,hd,bend){var J=R.fk(p),a=R.ik(J.sa,W,bend);setEW(p,s,R.add(J.sa,a.ua,L.ua),W,hd,"flat");}
+function seat(torso,hd,Rl,Ll){var p=body(torso,hd,Rl,Ll,1);p.stool=1;return p;}
+function wash(near,k){var p=near?seat(114,104,OUT,SIT):seat(114,104,SIT,OUT),J=R.fk(p),f=near?"R":"Lf",o=near?"Lf":"R",
+  a=J[f+"ank"],t=[(J[f+"ball"][0]+J[f+"tip"][0])/2,J[f+"ball"][1]];
+  /* k=0: hand on the toes; k=1: hand at the ankle */
+  reach(p,f,R.lerp([t[0]-30,t[1]+16],[a[0]-2,a[1]+24],k),70-30*k,-1);
+  reach(p,o,[a[0]-16,a[1]+24-6*k],38,-1);
+  return p;}
+P.feetRA=wash(1,0);P.feetRB=wash(1,1);P.feetLA=wash(0,0);P.feetLB=wash(0,1);
+P.sitUp=seat(176,170,SIT,SIT);(function(J){reach(P.sitUp,"R",[J.Rknee[0]-34,J.Rknee[1]+14],96,1);reach(P.sitUp,"Lf",[J.Lfknee[0]-30,J.Lfknee[1]+14],96,1);})(R.fk(P.sitUp)); /* palms on the thighs */
 
 root.WuduPoses=P;
 })(window);

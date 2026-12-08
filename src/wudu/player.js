@@ -46,7 +46,7 @@ var SEQ={
   arms:[["stand",0,400]].concat(rep(3,"armR1","armR2",650,100),rep(3,"armL1","armL2",650,100),[["stand",800,700]]),
   head:[["bare",0,500],["headF",800,250],["headB",900,250],["headF",900,300],["bare",800,700]],
   ears:[["bare",0,500],["ears",800,600],["earsOff",500,200],["ears",500,600],["bare",800,700]],
-  feet:[["sitUp",0,600]].concat(rep(3,"feetA","feetB",600,100),[["sitUp",900,500]],rep(3,"feetA","feetB",600,100),[["sitUp",900,700]]),
+  feet:[["sitUp",0,600]].concat(rep(3,"feetRA","feetRB",600,100),[["sitUp",900,500]],rep(3,"feetLA","feetLB",600,100),[["sitUp",900,700]]),
   after:[["stand",0,2400]]
 };
 var WET={hands:1,mouth:1,nose:1,face:1,arms:1,head:1,ears:1,feet:1};
@@ -74,6 +74,7 @@ function draw(f,t){
   var c=f.cam,cx,cy,w;
   if(c==="up"){cx=J.head[0]+4;cy=-J.head[1]+44;w=170;}
   else if(c==="mid"){cx=J.chest[0]+34;cy=-J.chest[1]-30;w=240;}
+  else if(p.stool){cx=J.butt[0]+75;cy=-122;w=340;} /* seated: floor raised clear of the pause button */
   else{cx=(J.hip[0]+J.Rtip[0])/2;cy=-186;w=380;}
   f.svg.setAttribute("viewBox",(cx-w/2).toFixed(1)+" "+(cy-w/2).toFixed(1)+" "+w+" "+w);
   f.g.innerHTML=(p.stool?stool(J):"")+o.svg+(f.wet&&!REDUCE?drops(J,t):"");
@@ -81,7 +82,7 @@ function draw(f,t){
 /* at-a-glance strip: one still pose per step, same scale for all */
 Array.prototype.forEach.call(document.querySelectorAll(".gfig"),function(el){
   var p=JSON.parse(JSON.stringify(PZ[el.dataset.pose])),o=R.figure(p),J=o.J,
-    v=p.stool?[(J.hip[0]+J.Rtip[0])/2-150,-310,300]:[J.head[0]-100,-J.head[1]-40,220]; /* sitting: whole body; else head to waist */
+    v=p.stool?[J.butt[0]-75,-290,300]:[J.head[0]-100,-J.head[1]-40,220]; /* sitting: whole body; else head to waist */
   el.innerHTML='<svg viewBox="'+v[0].toFixed(1)+' '+v[1].toFixed(1)+' '+v[2]+' '+v[2]+'" aria-hidden="true">'+BG+(p.stool?stool(J):"")+o.svg+'</svg>';
 });
 var figs=[];

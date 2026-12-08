@@ -185,7 +185,7 @@ BREAKS = {
 
 # still pose for each step in the at-a-glance strip (poses in poses.js)
 GLANCE = {'intend': 'stand', 'hands': 'handsA', 'mouth': 'mouth', 'nose': 'nose', 'face': 'faceTop',
-          'arms': 'armR1', 'head': 'headF', 'ears': 'ears', 'feet': 'feetA', 'after': 'stand'}
+          'arms': 'armR1', 'head': 'headF', 'ears': 'ears', 'feet': 'feetRA', 'after': 'stand'}
 
 CSS = '''<style>
 .glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:0;padding:0;list-style:none}
