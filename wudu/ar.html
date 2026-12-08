@@ -430,7 +430,7 @@ function scene(x0,w,top,floorH){
   for(var i=0;i<4;i++)g+='<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+(6+i*9)+'" y2="'+(6+i*9)+'" stroke="#b49a70" stroke-width="1" opacity=".35"/>';
   return g;
 }
-var api={scene:scene,L:L,C:C,fk:fk,ik:ik,place:place,figure:figure,dir:dir,add:add,ang:ang,sub:sub,len:len,lerp:lerp};
+var api={headFront:headFront,scene:scene,L:L,C:C,fk:fk,ik:ik,place:place,figure:figure,dir:dir,add:add,ang:ang,sub:sub,len:len,lerp:lerp};
 if(typeof module!=="undefined")module.exports=api;else root.SalahRig=api;
 })(window);
 
