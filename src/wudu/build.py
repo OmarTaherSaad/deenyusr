@@ -33,6 +33,7 @@ UI = {
                         'اغسل كل عضو مرة واحدة على الأقل. ثلاث مرات أفضل، ولا تزد على ثلاث.',
                         'ابدأ باليمين في اليدين والرجلين.',
                         'رتّب الأعضاء كما في الخطوات، ولا تتأخر بين عضو وآخر.'],
+        'glance': 'الوضوء في نظرة واحدة', 'glance_tip': 'اضغط على أي خطوة لتقرأ تفاصيلها.',
         'steps': 'الخطوات',
         'do': 'ماذا تفعل', 'say': 'ماذا تقول', 'refs': 'الدليل والتفصيل', 'note': 'أقوال المذاهب: ',
         'step': 'الخطوة', 'pause': 'إيقاف الحركة', 'play': 'تشغيل الحركة',
@@ -59,6 +60,7 @@ UI = {
                         'Wash each part at least once. Three times is better. Do not go beyond three.',
                         'Start with the right hand and the right foot.',
                         'Keep the order of the steps, and do not take long breaks between them.'],
+        'glance': 'Wudu at a glance', 'glance_tip': 'Tap a step to read its details.',
         'steps': 'The steps',
         'do': 'What to do', 'say': 'What to say', 'refs': 'Proof and details', 'note': 'The schools: ',
         'step': 'Step', 'pause': 'Pause animation', 'play': 'Play animation',
@@ -181,7 +183,17 @@ BREAKS = {
     ],
 }
 
+# still pose for each step in the at-a-glance strip (poses in poses.js)
+GLANCE = {'intend': 'stand', 'hands': 'handsA', 'mouth': 'mouth', 'nose': 'nose', 'face': 'faceTop',
+          'arms': 'armR1', 'head': 'headF', 'ears': 'ears', 'feet': 'feetA', 'after': 'stand'}
+
 CSS = '''<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.glance a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:.85rem;line-height:1.35;height:100%}
+.glance a:hover{border-color:var(--lapis)}
+.glance svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin-bottom:4px}
+.glance b{color:var(--lapis)}
+.glance-tip{color:var(--muted);font-size:.85rem;margin:6px 0 0}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 main{padding-bottom:48px}
 .hero{padding:40px 0 22px;text-align:center}
@@ -257,12 +269,22 @@ def scripts():
     return '<script>\n' + rig + '\n' + rd(os.path.join(HERE, 'poses.js')) + '\n' + rd(os.path.join(HERE, 'player.js')) + '</script>\n'
 
 
+def glance_html(lang):
+    u = UI[lang]
+    h = '<h2 class="sec">' + u['glance'] + '</h2><ol class="glance">'
+    for i, s in enumerate(STEPS):
+        n = str(i + 1).translate(AR_DIGITS) if lang == 'ar' else str(i + 1)
+        h += ('<li><a href="#step-' + str(i + 1) + '"><span class="gfig" data-pose="' + GLANCE[s['seq']] + '"></span>'
+              '<b>' + n + '.</b> ' + e(s[lang]['t']) + '</a></li>')
+    return h + '</ol><p class="glance-tip">' + u['glance_tip'] + '</p>\n'
+
+
 def body(lang):
     u = UI[lang]
     tr = '<p class="verse-tr">' + u['verse_tr'] + '</p>' if u['verse_tr'] else ''
     h = ('<header class="hero wrap"><h1>' + u['h1'] + '</h1><p class="lead">' + u['lead'] + '</p>'
          '<p class="verse" lang="ar">﴿' + VERSE + '﴾</p>' + tr + '<p class="src">' + u['verse_src'] + '</p></header>\n'
-         '<main id="content" class="wrap">\n'
+         '<main id="content" class="wrap">\n' + glance_html(lang) +
          '<h2 class="sec">' + u['before'] + '</h2><div class="card"><ul>' + ''.join('<li>' + e(x) + '</li>' for x in u['before_list']) + '</ul>'
          '<p class="note"><b>' + u['note'] + '</b>' + e(BEFORE_NOTE[lang]) + '</p></div>\n'
          '<h2 class="sec">' + u['steps'] + '</h2>\n' + ''.join(step_html(i, s, lang) for i, s in enumerate(STEPS)) +

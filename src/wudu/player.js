@@ -78,6 +78,12 @@ function draw(f,t){
   f.svg.setAttribute("viewBox",(cx-w/2).toFixed(1)+" "+(cy-w/2).toFixed(1)+" "+w+" "+w);
   f.g.innerHTML=(p.stool?stool(J):"")+o.svg+(f.wet&&!REDUCE?drops(J,t):"");
 }
+/* at-a-glance strip: one still pose per step, same scale for all */
+Array.prototype.forEach.call(document.querySelectorAll(".gfig"),function(el){
+  var p=JSON.parse(JSON.stringify(PZ[el.dataset.pose])),o=R.figure(p),J=o.J,
+    v=p.stool?[(J.hip[0]+J.Rtip[0])/2-150,-310,300]:[J.head[0]-100,-J.head[1]-40,220]; /* sitting: whole body; else head to waist */
+  el.innerHTML='<svg viewBox="'+v[0].toFixed(1)+' '+v[1].toFixed(1)+' '+v[2]+' '+v[2]+'" aria-hidden="true">'+BG+(p.stool?stool(J):"")+o.svg+'</svg>';
+});
 var figs=[];
 Array.prototype.forEach.call(document.querySelectorAll(".wfig"),function(el){
   var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),f;

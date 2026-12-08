@@ -59,6 +59,13 @@ section.view.active{display:block}
 .b-sunna{background:var(--teal-soft);color:var(--teal)}
 .b-shart{background:var(--slate-soft);color:var(--slate)}
 .b-move{background:var(--lapis-soft);color:var(--lapis)}
+.gtitle{font-size:1.3rem;margin:0 0 10px}
+.glance{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.glance li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:.85rem;line-height:1.35}
+.glance svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin-bottom:4px}
+.glance{counter-reset:g}.glance li::before{counter-increment:g;content:counter(g) ". ";font-weight:700;color:var(--lapis)}
+html[lang=ar] .glance li::before{content:counter(g,arabic-indic) ". "}
+.glance-tip{color:var(--muted);font-size:.85rem;margin:8px 0 22px}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 
 /* Stepper */
@@ -233,6 +240,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 
   <section class="view" id="v-steps" aria-label="صفة الصلاة">
     <p class="lead">خطوة بخطوة: ماذا تفعل، وماذا تقول، والدليل، وأقوال المذاهب حيث يختلفون.</p>
+    <h2 class="gtitle">الصلاة في نظرة واحدة</h2>
+    <ol class="glance"><li><span class="gfig" data-pose="takbir"></span>كبّر: الله أكبر</li><li><span class="gfig" data-pose="fold"></span>اقرأ الفاتحة واقفا</li><li><span class="gfig" data-pose="ruku"></span>اركع</li><li><span class="gfig" data-pose="stand"></span>ارفع واعتدل</li><li><span class="gfig" data-pose="sujud"></span>اسجد</li><li><span class="gfig" data-pose="sit"></span>اجلس</li><li><span class="gfig" data-pose="sujud"></span>اسجد</li><li><span class="gfig" data-pose="tash"></span>تشهّد ثم سلّم</li></ol>
+    <p class="glance-tip">هذه ركعة واحدة. الفجر ركعتان، والمغرب ثلاث، والظهر والعصر والعشاء أربع. اجلس للتشهد بعد الركعة الثانية وفي آخر الصلاة، ثم سلّم.</p>
     <div class="legend">
       <span class="badge b-shart">شرط</span><span class="badge b-rukn">ركن: لا تصح الصلاة بدونه</span><span class="badge b-wajib">واجب: يُجبر بسجود السهو</span><span class="badge b-sunna">سنة</span><span class="badge b-move">انتقال</span>
     </div>
@@ -1580,6 +1590,15 @@ Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",functio
 window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
 show(location.hash.slice(1));
 })();
+</script>
+<script>
+/* at-a-glance strip: one still pose per tile, same scale for all */
+(function(){var R=window.SalahRig,P=window.SalahPoses;
+Array.prototype.forEach.call(document.querySelectorAll(".gfig"),function(el){
+  var o=R.figure(JSON.parse(JSON.stringify(P[el.dataset.pose]))),xs=[];for(var k in o.J)xs.push(o.J[k][0]);
+  var x=(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2;
+  el.innerHTML='<svg viewBox="'+(x-200).toFixed(1)+' -390 400 400" aria-hidden="true"><rect x="-999" y="-999" width="1998" height="999" fill="#f4efe6"/><rect x="-999" y="0" width="1998" height="99" fill="#d9e2ea"/>'+o.svg+'</svg>';
+});})();
 </script>
 </body>
 </html>
