@@ -12,6 +12,8 @@ function arm0(){return {ua:0,fa:0,hd:0,us:1,fs:1,hs:1,st:"hang",plant:0};}
 /* set arm s of pose p from elbow E and wrist W (hip frame), hand angle hd, hand state st */
 function setEW(p,s,E,W,hd,st,extra){
   var J=R.fk(p),A=p["A"+s]=p["A"+s]||arm0();
+  /* no arm longer than it is: pull an out-of-reach wrist in and bend the elbow with true lengths */
+  if(R.len(R.sub(E,J.sa))>L.ua*1.02||R.len(R.sub(W,E))>L.fa*1.02){var k=R.armIK(J.sa,W,E,L.ua,L.fa,R.side(J.sa,E,W)||1);E=k.E;W=k.W;}
   var ue=R.sub(E,J.sa),fw=R.sub(W,E);
   A.ua=R.ang(ue);A.us=R.len(ue)/L.ua;A.fa=R.ang(fw);A.fs=R.len(fw)/L.fa;A.hd=hd;A.st=st;
   for(var k in extra||{})A[k]=extra[k];

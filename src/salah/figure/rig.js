@@ -50,6 +50,21 @@ function ik(sa,target,bend,us,fs){
   var ua=base+bend*al,e=add(sa,ua,a1),w=add(sa,base,d);
   return {ua:ua,fa:ang(sub(w,e))};
 }
+/* elbow for a wrist target with fixed segment lengths lu, lf, on side sd (+1/-1: sign of the wrist x elbow
+   cross product), so arms keep their length mid-move instead of folding up (used by both animation players).
+   Between poses whose elbows sit on opposite sides (arm swinging out of the picture plane) sd passes 0 and
+   the plain guess G is kept. */
+/* 0 for an arm folded flat (over 160 degrees): there the side is unstable, so it is just interpolated */
+function side(sa,E,W){var a=sub(W,sa),b=sub(E,sa),c=sub(W,E),f=Math.abs(((ang(c)-ang(b))%360+540)%360-180);
+  return f>160?0:a[0]*b[1]-a[1]*b[0]>=0?1:-1;}
+function armIK(sa,W,G,lu,lf,sd){
+  if(Math.abs(sd)<0.99)return {E:G,W:W};
+  var v=sub(W,sa),d=Math.max(1e-3,Math.min(lu+lf-0.01,Math.max(Math.abs(lu-lf)+0.01,len(v)))),u=[v[0]/len(v),v[1]/len(v)];
+  var x=(lu*lu-lf*lf+d*d)/(2*d),h=Math.sqrt(Math.max(0,lu*lu-x*x)),m=[sa[0]+u[0]*x,sa[1]+u[1]*x];
+  var Wd=[sa[0]+u[0]*d,sa[1]+u[1]*d],E=[m[0]-u[1]*h,m[1]+u[0]*h];
+  var b=sub(E,sa);if((v[0]*b[1]-v[1]*b[0]>=0)!==(sd>0))E=[m[0]+u[1]*h,m[1]-u[0]*h];
+  return {E:E,W:Wd};
+}
 /* Place pose: ground the lowest contact on y=0 and keep the near toe tip at x=0 (seated: the seat, so moving a foot does not slide him) */
 function place(p){
   var J=fk(p),cs=[["Rtip",3],["Rball",7],["Rheel",6],["Lftip",3],["Lfball",7],["Lfheel",6],["Rknee",15],["Lfknee",15],["butt",12],["fore",3],["nose",3]];
@@ -340,6 +355,6 @@ function scene(x0,w,top,floorH){
   for(var i=0;i<4;i++)g+='<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+(6+i*9)+'" y2="'+(6+i*9)+'" stroke="#b49a70" stroke-width="1" opacity=".35"/>';
   return g;
 }
-var api={headFront:headFront,scene:scene,L:L,C:C,fk:fk,ik:ik,place:place,figure:figure,dir:dir,add:add,ang:ang,sub:sub,len:len,lerp:lerp};
+var api={armIK:armIK,side:side,headFront:headFront,scene:scene,L:L,C:C,fk:fk,ik:ik,place:place,figure:figure,dir:dir,add:add,ang:ang,sub:sub,len:len,lerp:lerp};
 if(typeof module!=="undefined")module.exports=api;else root.SalahRig=api;
 })(this);

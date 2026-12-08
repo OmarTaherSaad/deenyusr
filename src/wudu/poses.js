@@ -11,6 +11,8 @@ function arm0(){return {ua:0,fa:0,hd:0,us:1,fs:1,hs:1,st:"hang",plant:0,roll:1};
 /* ponytail: same as setEW/body/hang in src/salah/figure/poses.js, which keeps them private */
 function setEW(p,s,E,W,hd,st){
   var J=R.fk(p),A=p["A"+s]=p["A"+s]||arm0();
+  /* no arm longer than it is: pull an out-of-reach wrist in and bend the elbow with true lengths */
+  if(R.len(R.sub(E,J.sa))>L.ua*1.02||R.len(R.sub(W,E))>L.fa*1.02){var k=R.armIK(J.sa,W,E,L.ua,L.fa,R.side(J.sa,E,W)||1);E=k.E;W=k.W;}
   var ue=R.sub(E,J.sa),fw=R.sub(W,E);
   A.ua=R.ang(ue);A.us=R.len(ue)/L.ua;A.fa=R.ang(fw);A.fs=R.len(fw)/L.fa;A.hd=hd;A.st=st;A.roll=1;
 }
@@ -35,13 +37,13 @@ P.faceTop=pose(172,0,function(p){setEW(p,"R",[18,68],[25,122],178,"edge");setEW(
 P.faceLow=pose(170,0,function(p){setEW(p,"R",[16,56],[22,102],178,"edge");setEW(p,"Lf",[18,56],[24,102],178,"edge");});
 /* right forearm held forward, left hand rubbing it from the wrist to the elbow; then the other side */
 P.armR1=pose(150,0,function(p){setEW(p,"R",[6,50],[56,60],92,"flat");setEW(p,"Lf",[14,62],[40,78],35,"flat");});
-P.armR2=pose(150,0,function(p){setEW(p,"R",[6,50],[56,60],92,"flat");setEW(p,"Lf",[-2,66],[14,80],35,"flat");});
+P.armR2=pose(150,0,function(p){setEW(p,"R",[6,50],[56,60],92,"flat");setEW(p,"Lf",[-2,66],[14,80],70,"flat");});
 P.armL1=pose(150,0,function(p){setEW(p,"Lf",[8,50],[58,60],92,"flat");setEW(p,"R",[14,62],[42,78],35,"flat");});
-P.armL2=pose(150,0,function(p){setEW(p,"Lf",[8,50],[58,60],92,"flat");setEW(p,"R",[-2,66],[16,80],35,"flat");});
+P.armL2=pose(150,0,function(p){setEW(p,"Lf",[8,50],[58,60],92,"flat");setEW(p,"R",[-2,66],[16,80],70,"flat");});
 /* kufi off; wet palms from the front of the head to the back of the neck, then back again */
 P.bare=pose(170,1);
 P.headF=pose(172,1,function(p){setEW(p,"R",[34,126],[27,160],-98,"flat");setEW(p,"Lf",[36,126],[29,160],-98,"flat");});
-P.headB=pose(176,1,function(p){setEW(p,"R",[18,136],[-8,164],-24,"flat");setEW(p,"Lf",[20,136],[-6,164],-24,"flat");});
+P.headB=pose(176,1,function(p){setEW(p,"R",[18,136],[-8,164],-70,"flat");setEW(p,"Lf",[20,136],[-6,164],-70,"flat");});
 /* index fingers inside the ears, thumbs behind them */
 P.ears=pose(170,1,function(p){setEW(p,"R",[12,74],[-3,108],178,"edge");});
 P.earsOff=pose(170,1,function(p){setEW(p,"R",[12,70],[2,100],176,"edge");});
@@ -50,14 +52,14 @@ P.earsOff=pose(170,1,function(p){setEW(p,"R",[12,70],[2,100],176,"edge");});
 var SIT=leg(86,-4,62,90),OUT=leg(82,20,62,90);
 function reach(p,s,W,hd,bend){var J=R.fk(p),a=R.ik(J.sa,W,bend);setEW(p,s,R.add(J.sa,a.ua,L.ua),W,hd,"flat");}
 function seat(torso,hd,Rl,Ll){var p=body(torso,hd,Rl,Ll,1);p.stool=1;return p;}
-function wash(near,k){var p=near?seat(114,104,OUT,SIT):seat(114,104,SIT,OUT),J=R.fk(p),f=near?"R":"Lf",o=near?"Lf":"R",
+function wash(near,k){var p=near?seat(106,100,OUT,SIT):seat(106,100,SIT,OUT),J=R.fk(p),f=near?"R":"Lf",o=near?"Lf":"R",
   a=J[f+"ank"],t=[(J[f+"ball"][0]+J[f+"tip"][0])/2,J[f+"ball"][1]];
   /* k=0: hand on the toes; k=1: hand at the ankle */
   reach(p,f,R.lerp([t[0]-30,t[1]+16],[a[0]-2,a[1]+24],k),70-30*k,-1);
   reach(p,o,[a[0]-16,a[1]+24-6*k],38,-1);
   return p;}
 P.feetRA=wash(1,0);P.feetRB=wash(1,1);P.feetLA=wash(0,0);P.feetLB=wash(0,1);
-P.sitUp=seat(176,170,SIT,SIT);(function(J){reach(P.sitUp,"R",[J.Rknee[0]-34,J.Rknee[1]+14],96,1);reach(P.sitUp,"Lf",[J.Lfknee[0]-30,J.Lfknee[1]+14],96,1);})(R.fk(P.sitUp)); /* palms on the thighs */
+P.sitUp=seat(176,170,SIT,SIT);(function(J){reach(P.sitUp,"R",[J.Rknee[0]-34,J.Rknee[1]+14],96,-1);reach(P.sitUp,"Lf",[J.Lfknee[0]-30,J.Lfknee[1]+14],96,-1);})(R.fk(P.sitUp)); /* palms on the thighs */
 
 root.WuduPoses=P;
 })(window);
