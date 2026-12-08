@@ -33,7 +33,7 @@ UI = {
                         'اغسل كل عضو مرة واحدة على الأقل. ثلاث مرات أفضل، ولا تزد على ثلاث.',
                         'ابدأ باليمين في اليدين والرجلين.',
                         'رتّب الأعضاء كما في الخطوات، ولا تتأخر بين عضو وآخر.'],
-        'glance': 'الوضوء في نظرة واحدة', 'glance_tip': 'اضغط على أي خطوة لتقرأ تفاصيلها.',
+        'glance': 'الوضوء في نظرة واحدة', 'glance_tip': 'اضغط على أي خطوة لتقرأ تفاصيلها.', 'print': 'اطبع قائمة الخطوات',
         'steps': 'الخطوات',
         'do': 'ماذا تفعل', 'say': 'ماذا تقول', 'refs': 'الدليل والتفصيل', 'note': 'أقوال المذاهب: ',
         'step': 'الخطوة', 'pause': 'إيقاف الحركة', 'play': 'تشغيل الحركة',
@@ -60,7 +60,7 @@ UI = {
                         'Wash each part at least once. Three times is better. Do not go beyond three.',
                         'Start with the right hand and the right foot.',
                         'Keep the order of the steps, and do not take long breaks between them.'],
-        'glance': 'Wudu at a glance', 'glance_tip': 'Tap a step to read its details.',
+        'glance': 'Wudu at a glance', 'glance_tip': 'Tap a step to read its details.', 'print': 'Print checklist',
         'steps': 'The steps',
         'do': 'What to do', 'say': 'What to say', 'refs': 'Proof and details', 'note': 'The schools: ',
         'step': 'Step', 'pause': 'Pause animation', 'play': 'Play animation',
@@ -194,6 +194,19 @@ CSS = '''<style>
 .glance svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin-bottom:4px}
 .glance b{color:var(--lapis)}
 .glance-tip{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+.print-btn{font:inherit;font-size:.9rem;border:1px solid var(--lapis);background:var(--surface);color:var(--lapis);border-radius:999px;padding:4px 14px;cursor:pointer;margin-top:8px}
+@media print{
+body *{visibility:hidden}
+.checklist,.checklist *{visibility:visible}
+.checklist{position:absolute;inset-inline:0;top:0;padding:0 8mm}
+.checklist .print-btn,.checklist .glance-hint{display:none}
+.glance{grid-template-columns:repeat(5,1fr)!important}
+.glance li,.glance a{break-inside:avoid;border-color:#999!important}
+.glance svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.glance a{display:flex;flex-direction:column;align-items:center;gap:2mm}
+.glance a::after{content:"";display:block;width:5mm;height:5mm;border:1.5px solid #000;border-radius:2px;margin:auto auto 0;flex:none}
+.checklist::after{content:"deenyusr.com";display:block;margin-top:6mm;text-align:center;color:#555;font-size:9pt}
+}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 main{padding-bottom:48px}
 .hero{padding:40px 0 22px;text-align:center}
@@ -271,12 +284,13 @@ def scripts():
 
 def glance_html(lang):
     u = UI[lang]
-    h = '<h2 class="sec">' + u['glance'] + '</h2><ol class="glance">'
+    h = '<section class="checklist"><h2 class="sec">' + u['glance'] + '</h2><ol class="glance">'
     for i, s in enumerate(STEPS):
         n = str(i + 1).translate(AR_DIGITS) if lang == 'ar' else str(i + 1)
         h += ('<li><a href="#step-' + str(i + 1) + '"><span class="gfig" data-pose="' + GLANCE[s['seq']] + '"></span>'
               '<b>' + n + '.</b> ' + e(s[lang]['t']) + '</a></li>')
-    return h + '</ol><p class="glance-tip">' + u['glance_tip'] + '</p>\n'
+    return (h + '</ol><p class="glance-tip glance-hint">' + u['glance_tip'] + '</p>'
+            '<button type="button" class="print-btn" onclick="print()">' + u['print'] + '</button></section>\n')
 
 
 def body(lang):
