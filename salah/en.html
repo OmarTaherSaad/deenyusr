@@ -422,7 +422,7 @@ function fk(p){
     var g=p[s];
     var k=add(J.hip,g.th,L.thigh),a=add(k,g.sh,L.shin),b=add(a,g.ft,L.foot),t=add(b,g.to,L.toe);
     J[s+"knee"]=k;J[s+"ank"]=a;J[s+"ball"]=b;J[s+"tip"]=t;J[s+"heel"]=add(a,g.ft-105,9);
-    J[s+"hem"]=add(k,g.sh,L.shin*0.9);
+    J[s+"hem"]=add(k,g.sh,L.shin*(p.stool?0.5:0.9)); /* seated for wudu: thobe pulled up off the shins */
     if(g.fx){["ank","ball","tip","heel"].forEach(function(n){J[s+n]=[J[s+n][0]+g.fx,J[s+n][1]];});}
     if(g.ax!=null){a=[g.ax,g.ay];b=add(a,g.ft,L.foot);t=add(b,g.to,L.toe);J[s+"ank"]=a;J[s+"ball"]=b;J[s+"tip"]=t;J[s+"heel"]=add(a,g.ft-105,9);}
     var A=p["A"+s];
@@ -441,11 +441,11 @@ function ik(sa,target,bend,us,fs){
   var ua=base+bend*al,e=add(sa,ua,a1),w=add(sa,base,d);
   return {ua:ua,fa:ang(sub(w,e))};
 }
-/* Place pose: ground the lowest contact on y=0 and keep the near toe tip at x=0 */
+/* Place pose: ground the lowest contact on y=0 and keep the near toe tip at x=0 (seated: the seat, so moving a foot does not slide him) */
 function place(p){
   var J=fk(p),cs=[["Rtip",3],["Rball",7],["Rheel",6],["Lftip",3],["Lfball",7],["Lfheel",6],["Rknee",15],["Lfknee",15],["butt",12],["fore",3],["nose",3]];
   var m=Infinity;cs.forEach(function(c){var y=J[c[0]][1]-c[1];if(y<m)m=y;});
-  var dx=-J.Rtip[0],dy=-m,out={};
+  var dx=p.stool?100-J.butt[0]:-J.Rtip[0],dy=-m,out={};
   Object.keys(J).forEach(function(k){out[k]=[J[k][0]+dx,J[k][1]+dy];});
   return out;
 }
@@ -667,7 +667,7 @@ function body(J,p,col){
   var parts=[{poly:torsoPoly(J,p)}];
   parts.push({poly:capsule(J.hip,J.butt,19,13)});
   ["Lf","R"].forEach(function(s){parts.push({poly:capsule(J.hip,J[s+"knee"],24.5,17.5)});parts.push({poly:capsule(J[s+"knee"],J[s+"hem"],17,17)});});
-  var pts=[J.butt,J.hip];
+  var pts=p.stool?[J.hip]:[J.butt,J.hip]; /* on a stool the thobe hangs from the thighs, not from the seat */
   ["Lf","R"].forEach(function(s){
     var k=J[s+"knee"],m=J[s+"hem"],o=perp(k,m,14);
     var fl=Math.abs(k[1]-m[1])>60?1.6:1.3,m2=lerp(k,m,1.1);pts.push(off(k,o,1.2),off(k,o,-1.2),off(m2,o,fl),off(m2,o,-fl));
@@ -706,8 +706,10 @@ function figure(p){
   var J=place(p),h="";
   h+=shadow(J);
   h+=arm(J,p,"Lf",C.robeFar,C.skinFar);
+  if(p.stool)h+=blob2([capsule(J.Lfknee,J.Lfank,7.5,6)],C.skinFar,C.skinLine);
   if(!p.leftFootFront)h+=foot(J,"Lf",C.skinFar);
   h+=blob2([capsule(add(J.sh,p.torso+180,4),J.head,9,8.5)],C.skin,C.skinLine);
+  if(p.stool)h+=blob2([capsule(J.Rknee,J.Rank,7.5,6)],C.skin,C.skinLine); /* bare shins under the pulled-up thobe */
   h+=body(J,p,C.robe);
   h+=foot(J,"R",C.skin);
   if(p.leftFootFront)h+=foot(J,"Lf",C.skin);
