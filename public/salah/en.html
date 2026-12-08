@@ -1000,7 +1000,7 @@ TL[FATIHA]=["Bismillahir-Rahmanir-Rahim (1). Al-hamdu lillahi Rabbil-'alamin (2)
 
 /* Steps data */
 var STEPS=[
- {t:"Before you start",r:[["shart","Conditions"]],
+ {t:"Before you start",r:[["shart","Conditions"]],w:1,
   d:["Make sure you have wudu, or ghusl if you need it (janabah).","Make sure your body, clothes and prayer place are clean.","Cover your 'awrah: for men, from the navel to the knee (and the shoulders, or one of them, if possible); for women, the whole body except the face and hands.","Make sure the prayer time has started.","Face the qiblah with your whole body.","Put a sutrah (barrier) in front of you, like a wall, pillar or tall object, if you lead or pray alone."],
   ev:["“O you who believe, when you rise for prayer, wash your faces...” Quran 5:6","“No prayer is accepted without purity.” Muslim (224)","“When one of you prays, let him pray toward a sutrah and come close to it.” Abu Dawud (698)"]},
  {t:"Intention (niyyah)",r:[["shart","Condition"]],
@@ -1311,6 +1311,7 @@ function stepHtml(s,i,withFig){
   if(s.ev||s.note){h+=REFS+(s.ev||[]).map(function(e){return '<p class="ev">'+esc(e)+'</p>';}).join("");
     if(s.note){h+='<p class="note"><b>Note and differences: </b>'+esc(s.note)+'</p>';}
     h+='</details>';}
+  if(s.w){h+='<p style="margin-top:14px"><a href="/wudu/en" style="color:var(--lapis);font-weight:700">Not sure how to make wudu? Open the wudu guide</a></p>';}
   if(s.link){h+='<p style="margin-top:14px"><a href="#adhkar" style="color:var(--lapis);font-weight:700">Go to the after-prayer dhikr</a></p>';}
   return h+'</article>';
 }
