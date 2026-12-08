@@ -13,20 +13,21 @@ SITE = 'https://deenyusr.com'
 # page id -> its URL in each language
 PAGES = {
     'home': {'ar': '/', 'en': '/en'},
+    'wudu': {'ar': '/wudu/', 'en': '/wudu/en'},
     'salah': {'ar': '/salah/', 'en': '/salah/en'},
 }
-NAV = ['home', 'salah']
+NAV = ['home', 'wudu', 'salah']
 
 T = {
     'ar': {
-        'brand': 'دين يسر', 'home': 'الرئيسية', 'salah': 'دليل الصلاة',
+        'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'دليل الوضوء', 'salah': 'دليل الصلاة',
         'skip': 'انتقل إلى المحتوى', 'menu': 'القائمة الرئيسية', 'other': 'English',
         'dark': 'الوضع الليلي', 'light': 'الوضع النهاري',
         'sadaqa': 'صنعه عمر طاهر سعد صدقةً',
         'note': 'للتعلّم وليس فتوى.', 'foot_nav': 'روابط الموقع',
     },
     'en': {
-        'brand': 'Deen Yusr', 'home': 'Home', 'salah': 'Prayer guide',
+        'brand': 'Deen Yusr', 'home': 'Home', 'wudu': 'Wudu guide', 'salah': 'Prayer guide',
         'skip': 'Skip to content', 'menu': 'Main menu', 'other': 'العربية',
         'dark': 'Dark mode', 'light': 'Light mode',
         'sadaqa': 'Made by Omar Taher Saad as a sadaqa',
@@ -102,3 +103,23 @@ def footer(lang, page):
             '<ul class="foot-links" aria-label="' + t['foot_nav'] + '">' + links + '</ul>'
             '<p class="foot-note">' + t['note'] + '</p>'
             '</div></footer>\n')
+
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">\n')
+
+
+def page(lang, title, desc, url, body, page_id=None, redirect=False, extra_head='', robots=''):
+    dir_ = 'rtl' if lang == 'ar' else 'ltr'
+    meta = ('<meta name="description" content="' + desc + '">\n'
+            '<link rel="canonical" href="' + url + '">\n'
+            '<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">\n'
+            '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">\n'
+            '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + ('ar_AR' if lang == 'ar' else 'en_US') + '">\n') if url else robots
+    return ('<!doctype html>\n<html lang="' + lang + '" dir="' + dir_ + '">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<title>' + title + '</title>\n' + meta +
+            '<meta name="theme-color" content="#1E3F7A">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+            + FONTS + head(lang, page_id, redirect) + extra_head + '</head>\n<body>\n'
+            + nav(lang, page_id) + body + footer(lang, page_id) + '</body>\n</html>\n')

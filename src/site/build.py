@@ -3,11 +3,7 @@ then the salah guide (src/salah/i18n/build.py). Run from anywhere: python3 src/s
 """
 import os, runpy, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layout import PAGES, PUBLIC, SITE, T, head, nav, footer, write_assets, MARK
-
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">\n')
+from layout import PAGES, PUBLIC, SITE, T, page, write_assets, MARK
 
 HOME_CSS = '''<style>
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
@@ -39,8 +35,9 @@ HOME = {
         'verse_tr': '', 'src': 'رواه البخاري (39)',
         'c_title': 'كيف تصلي كما صلّى النبي ﷺ',
         'c_text': 'خطوة بخطوة مع رسوم متحركة: ماذا تفعل، وماذا تقول، والسهو، وصلاة الجماعة، والحالات الخاصة.',
+        'w_title': 'كيف تتوضأ',
+        'w_text': 'الوضوء قبل الصلاة خطوة بخطوة مع رسوم متحركة، وما ينقض الوضوء.',
         'go': 'ابدأ الدليل', 'soon': 'شروح أخرى قريبا', 'soon_text': 'نعمل على شروح جديدة، إن شاء الله.',
-        'locale': 'ar_AR',
     },
     'en': {
         'title': 'Deen Yusr | Simple Islamic guides for young people',
@@ -49,25 +46,11 @@ HOME = {
         'verse_tr': '“The religion is ease.”', 'src': 'al-Bukhari (39)',
         'c_title': 'How to pray, the way the Prophet ﷺ prayed',
         'c_text': 'Step by step with animations: what to do, what to say, forgetting, group prayer and special cases.',
+        'w_title': 'How to make wudu',
+        'w_text': 'Washing before prayer, step by step with animations, and what breaks wudu.',
         'go': 'Start the guide', 'soon': 'More guides soon', 'soon_text': 'New guides are on the way, in sha Allah.',
-        'locale': 'en_US',
     },
 }
-
-
-def page(lang, title, desc, url, body, page_id=None, redirect=False, extra_head='', robots=''):
-    dir_ = 'rtl' if lang == 'ar' else 'ltr'
-    meta = ('<meta name="description" content="' + desc + '">\n'
-            '<link rel="canonical" href="' + url + '">\n'
-            '<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">\n'
-            '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">\n'
-            '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + HOME[lang]['locale'] + '">\n') if url else robots
-    return ('<!doctype html>\n<html lang="' + lang + '" dir="' + dir_ + '">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            '<title>' + title + '</title>\n' + meta +
-            '<meta name="theme-color" content="#1E3F7A">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-            + FONTS + head(lang, page_id, redirect) + extra_head + '</head>\n<body>\n'
-            + nav(lang, page_id) + body + footer(lang, page_id) + '</body>\n</html>\n')
 
 
 def home(lang):
@@ -78,6 +61,9 @@ def home(lang):
             '  <p class="verse" lang="ar">«إِنَّ الدِّينَ يُسْرٌ»</p>\n  ' + tr +
             '  <p class="src">' + h['src'] + '</p>\n</header>\n'
             '<main id="content" class="wrap">\n  <div class="cards">\n'
+            '    <a class="card" href="' + PAGES['wudu'][lang] + '">\n'
+            '      <h2>' + h['w_title'] + '</h2>\n      <p>' + h['w_text'] + '</p>\n'
+            '      <span class="go">' + h['go'] + '</span>\n    </a>\n'
             '    <a class="card" href="' + PAGES['salah'][lang] + '">\n'
             '      <h2>' + h['c_title'] + '</h2>\n      <p>' + h['c_text'] + '</p>\n'
             '      <span class="go">' + h['go'] + '</span>\n    </a>\n'
@@ -115,4 +101,5 @@ write('en.html', home('en'))
 write('404.html', page('ar', 'الصفحة غير موجودة | Page not found', '', '', NOT_FOUND, robots='<meta name="robots" content="noindex">\n'))
 write('sitemap.xml', sitemap())
 print('built public: assets/, index.html, en.html, 404.html, sitemap.xml')
-runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'salah', 'i18n', 'build.py'), run_name='__main__')
+for b in (('salah', 'i18n', 'build.py'), ('wudu', 'build.py')):
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', *b), run_name='__main__')

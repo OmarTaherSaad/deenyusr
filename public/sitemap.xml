@@ -11,6 +11,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/en"/>
   </url>
   <url>
+    <loc>https://deenyusr.com/wudu/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/wudu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/wudu/en"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/wudu/en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/wudu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/wudu/en"/>
+  </url>
+  <url>
     <loc>https://deenyusr.com/salah/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en"/>
