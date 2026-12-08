@@ -13,7 +13,7 @@ function norm(p){
   var q=JSON.parse(JSON.stringify(p)),J=R.fk(q);q.turn=0;
   ["R","Lf"].forEach(function(s){var A=q["A"+s];
     var E=toLoc(R.sub(J[s+"elb"],J.sa),q.torso),W=toLoc(R.sub(J[s+"wri"],J.sa),q.torso);
-    A.ex=E[0];A.ey=E[1];A.wx=W[0];A.wy=W[1];A.ha=wrapA(A.hd-q.torso);});
+    A.ex=E[0];A.ey=E[1];A.wx=W[0];A.wy=W[1];A.lu=R.len(E);A.lf=R.len(R.sub(W,E));A.sd=R.side([0,0],E,W);A.ha=wrapA(A.hd-q.torso);});
   return q;
 }
 function applyArms(p){
@@ -21,6 +21,7 @@ function applyArms(p){
   ["R","Lf"].forEach(function(s){var A=p["A"+s];
     var El=toWld([A.ex,A.ey],p.torso),Wl=toWld([A.wx,A.wy],p.torso);
     var E=[J.sa[0]+El[0],J.sa[1]+El[1]],W=[J.sa[0]+Wl[0],J.sa[1]+Wl[1]];
+    var k=R.armIK(J.sa,W,E,A.lu,A.lf,A.sd);E=k.E;W=k.W; /* arm keeps its length mid-move */
     var ue=R.sub(E,J.sa),fw=R.sub(W,E);
     A.ua=R.ang(ue);A.us=Math.max(.15,R.len(ue)/R.L.ua);A.fa=R.ang(fw);A.fs=Math.max(.15,R.len(fw)/R.L.fa);A.hd=A.ha+p.torso;});
   return p;

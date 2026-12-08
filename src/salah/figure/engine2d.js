@@ -13,7 +13,7 @@ function addArmFrame(q){
   var J=RIG.fk(q);
   ["R","Lf"].forEach(function(s){var A=q["A"+s];
     var E=toLoc(RIG.sub(J[s+"elb"],J.sa),q.torso),W=toLoc(RIG.sub(J[s+"wri"],J.sa),q.torso);
-    A.ex=E[0];A.ey=E[1];A.wx=W[0];A.wy=W[1];A.ha=wrapA(A.hd-q.torso);A.hx=J[s+"wri"][0];A.hy=J[s+"wri"][1];});
+    A.ex=E[0];A.ey=E[1];A.wx=W[0];A.wy=W[1];A.lu=RIG.len(E);A.lf=RIG.len(RIG.sub(W,E));A.sd=RIG.side([0,0],E,W);A.ha=wrapA(A.hd-q.torso);A.hx=J[s+"wri"][0];A.hy=J[s+"wri"][1];});
 }
 function applyArms(p){
   var J=RIG.fk(p),La=RIG.L;
@@ -22,6 +22,7 @@ function applyArms(p){
     var El=toWld([A.ex,A.ey],p.torso),Wl=toWld([A.wx,A.wy],p.torso);
     E=[J.sa[0]+El[0],J.sa[1]+El[1]];W=[J.sa[0]+Wl[0],J.sa[1]+Wl[1]];
     if(A.plant>0.001){var dx=(A.hx-W[0])*A.plant,dy=(A.hy-W[1])*A.plant;W=[W[0]+dx,W[1]+dy];E=[E[0]+dx*.5,E[1]+dy*.5];}
+    var k=RIG.armIK(J.sa,W,E,A.lu,A.lf,A.sd);E=k.E;W=k.W;
     var ue=RIG.sub(E,J.sa),fw=RIG.sub(W,E);
     A.ua=RIG.ang(ue);A.us=Math.max(.15,RIG.len(ue)/La.ua);A.fa=RIG.ang(fw);A.fs=Math.max(.15,RIG.len(fw)/La.fa);A.hd=A.ha+p.torso;});
   return p;
