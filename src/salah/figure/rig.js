@@ -165,7 +165,7 @@ function kufi(T,q,arc,rim,band,dots){
 }
 function capDots(cx,cy,rx,ry,y0){var o=[];for(var r=0;r<5;r++)for(var k=-5;k<=5;k++){var x=cx+k*5.2+(r%2)*2.6,y=y0+3.4+r*3.6;
   if(Math.pow((x-cx)/(rx-2.5),2)+Math.pow((y-cy)/(ry-2.5),2)<1)o.push([x,y]);}return o;}
-function headProfile(c,a,sx){
+function headProfile(c,a,sx,bare){
   var T=frame(c,a,sx,HK),q=function(pts){return pts.map(T);},h="";
   var face=q([[-15,-11],[-19,-3],[-20,6],[-17,14],[-9,20],[2,22],[11,19.5],[16.5,13],[18.6,6.5],[19.2,2.5],[22.4,-3],[21.8,-5],[19.4,-5.8],
               [19.7,-8.4],[18.7,-10.3],[19.2,-12.3],[17.4,-16.4],[12.2,-19.4],[5.4,-19.4],[-0.6,-16.6],[-7,-14]]);
@@ -185,6 +185,9 @@ function headProfile(c,a,sx){
   h+=ell(T([10.5,-5]),4,2.4,C.blush,".3",180-a);
   /* kufi */
   var arc={cx:-2,cy:6.5,rx:21.6,ry:19,a0:172,a1:18};
+  /* bare head (kufi taken off to wipe the head in wudu): short hair on top */
+  if(bare){var hr=[];for(var i=0;i<=18;i++){var t=rad(176-i*(176-14)/18);hr.push([-1.5+Math.cos(t)*20.4,5+Math.sin(t)*16.8]);}
+    return h+fill(smooth(q(hr.concat([[17.2,9.4],[8,10.6],[-4,9.6],[-14,7.4],[-20.6,6]])),true),C.hair,C.hair,0.6);}
   h+=kufi(T,q,arc,[[17,11],[3,9.6],[-10,8.2],[-21.4,6]],[[-21,8.2],[-8,10.6],[4,12],[16.6,12.8]],capDots(-2,6.5,21.6,19,12));
   return h;
 }
@@ -214,7 +217,7 @@ function headBack(c,a,sx){
 function head(J,p){
   var t=p.turn||0,c=J.head,a=p.hd,at=Math.abs(t);
   /* turning: cross-fade profile and front/back views instead of squashing one flat */
-  if(at<0.02)return headProfile(c,a,1);
+  if(at<0.02)return headProfile(c,a,1,p.bare);
   var other=t>0?headFront:headBack,po=Math.max(0,Math.min(1,(0.55-at)/0.12)),fo=Math.max(0,Math.min(1,(at-0.45)/0.12)),h="";
   if(po>0)h+='<g opacity="'+po.toFixed(2)+'">'+headProfile(c,a,1-0.25*at)+'</g>';
   if(fo>0)h+='<g opacity="'+fo.toFixed(2)+'">'+other(c,a,0.8+0.2*at)+'</g>';
@@ -248,7 +251,9 @@ function foot(J,s,col){
 /* ---------- arm (sleeve + hand) ---------- */
 function arm(J,p,s,robe,skin){
   var A=p["A"+s],h="";
-  var E=J[s+"elb"],W=J[s+"wri"],cuff=lerp(E,W,0.86);
+  var E=J[s+"elb"],W=J[s+"wri"],cuff=lerp(E,W,A.roll>0.5?0.14:0.86);
+  /* sleeve rolled up past the elbow (wudu): bare forearm under it */
+  if(A.roll>0.5)h+=blob2([capsule(E,W,6.6,5.2)],skin,C.skinLine);
   h+=blob2([capsule(J.sa,E,11.6,10),capsule(E,cuff,10,9.4)],robe,C.robeLine);
   /* cuff seam and a soft highlight along the upper arm */
   var o=perp(E,cuff,9.4);h+=stroke(pl([off(lerp(E,cuff,.86),o,1),off(lerp(E,cuff,.86),o,-1)]),C.robeLine,1.2,' opacity=".5"');
