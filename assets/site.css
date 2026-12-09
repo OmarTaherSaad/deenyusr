@@ -33,7 +33,7 @@ body>*{width:100%;flex-shrink:0}
   .site-nav .brand span{display:none}
   .nav-links{order:3;flex-basis:100%;justify-content:center}
   .nav-links li{flex:1}
-  .nav-links a{text-align:center}
+  .nav-links a{text-align:center;padding:6px 2px;font-size:clamp(.78rem,3.6vw,.95rem)}
   .nav-tools{margin-inline-start:auto}
 }
 
