@@ -241,6 +241,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .verdict{animation:pop .35s ease-out}
 .hadith{font-family:inherit;font-style:italic}.dhikr .ar{direction:rtl;text-align:right}.dhikr .tl{margin:.5rem 0 0;font-style:italic;font-weight:600;line-height:1.6}.dhikr .mean{margin:.35rem 0 0;color:var(--muted);line-height:1.6}
+.tab-other{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -260,11 +261,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
   <nav class="tablist" role="tablist" aria-label="Guide sections">
     <button class="tab" role="tab" data-view="steps">How to pray</button>
     <button class="tab" role="tab" data-view="prayers">The five prayers</button>
-    <button class="tab" role="tab" data-view="sahw">Forgetting (sahw)</button>
-    <button class="tab" role="tab" data-view="cases">Special cases</button>
-    <button class="tab" role="tab" data-view="jamaah">Praying in a group</button>
     <button class="tab" role="tab" data-view="adhkar">After-prayer dhikr</button>
-    <button class="tab" role="tab" data-view="rules">Rules</button>
+    <a class="tab tab-other" href="/salah/more/en" data-other>More: mistakes, group prayer, rules</a>
   </nav>
 </header>
 
@@ -320,66 +318,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="view" id="v-sahw" aria-label="Forgetting (sahw)">
-    <p class="lead">Answer the questions to know if you need the sahw prostrations, and where: before or after the salam.</p>
-    <div class="card wiz" id="wiz"></div>
-    <div class="card" style="margin-top:14px">
-      <h3 class="part" style="margin-top:0">How do you do the sahw prostrations?</h3>
-      <ol style="margin:0;padding-inline-start:22px">
-        <li>Say Allahu Akbar and prostrate like a normal sujud, saying what you say in sujud.</li>
-        <li>Say Allahu Akbar and sit, then say Allahu Akbar and prostrate a second time.</li>
-        <li>If it is before the salam: sit up and end with salam. If it is after the salam: end with salam again after it.</li>
-      </ol>
-      <p class="note"><b>The schools:</b> The before/after rule used here (adding: after the salam; missing something: before; doubt: depends) is the view of Ibn Taymiyyah and Ibn Uthaymin, combining the hadiths; it is close to the Maliki view. The main Hanbali view is that all sahw prostrations are before the salam, except when you ended the prayer a rak'ah or more early. The Hanafis always prostrate after the salam, and the Shafi'is always before it. Most scholars say this difference is only about what is better: prostrating in either place is valid.</p>
-    </div>
-  </section>
-
-  <section class="view" id="v-cases" aria-label="Special cases">
-    <p class="lead">Illness, travel, coming late to the group prayer, doubt and more. Search a word or browse.</p>
-    <input class="search" id="caseSearch" type="search" placeholder="Search: travel, chair, plane, tayammum, late..." aria-label="Search the cases">
-    <div id="caseList"></div>
-  </section>
-
-  <section class="view" id="v-jamaah" aria-label="Praying in a group">
-    <p class="lead">When a rak'ah counts for you, when to sit for tashahhud if you came late, and whether you recite al-Fatiha behind the imam.</p>
-    <div class="card">
-      <h2 style="font-size:1.3rem;margin-bottom:6px">Late-joiner calculator</h2>
-      <h3 class="part" style="margin-top:0">Prayer</h3><div class="chips" id="mPrayer"></div>
-      <h3 class="part">Which of the imam's rak'ahs did you join?</h3><div class="chips" id="mRak"></div>
-      <h3 class="part">Where was the imam when you said Allahu Akbar?</h3><div class="chips" id="mState"></div>
-      <div id="mOut" aria-live="polite"></div>
-    </div>
-    <h2 style="font-size:1.3rem;margin:26px 0 10px">Group prayer questions</h2>
-    <div id="jList"></div>
-  </section>
-
-  <section class="view" id="v-adhkar" aria-label="After-prayer dhikr">
+        <section class="view" id="v-adhkar" aria-label="After-prayer dhikr">
     <p class="lead">Tap the counter with each dhikr. It turns green when you reach the number.</p>
     <div class="row" style="margin-bottom:14px"><button class="btn" id="resetAll" type="button">Reset all counters</button></div>
     <div id="adkList"></div>
   </section>
 
-  <section class="view" id="v-rules" aria-label="Conditions, pillars, obligations and what breaks the prayer">
-    <p class="lead">The lists below follow the Hanbali school, since it is the most detailed and widely taught, with the main differences noted.</p>
-    <div class="grid2">
-      <div class="card"><h2>Conditions of prayer (9)</h2><ol>
-        <li>Being Muslim</li><li>Sanity</li><li>Being old enough to understand (about 7)</li><li>Purity from hadath (wudu, or ghusl)</li><li>No impurity (najasah) on the body, clothes or place</li><li>Covering the 'awrah</li><li>The prayer time has started</li><li>Facing the qiblah</li><li>Intention (niyyah)</li></ol></div>
-      <div class="card"><h2>Pillars of prayer (14)</h2><ol>
-        <li>Standing in obligatory prayers, if able</li><li>Opening takbir (takbirat al-ihram)</li><li>Reciting al-Fatiha</li><li>Bowing (ruku)</li><li>Rising from ruku</li><li>Standing straight after ruku</li><li>Prostrating (sujud) on the seven body parts</li><li>Rising from sujud</li><li>Sitting between the two sujuds</li><li>Calmness (tuma'ninah) in every pillar</li><li>The final tashahhud</li><li>Sitting for the final tashahhud and the salams</li><li>Salam</li><li>Doing the pillars in order</li></ol>
-        <p class="note"><b>Ruling:</b> Leaving one on purpose breaks the prayer. If you forget one, you must go back and do it; the sahw prostrations alone are not enough.</p></div>
-      <div class="card"><h2>Obligations of prayer (8)</h2><ol>
-        <li>Saying Allahu Akbar when moving between positions</li><li>Saying “Sami'allahu liman hamidah” (imam and person praying alone)</li><li>Saying “Rabbana wa lakal-hamd”</li><li>“Subhana Rabbiyal-'Azim” once in ruku</li><li>“Subhana Rabbiyal-A'la” once in sujud</li><li>“Rabbighfir li” between the two sujuds</li><li>The first tashahhud</li><li>Sitting for the first tashahhud</li></ol>
-        <p class="note"><b>Ruling:</b> Leaving one on purpose breaks the prayer; if forgotten, the sahw prostrations fix it. Most scholars (Malikis and Shafi'is) call these sunnah, except the first tashahhud, which they also fix with sahw prostrations.</p></div>
-      <div class="card"><h2>What breaks the prayer</h2><ol>
-        <li>Leaving a pillar or condition on purpose, or forgetting it and not making it up</li><li>Talking on purpose, for something not related to the prayer</li><li>Eating or drinking</li><li>Laughing out loud</li><li>Losing wudu</li><li>Uncovering the 'awrah on purpose</li><li>A lot of continuous movement without need</li><li>Turning the whole body away from the qiblah</li><li>Adding an extra ruku or sujud on purpose</li><li>Moving to a pillar before the imam on purpose</li></ol>
-        <details class="refs"><summary>Proof and details</summary><p class="ev">“Nothing of people's normal speech is fit for this prayer.” Muslim (537).</p></details></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3 class="part" style="margin-top:0">Calmness (tuma'ninah): the most common mistake</h3>
-      <p style="margin:0">The Prophet ﷺ said to a man who prayed badly: “Go back and pray, for you have not prayed.” Then he taught him: “Then bow until you are calm in ruku, then rise until you stand straight, then prostrate until you are calm in sujud.” al-Bukhari (757), Muslim (397). Calmness means every part of your body settles in place before you move on.</p>
-    </div>
-  </section>
-</main>
+  </main>
 
 <footer>
   <div class="wrap">
@@ -1001,6 +946,8 @@ if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
 
 /* Theme and language switch: /assets/site.js, shared by every page */
 /* Helpers */
+/* The guide is built as two pages (src/salah/i18n/build.py); each runs only the views it has */
+function ON(v){return !!document.getElementById("v-"+v);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var REFS='<details class="refs"><summary>'+"Proof and details"+'</summary>';
 var BADGE={shart:["b-shart","Condition"],rukn:["b-rukn","Pillar"],wajib:["b-wajib","Obligatory"],sunna:["b-sunna","Sunnah"],move:["b-move","Moving"]};
@@ -1329,11 +1276,13 @@ function stepHtml(s,i,withFig){
   if(s.link){h+='<p style="margin-top:14px"><a href="#adhkar" style="color:var(--lapis);font-weight:700">Go to the after-prayer dhikr</a></p>';}
   return h+'</article>';
 }
+if(ON("steps")){
 STEPS.forEach(function(s,i){
   var b=document.createElement("button");b.className="dot";b.type="button";b.textContent=arNum(i+1);b.setAttribute("aria-label","Step "+(i+1)+": "+s.t);
   b.addEventListener("click",function(){go(i);});dots.appendChild(b);
 });
 allSteps.innerHTML=STEPS.map(function(s,i){return stepHtml(s,i,false);}).join("");
+}
 function go(i){
   var dir=i>cur?"enter-next":(i<cur?"enter-prev":"");
   cur=Math.max(0,Math.min(STEPS.length-1,i));
@@ -1346,6 +1295,7 @@ function go(i){
   var active=dots.children[cur];if(active&&active.scrollIntoView)active.scrollIntoView({block:"nearest",inline:"center"});
   prevBtn.disabled=cur===0;nextBtn.disabled=cur===STEPS.length-1;
 }
+if(ON("steps")){
 prevBtn.addEventListener("click",function(){go(cur-1);});
 nextBtn.addEventListener("click",function(){go(cur+1);});
 var touchX=null;
@@ -1362,6 +1312,7 @@ modeBtn.addEventListener("click",function(){
   stepCount.hidden=listMode;modeBtn.textContent=listMode?"Step by step":"Show all steps";
 });
 go(0);
+}
 
 /* Prayers */
 var PRAYERS=[
@@ -1374,11 +1325,13 @@ var PRAYERS=[
 ];
 var ORD=["1","2","3","4"];
 var pSel=0, pchips=document.getElementById("pchips"), qasr=document.getElementById("qasr"), qasrWrap=document.getElementById("qasrWrap");
+if(ON("prayers")){
 PRAYERS.forEach(function(p,i){
   var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=p.n;
   b.addEventListener("click",function(){pSel=i;renderPrayer();});pchips.appendChild(b);
 });
 qasr.addEventListener("change",renderPrayer);
+}
 function renderPrayer(){
   var p=PRAYERS[pSel];
   Array.prototype.forEach.call(pchips.children,function(c,i){c.setAttribute("aria-pressed",i===pSel?"true":"false");});
@@ -1409,7 +1362,7 @@ function renderPrayer(){
   if(p.k==="jumuah")h='<p class="note" style="margin-top:0"><b>Before it: </b>two khutbahs with the imam sitting between them; you must listen quietly. Whoever misses Jumu\'ah prays Dhuhr, 4 rak\'ahs.</p>'+h;
   document.getElementById("rakaat").innerHTML=h;
 }
-renderPrayer();
+if(ON("prayers"))renderPrayer();
 
 /* Sahw wizard */
 var W={
@@ -1463,7 +1416,7 @@ function renderWiz(){
   if(back)back.addEventListener("click",function(){path.pop();renderWiz();});
   if(rs)rs.addEventListener("click",function(){path=[];renderWiz();});
 }
-renderWiz();
+if(ON("sahw"))renderWiz();
 
 /* Cases */
 var CASES=[
@@ -1502,8 +1455,7 @@ function renderCases(){
     return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
   }).join(""):'<p class="empty">No case matches. Try another word, like: travel, sick, doubt.</p>';
 }
-caseSearch.addEventListener("input",renderCases);
-renderCases();
+if(ON("cases")){caseSearch.addEventListener("input",renderCases);renderCases();}
 
 /* Jama'ah: masbooq calculator */
 var MP=[["Fajr",2],["Dhuhr",4],["Asr",4],["Maghrib",3],["Isha",4],["Jumu'ah",2]];
@@ -1544,7 +1496,7 @@ function renderM(){
   }
   document.getElementById("mOut").innerHTML='<p class="msum">'+sum+'</p><ol class="mtl">'+h.join("")+'</ol><p class="note"><b>The rule: </b>whatever you catch with the imam, follow him in everything, and a rak\'ah counts if you catch the ruku. After the imam\'s salam, go by your own number of rak\'ahs: sit for tashahhud after your 2nd and at the end of your prayer. “Pray what you catch, and complete what you missed.” al-Bukhari (636), Muslim (602).</p>';
 }
-renderM();
+if(ON("jamaah"))renderM();
 var JCASES=[
  {t:"Do I recite al-Fatiha behind the imam, or just listen?",b:["Shafi'is: the follower must recite it in every rak'ah, in quiet and loud prayers, during the imam's pauses or quietly.","Hanbalis: not required; it is recommended to recite it in quiet prayers and in the imam's pauses in loud prayers, and to listen when the imam recites.","Malikis: recommended in quiet prayers; disliked in loud prayers, where you listen.","Hanafis: the follower does not recite behind the imam, in quiet or loud prayers.","If you join late and catch the imam in ruku, al-Fatiha is dropped for that rak'ah (most scholars)."],e:"“There is no prayer for whoever does not recite al-Fatiha.” al-Bukhari (756). “When the Quran is recited, listen to it and be silent.” Quran 7:204. Hadith of 'Ubadah: “Do not do it, except for the Mother of the Book (al-Fatiha).” Abu Dawud (823)"},
  {t:"When does a rak'ah with the imam count for me?",b:["It counts if you catch the imam in ruku and settle in ruku before he raises his head (most scholars).","If the imam rises before you bow, you missed that rak'ah: follow him in sujud, but don't count it.","If you're not sure whether you caught the ruku with him, assume you didn't: make up that rak'ah; many scholars say you also do the sahw prostrations."],e:"Abu Bakrah bowed before reaching the row, and the Prophet ﷺ did not tell him to repeat: al-Bukhari (783)"},
@@ -1563,7 +1515,7 @@ var JCASES=[
  {t:"When do I get the reward of praying in a group?",b:["Hanafis, Shafi'is and Hanbalis: by catching any part of the prayer before the imam's salam.","Malikis: by catching a full rak'ah."],e:"A respected difference between the schools"},
  {t:"I missed the whole group prayer",b:["Pray alone, or pray in a second group with others who missed it.","Someone who already prayed is encouraged to pray with a person who comes alone, so that person gets the group reward."],e:"“Who will give charity to this man by praying with him?” Abu Dawud (574), at-Tirmidhi (220)"}
 ];
-document.getElementById("jList").innerHTML=JCASES.map(function(c){
+if(ON("jamaah"))document.getElementById("jList").innerHTML=JCASES.map(function(c){
   return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
 }).join("");
 
@@ -1589,6 +1541,7 @@ function renderAdk(){
       '<div class="counter"><button class="tap'+(full?' full':'')+'" type="button" data-i="'+i+'" aria-live="polite">'+(full?'Done: ':'')+arNum(counts[i])+' / '+arNum(a.n)+'</button><button class="reset" type="button" data-r="'+i+'" aria-label="Reset counter">Reset</button></div></div>';
   }).join("");
 }
+if(ON("adhkar")){
 adkList.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.dataset.i!==undefined){var i=+t.dataset.i;if(counts[i]<ADK[i].n){counts[i]++;if(counts[i]===ADK[i].n&&navigator.vibrate){try{navigator.vibrate(60);}catch(err){}}}}
@@ -1599,13 +1552,16 @@ adkList.addEventListener("click",function(e){
 });
 document.getElementById("resetAll").addEventListener("click",function(){counts=counts.map(function(){return 0;});renderAdk();});
 renderAdk();
+}
 
 /* Tabs routing */
 var VIEWS=["steps","prayers","sahw","cases","jamaah","adhkar","rules"];
-var tabs=document.querySelectorAll(".tab");
+var HERE=VIEWS.filter(ON), tabs=document.querySelectorAll("button.tab");
+var OTHER=document.querySelector("a.tab[data-other]");
 function show(v){
-  if(VIEWS.indexOf(v)<0)v="steps";
-  VIEWS.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
+  if(!ON(v)&&VIEWS.indexOf(v)>=0&&OTHER){location.replace(OTHER.getAttribute("href")+"#"+v);return;}
+  if(HERE.indexOf(v)<0)v=HERE[0];
+  HERE.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
   Array.prototype.forEach.call(tabs,function(t){var on=t.dataset.view===v;t.setAttribute("aria-selected",on?"true":"false");if(on&&t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"center"});});
 }
 Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",function(){
