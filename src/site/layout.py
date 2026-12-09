@@ -16,19 +16,20 @@ PAGES = {
     'wudu': {'ar': '/wudu/', 'en': '/wudu/en'},
     'salah': {'ar': '/salah/', 'en': '/salah/en'},
     'salah_more': {'ar': '/salah/more/', 'en': '/salah/more/en'},
+    'siyam': {'ar': '/siyam/', 'en': '/siyam/en'},
 }
-NAV = ['home', 'wudu', 'salah']
+NAV = ['home', 'wudu', 'salah', 'siyam']
 
 T = {
     'ar': {
-        'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'دليل الوضوء', 'salah': 'دليل الصلاة',
+        'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'دليل الوضوء', 'salah': 'دليل الصلاة', 'siyam': 'دليل الصيام',
         'skip': 'انتقل إلى المحتوى', 'menu': 'القائمة الرئيسية', 'other': 'English',
         'dark': 'الوضع الليلي', 'light': 'الوضع النهاري',
         'sadaqa': 'صنعه عمر طاهر سعد صدقةً',
         'note': 'للتعلّم وليس فتوى.', 'foot_nav': 'روابط الموقع',
     },
     'en': {
-        'brand': 'Deen Yusr', 'home': 'Home', 'wudu': 'Wudu guide', 'salah': 'Prayer guide',
+        'brand': 'Deen Yusr', 'home': 'Home', 'wudu': 'Wudu guide', 'salah': 'Prayer guide', 'siyam': 'Fasting guide',
         'skip': 'Skip to content', 'menu': 'Main menu', 'other': 'العربية',
         'dark': 'Dark mode', 'light': 'Light mode',
         'sadaqa': 'Made by Omar Taher Saad as a sadaqa',

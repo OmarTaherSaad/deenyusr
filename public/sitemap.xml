@@ -40,4 +40,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/more/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/more/en"/>
   </url>
+  <url>
+    <loc>https://deenyusr.com/siyam/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/siyam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/siyam/en"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/siyam/en</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/siyam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/siyam/en"/>
+  </url>
 </urlset>
