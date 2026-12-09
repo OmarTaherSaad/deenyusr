@@ -17,6 +17,7 @@ PAGES = {
     'salah': {'ar': '/salah/', 'en': '/salah/en'},
     'salah_more': {'ar': '/salah/more/', 'en': '/salah/more/en'},
     'siyam': {'ar': '/siyam/', 'en': '/siyam/en'},
+    'ghusl': {'ar': '/ghusl/', 'en': '/ghusl/en'},  # not in NAV: linked from home and the wudu guide
 }
 NAV = ['home', 'wudu', 'salah', 'siyam']
 
