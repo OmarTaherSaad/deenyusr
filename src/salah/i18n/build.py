@@ -2,8 +2,9 @@
 
 Every Arabic string in the source page is looked up in translations.json by its exact text
 (the n-th time a text appears uses the n-th entry for it). "ar" is the simplified Arabic
-(null keeps the source text) and "en" the English ("__KEEP__" keeps the Arabic, for words
-said in prayer). Run from anywhere: python3 src/salah/i18n/build.py
+(null keeps the source text), "en" the English ("__KEEP__" keeps the Arabic, for words
+said in prayer) and "eg" the Egyptian Arabic (null keeps the "ar" text: Quran, hadith, words said in
+prayer). EG_DUMP=1 adds a missing "eg" as "__TODO__" instead of failing. Run from anywhere: python3 src/salah/i18n/build.py
 """
 import json, re, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +44,12 @@ def extract(src):
         if not lst:
             raise SystemExit('No translation for: ' + x['t'][:80] + '\nAdd it to translations.json')
         x['tr'] = lst[min(n, len(lst) - 1)]
+        if x['tr'].get('eg', '__TODO__') == '__TODO__':
+            if not os.environ.get('EG_DUMP'):
+                raise SystemExit('No Egyptian ("eg") for: ' + x['t'][:80] + '\nAdd it to translations.json')
+            x['tr']['eg'] = '__TODO__'
+    if os.environ.get('EG_DUMP'):
+        json.dump(TR, open(os.path.join(HERE, 'translations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return items
 
 items = extract(s)
@@ -103,8 +110,10 @@ def build(lang):
     out = s
     for x in sorted(items, key=lambda x: -x['a']):
         orig, tr = x['t'], x['tr']
-        if lang == 'ar':
+        if lang == 'ar' or (lang == 'eg' and tr['eg'] in (None, '__TODO__')):
             new = tr['ar'] if tr['ar'] is not None else orig
+        elif lang == 'eg':
+            new = tr['eg']
         else:
             new = orig if tr['en'] == K or tr['en'] == '__QUNUT__' else tr['en']
         if new == orig:
@@ -116,6 +125,8 @@ def build(lang):
 
 ar = build('ar')
 en = build('en')
+eg = build('eg').replace('<html lang="ar" dir="rtl">', '<html lang="ar-EG" dir="rtl">', 1)
+assert '<html lang="ar-EG"' in eg
 
 # site navigation bar, footer and shared assets (src/site/layout.py)
 sys.path.insert(0, os.path.join(ROOT, 'src', 'site'))
@@ -132,7 +143,8 @@ def common(h, lang, page='salah', redirect=False):
 # Both come from the one source; each keeps its views and tabs and links to the other.
 VIEWS = {'salah': ['steps', 'prayers', 'adhkar'], 'salah_more': ['sahw', 'cases', 'jamaah', 'rules']}
 OTHER_TAB = {('salah', 'ar'): 'أسئلة شائعة: نسيت؟ تأخرت؟', ('salah', 'en'): 'Common questions: forgot? late?',
-             ('salah_more', 'ar'): 'العودة إلى: كيف تصلي', ('salah_more', 'en'): 'Back to how to pray'}
+             ('salah_more', 'ar'): 'العودة إلى: كيف تصلي', ('salah_more', 'en'): 'Back to how to pray',
+             ('salah', 'eg'): 'أسئلة بتتكرر: نسيت؟ اتأخرت؟', ('salah_more', 'eg'): 'ارجع لـ: إزاي تصلي'}
 
 def split(h, lang, page):
     other = 'salah_more' if page == 'salah' else 'salah'
@@ -181,7 +193,10 @@ left = re.findall(r'[\u0600-\u06FF][^<>"]{0,40}', re.sub(r'<p class="ar">.*?</p>
 def seo(h, lang, url, page='salah'):
     if page == 'salah_more':
         title, desc = {'ar': ('أسئلة شائعة عن الصلاة: نسيت؟ تأخرت؟ | دين يسر', 'ماذا تفعل إذا نسيت شيئا في صلاتك، أو تأخرت عن الإمام، والحالات الخاصة كالمرض والسفر، وشروط الصلاة وأركانها وواجباتها ومبطلاتها، بالأدلة وأقوال المذاهب.'),
+                       'eg': ('أسئلة بتتكرر عن الصلاة: نسيت؟ اتأخرت؟ | دين يسر', 'تعمل إيه لو نسيت حاجة في صلاتك، أو اتأخرت على الإمام، والحالات الخاصة زي المرض والسفر، وشروط الصلاة وأركانها وواجباتها ومبطلاتها، بالأدلة وأقوال المذاهب.'),
                        'en': ('Common Prayer Questions: Forgot? Late? | Deen Yusr', 'Prostration of forgetfulness (sahw) step by step, a calculator for joining the prayer late, special cases like illness and travel, and the conditions, pillars and obligations of prayer, with proofs and the views of the schools.')}[lang]
+    elif lang == 'eg':
+        title, desc = 'إزاي تصلي زي ما النبي ﷺ صلّى | دين يسر', 'دليل تفاعلي سهل لصفة الصلاة خطوة بخطوة برسوم متحركة، وتقول إيه في كل ركن، وسجود السهو، والمسبوق، والحالات الخاصة، بالأدلة وأقوال المذاهب.'
     elif lang == 'ar':
         title, desc = 'كيف تصلي كما صلّى النبي ﷺ | دين يسر', 'دليل تفاعلي مبسّط لصفة الصلاة خطوة بخطوة مع رسوم متحركة، وماذا تقول في كل ركن، وسجود السهو، والمسبوق، والحالات الخاصة، بالأدلة وأقوال المذاهب.'
     else:
@@ -190,7 +205,7 @@ def seo(h, lang, url, page='salah'):
             '<link rel="canonical" href="' + url + '">\n'
             '<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">\n'
             '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">\n'
-            '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + ('ar_AR' if lang == 'ar' else 'en_US') + '">\n'
+            '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + layout.LOCALE[lang] + '">\n'
             '<meta name="theme-color" content="#1E3F7A">\n'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n')
     h = re.sub(r'<title>.*?</title>', '<title>' + title + '</title>', h, count=1, flags=re.S)
@@ -200,10 +215,11 @@ def seo(h, lang, url, page='salah'):
 os.makedirs(os.path.join(OUT, 'more'), exist_ok=True)
 pages = []
 for page in ('salah', 'salah_more'):
-    a, e = split(ar, 'ar', page), split(en, 'en', page)
+    a, e, g = split(ar, 'ar', page), split(en, 'en', page), split(eg, 'eg', page)
     base = '' if page == 'salah' else 'more/'
     pages += [(base + 'index.html', common(a, 'ar', page, redirect=True), 'ar', page),
-              (base + 'en.html', common(e, 'en', page), 'en', page)]
+              (base + 'en.html', common(e, 'en', page), 'en', page),
+              (base + 'eg.html', common(g, 'eg', page), 'eg', page)]
     if page == 'salah':
         pages.append(('ar.html', common(a, 'ar', page), 'ar', page))
 for name, html, lang, page in pages:

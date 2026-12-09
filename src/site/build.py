@@ -3,7 +3,7 @@ then the salah, wudu, ghusl, tayammum and fasting guides. Run from anywhere: pyt
 """
 import os, runpy, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layout import PAGES, PUBLIC, SITE, T, page, write_assets, MARK
+from layout import HTML_LANG, LANGS, PAGES, PUBLIC, SITE, T, egify, page, write_assets, MARK
 
 HOME_CSS = '''<style>
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
@@ -65,6 +65,11 @@ HOME = {
 }
 
 
+eg, eg_done = egify(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eg.json'))
+HOME['eg'] = eg(HOME['ar'])
+eg_done()
+
+
 def home(lang):
     h = HOME[lang]
     tr = '<p class="verse-tr">' + h['verse_tr'] + '</p>\n' if h['verse_tr'] else ''
@@ -104,10 +109,10 @@ def sitemap():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for p in PAGES.values():
-        for l in ('ar', 'en'):
+        for l in LANGS:
             out.append('  <url>\n    <loc>' + SITE + p[l] + '</loc>')
-            for l2 in ('ar', 'en'):
-                out.append('    <xhtml:link rel="alternate" hreflang="' + l2 + '" href="' + SITE + p[l2] + '"/>')
+            for l2 in LANGS:
+                out.append('    <xhtml:link rel="alternate" hreflang="' + HTML_LANG[l2] + '" href="' + SITE + p[l2] + '"/>')
             out.append('  </url>')
     return '\n'.join(out + ['</urlset>', ''])
 
@@ -119,8 +124,9 @@ def write(rel, text):
 write_assets()
 write('index.html', home('ar'))
 write('en.html', home('en'))
+write('eg.html', home('eg'))
 write('404.html', page('ar', 'الصفحة غير موجودة | Page not found', '', '', NOT_FOUND, robots='<meta name="robots" content="noindex">\n'))
 write('sitemap.xml', sitemap())
-print('built public: assets/, index.html, en.html, 404.html, sitemap.xml')
+print('built public: assets/, index.html, en.html, eg.html, 404.html, sitemap.xml')
 for b in (('salah', 'i18n', 'build.py'), ('wudu', 'build.py'), ('ghusl', 'build.py'), ('tayammum', 'build.py'), ('siyam', 'build.py')):
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', *b), run_name='__main__')

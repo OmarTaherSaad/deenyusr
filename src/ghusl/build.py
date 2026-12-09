@@ -7,7 +7,7 @@ import os, runpy, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'src', 'site'))
-from layout import PAGES, PUBLIC, SITE, page
+from layout import PAGES, PUBLIC, SITE, egify, page
 
 W = runpy.run_path(os.path.join(ROOT, 'src', 'wudu', 'build.py'))  # not __main__: loads without building
 e, step_html, CSS = W['e'], W['step_html'], W['CSS']
@@ -144,10 +144,18 @@ def body(lang):
     return h
 
 
+# Egyptian Arabic: the Fusha content with each string swapped through eg.json (layout.egify)
+eg, eg_done = egify(os.path.join(HERE, 'eg.json'))
+UI['eg'] = eg(UI['ar'])
+WHEN['eg'] = eg(WHEN['ar'])
+for s in GHUSL:
+    s['eg'] = eg(s['ar'])
+eg_done()
+
 out = os.path.join(PUBLIC, 'ghusl')
 os.makedirs(out, exist_ok=True)
-for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False)):
+for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False), ('eg.html', 'eg', False)):
     u = UI[lang]
     open(os.path.join(out, name), 'w', encoding='utf-8').write(
         page(lang, u['title'], u['desc'], SITE + PAGES['ghusl'][lang], body(lang), 'ghusl', redirect=redirect, extra_head=CSS))
-print('built public/ghusl: index.html, ar.html, en.html')
+print('built public/ghusl: index.html, ar.html, en.html, eg.html')
