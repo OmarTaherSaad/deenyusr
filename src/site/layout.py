@@ -17,20 +17,21 @@ PAGES = {
     'salah': {'ar': '/salah/', 'en': '/salah/en'},
     'salah_more': {'ar': '/salah/more/', 'en': '/salah/more/en'},
     'siyam': {'ar': '/siyam/', 'en': '/siyam/en'},
-    'ghusl': {'ar': '/ghusl/', 'en': '/ghusl/en'},  # not in NAV: linked from home and the wudu guide
+    'ghusl': {'ar': '/ghusl/', 'en': '/ghusl/en'},
+    'tayammum': {'ar': '/tayammum/', 'en': '/tayammum/en'},
 }
-NAV = ['home', 'wudu', 'salah', 'siyam']
+NAV = ['wudu', 'ghusl', 'tayammum', 'salah', 'siyam']  # home: the brand link; the footer adds it
 
 T = {
     'ar': {
-        'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'دليل الوضوء', 'salah': 'دليل الصلاة', 'siyam': 'دليل الصيام',
+        'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'الوضوء', 'ghusl': 'الغسل', 'tayammum': 'التيمم', 'salah': 'الصلاة', 'siyam': 'الصيام',
         'skip': 'انتقل إلى المحتوى', 'menu': 'القائمة الرئيسية', 'other': 'English',
         'dark': 'الوضع الليلي', 'light': 'الوضع النهاري',
         'sadaqa': 'صنعه عمر طاهر سعد صدقةً',
         'note': 'للتعلّم وليس فتوى.', 'foot_nav': 'روابط الموقع',
     },
     'en': {
-        'brand': 'Deen Yusr', 'home': 'Home', 'wudu': 'Wudu guide', 'salah': 'Prayer guide', 'siyam': 'Fasting guide',
+        'brand': 'Deen Yusr', 'home': 'Home', 'wudu': 'Wudu', 'ghusl': 'Ghusl', 'tayammum': 'Tayammum', 'salah': 'Prayer', 'siyam': 'Fasting',
         'skip': 'Skip to content', 'menu': 'Main menu', 'other': 'العربية',
         'dark': 'Dark mode', 'light': 'Light mode',
         'sadaqa': 'Made by Omar Taher Saad as a sadaqa',
@@ -98,7 +99,7 @@ def nav(lang, page):
 
 def footer(lang, page):
     t, o = T[lang], other(lang)
-    links = ''.join('<li><a href="' + PAGES[p][lang] + '">' + t[p] + '</a></li>' for p in NAV)
+    links = ''.join('<li><a href="' + PAGES[p][lang] + '">' + t[p] + '</a></li>' for p in ['home'] + NAV)
     alt = PAGES[page][o] if page else PAGES['home'][o]
     links += '<li><a href="' + alt + '" hreflang="' + o + '" lang="' + o + '">' + t['other'] + '</a></li>'
     return ('<footer class="site-foot"><div class="site-foot-in">'

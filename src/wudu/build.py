@@ -32,7 +32,7 @@ UI = {
                         'أزل ما يمنع وصول الماء إلى الجلد، مثل الطلاء أو الصمغ.',
                         'اغسل كل عضو مرة واحدة على الأقل. ثلاث مرات أفضل، ولا تزد على ثلاث.',
                         'ابدأ باليمين في اليدين والرجلين.',
-                        'رتّب الأعضاء كما في الخطوات، ولا تتأخر بين عضو وآخر.'],
+                        'اغسل الأعضاء بترتيب الخطوات، ولا تتوقف طويلا بين عضو وآخر.'],
         'glance': 'الوضوء في نظرة واحدة', 'glance_tip': 'اضغط على أي خطوة لتقرأ تفاصيلها.', 'print': 'اطبع قائمة الخطوات',
         'steps': 'الخطوات',
         'do': 'ماذا تفعل', 'say': 'ماذا تقول', 'refs': 'الدليل والتفصيل', 'note': 'أقوال المذاهب: ',
@@ -45,7 +45,7 @@ UI = {
         'doubt_src': 'البخاري (137)، مسلم (361): لا ينصرف المصلي حتى يسمع صوتا أو يجد ريحا.',
         'next': 'الخطوة التالية: الصلاة', 'next_text': 'توضأت؟ تعلّم الصلاة خطوة بخطوة.',
         'go': 'دليل الصلاة',
-        'ghusl': 'هل تحتاج إلى الغسل، أو لا تجد الماء؟ اقرأ دليل الغسل والتيمم.',
+        'ghusl': 'هل تحتاج إلى الغسل؟ اقرأ دليل الغسل.', 'tay': 'لا تجد الماء؟ اقرأ دليل التيمم.',
         'refs_note': 'أقوال المذاهب في هذه الصفحة من الموسوعة الفقهية الكويتية (مادة: وضوء).',
     },
     'en': {
@@ -73,7 +73,7 @@ UI = {
         'doubt_src': 'al-Bukhari (137), Muslim (361): the one praying should not leave until he hears a sound or smells something.',
         'next': 'Next step: prayer', 'next_text': 'Done with wudu? Learn the prayer step by step.',
         'go': 'Prayer guide',
-        'ghusl': 'Need ghusl, or have no water? Read the ghusl and tayammum guide.',
+        'ghusl': 'Need ghusl? Read the ghusl guide.', 'tay': 'No water? Read the tayammum guide.',
         'refs_note': 'The views of the schools on this page are from al-Mawsu\'a al-Fiqhiyya al-Kuwaitiyya (entry: wudu).',
     },
 }
@@ -168,17 +168,17 @@ STEPS = [
 
 BREAKS = {
     'ar': [
-        ('agreed', 'خروج شيء من القُبُل أو الدُّبُر: البول، والغائط، والريح.', '«لا تُقبل صلاة من أحدث حتى يتوضأ». البخاري (135)، مسلم (225).'),
+        ('agreed', 'خروج شيء من مكان البول أو مكان الغائط: البول، والغائط، والريح.', '«لا تُقبل صلاة من أحدث حتى يتوضأ». البخاري (135)، مسلم (225).'),
         ('agreed', 'النوم العميق الذي لا تشعر فيه بما حولك. أما النعاس الخفيف فلا ينقض.', 'كان الصحابة ينتظرون صلاة العشاء فينامون ثم يصلّون ولا يتوضؤون. مسلم (376). واختلفت المذاهب في تفصيل النوم وهيئة النائم.'),
-        ('agreed', 'فقدان الوعي، مثل الإغماء.', 'بالإجماع، نقله ابن المنذر في كتاب الإجماع.'),
-        ('differ', 'لمس العورة (الفرج) باليد مباشرة بلا حائل.', 'ينقض عند المالكية والشافعية والحنابلة، ولا ينقض عند الحنفية. حديث بسرة: أبو داود (181)، الترمذي (82). وحديث طلق: أبو داود (182)، الترمذي (85).'),
+        ('agreed', 'أن يُغمى عليك، فلا تشعر بشيء.', 'بالإجماع، نقله ابن المنذر في كتاب الإجماع.'),
+        ('differ', 'لمس العورة (مكان البول) باليد مباشرة، بلا شيء بينهما.', 'ينقض عند المالكية والشافعية والحنابلة، ولا ينقض عند الحنفية. حديث بسرة: أبو داود (181)، الترمذي (82). وحديث طلق: أبو داود (182)، الترمذي (85).'),
         ('differ', 'أكل لحم الإبل.', 'ينقض عند الحنابلة وحدهم، لحديث: «توضؤوا من لحوم الإبل». مسلم (360). ولا ينقض عند الحنفية والمالكية والشافعية.'),
         ('differ', 'القيء الكثير، أو خروج دم كثير من الجسم.', 'ينقض عند الحنفية والحنابلة، ولا ينقض عند المالكية والشافعية.'),
     ],
     'en': [
         ('agreed', 'Anything coming out of the front or back private parts: urine, stool or wind.', '"The prayer of one who has broken his wudu is not accepted until he makes wudu." al-Bukhari (135), Muslim (225).'),
         ('agreed', 'Deep sleep, where you no longer notice what is around you. Light dozing does not break wudu.', 'The Companions would wait for the night prayer, fall asleep, then pray without making wudu. Muslim (376). The schools differ on the details of sleep and how one sleeps.'),
-        ('agreed', 'Losing consciousness, like fainting.', 'Agreed by consensus, reported by Ibn al-Mundhir in al-Ijma\'.'),
+        ('agreed', 'Fainting, or anything else that makes you pass out.', 'Agreed by consensus, reported by Ibn al-Mundhir in al-Ijma\'.'),
         ('differ', 'Touching your private part directly with your hand, with nothing in between.', 'Breaks wudu for the Malikis, Shafi\'is and Hanbalis, not for the Hanafis. Hadith of Busrah: Abu Dawud (181), at-Tirmidhi (82). Hadith of Talq: Abu Dawud (182), at-Tirmidhi (85).'),
         ('differ', 'Eating camel meat.', 'Breaks wudu for the Hanbalis only, because of the hadith "Make wudu after camel meat." Muslim (360). Not for the Hanafis, Malikis and Shafi\'is.'),
         ('differ', 'Vomiting a lot, or a lot of blood coming out of the body.', 'Breaks wudu for the Hanafis and Hanbalis, not for the Malikis and Shafi\'is.'),
@@ -266,10 +266,13 @@ def step_html(i, s, lang):
     u, c = UI[lang], s[lang]
     n = str(i + 1).translate(AR_DIGITS) if lang == 'ar' else str(i + 1)
     h = ('<article class="card" id="step-' + str(i + 1) + '"><div class="step-head"><span class="num" aria-hidden="true">' + n + '</span>'
-         '<div><h3>' + e(c['t']) + '</h3><span class="badge ' + s['badge'] + '">' + u['badge'][s['badge']] + '</span></div></div>'
-         '<div class="wfig" data-seq="' + s['seq'] + '" data-cam="' + s['cam'] + '" data-label="' + e(c['t']) + '">'
-         '<button type="button" aria-pressed="false" data-pause="' + u['pause'] + '" data-play="' + u['play'] + '">' + u['pause'] + '</button></div>'
-         '<h4>' + u['do'] + '</h4><ul>' + ''.join('<li>' + e(x) + '</li>' for x in c['do']) + '</ul>')
+         '<div><h3>' + e(c['t']) + '</h3><span class="badge ' + s['badge'] + '">' + u['badge'][s['badge']] + '</span></div></div>')
+    if s.get('seq'):  # steps without 'seq' (ghusl) have no figure
+        h += ('<div class="wfig" data-seq="' + s['seq'] + '" data-cam="' + s['cam'] + '" data-label="' + e(c['t']) + '">'
+              '<button type="button" aria-pressed="false" data-pause="' + u['pause'] + '" data-play="' + u['play'] + '">' + u['pause'] + '</button></div>')
+    h += '<h4>' + u['do'] + '</h4><ul>' + ''.join('<li>' + e(x) + '</li>' for x in c['do']) + '</ul>'
+    if s.get('link'):
+        h += '<p><a href="' + PAGES[s['link']][lang] + '" style="color:var(--lapis);font-weight:700">' + e(c['link']) + '</a></p>'
     if s.get('say'):
         h += '<h4>' + u['say'] + '</h4>' + say_html(s['say'], lang)
     h += '<details><summary>' + u['refs'] + '</summary>' + ''.join('<p class="ev">' + e(x) + '</p>' for x in c['ev'])
@@ -308,7 +311,7 @@ def body(lang):
     for kind, what, why in BREAKS[lang]:
         h += '<li><b>' + e(what) + '</b> <span class="badge' + ('' if kind == 'agreed' else ' diff') + '">' + u[kind] + '</span><p class="ev">' + e(why) + '</p></li>'
     h += ('</ul><div class="tip"><b>' + u['doubt'] + '</b><p class="src">' + u['doubt_src'] + '</p></div>'
-          '<p style="margin:12px 0 0"><a href="' + PAGES['ghusl'][lang] + '" style="color:var(--lapis);font-weight:700">' + u['ghusl'] + '</a></p></div>\n'
+          ''.join('<p style="margin:12px 0 0"><a href="' + PAGES[p][lang] + '" style="color:var(--lapis);font-weight:700">' + u[k] + '</a></p>' for p, k in (('ghusl', 'ghusl'), ('tayammum', 'tay'))) + '</div>\n'
           '<a class="card next" href="' + PAGES['salah'][lang] + '"><h2 class="sec" style="margin:0">' + u['next'] + '</h2><p style="margin:6px 0 0">' + u['next_text'] + '</p>'
           '<span class="go">' + u['go'] + '</span></a>\n'
           '<p class="small">' + u['refs_note'] + '</p>\n</main>\n')
@@ -324,7 +327,7 @@ BEFORE_NOTE = {
           'Rubbing each part with the hand is required for the Malikis, and Sunnah for the others.',
 }
 
-if __name__ == '__main__':  # src/ghusl/build.py loads this file for its CSS, step cards and scripts
+if __name__ == '__main__':  # src/ghusl and src/tayammum load this file for its CSS, step cards and scripts
     out = os.path.join(PUBLIC, 'wudu')
     os.makedirs(out, exist_ok=True)
     for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False)):

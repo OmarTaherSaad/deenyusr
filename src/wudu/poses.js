@@ -68,9 +68,6 @@ function wash(near,k){var p=near?seat(106,100,OUT,SIT):seat(106,100,SIT,OUT),J=R
 P.feetRA=wash(1,0);P.feetRB=wash(1,1);P.feetLA=wash(0,0);P.feetLB=wash(0,1);
 P.sitUp=seat(176,170,SIT,SIT);(function(J){reach(P.sitUp,"R",[J.Rknee[0]-34,J.Rknee[1]+14],96,-1);reach(P.sitUp,"Lf",[J.Lfknee[0]-30,J.Lfknee[1]+14],96,-1);})(R.fk(P.sitUp)); /* palms on the thighs */
 
-/* ghusl: kufi off, cupped hands held over the crown tip water onto it (then headF rubs it in);
-   elbows flare out to the sides as in headB, so in side view the near arm stays off the face */
-P.pour=pose(174,1,function(p){setEW(p,"R",[2,158],[16,196],-105,"flat");setEW(p,"Lf",[4,158],[18,196],-105,"flat");});
 /* tayammum: both palms flat on a dusty wall at chest height (fingers up), then held before the mouth to blow off the dust */
 P.wall=pose(172,0,function(p){reach(p,"R",[86,80],180,[40,40]);reach(p,"Lf",[88,80],180,[42,40]);});
 P.blow=pose(168,0,function(p){setEW(p,"R",[18,62],[44,104],135,"flat");setEW(p,"Lf",[20,62],[46,100],130,"flat");});
