@@ -1,5 +1,5 @@
 """Build the whole site into public/: shared assets, home pages (Arabic and English), 404, sitemap,
-then the salah guide (src/salah/i18n/build.py). Run from anywhere: python3 src/site/build.py
+then the salah, wudu and fasting guides. Run from anywhere: python3 src/site/build.py
 """
 import os, runpy, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,6 +37,8 @@ HOME = {
         'c_text': 'خطوة بخطوة مع رسوم متحركة: ماذا تفعل، وماذا تقول، والسهو، وصلاة الجماعة، والحالات الخاصة.',
         'w_title': 'كيف تتوضأ',
         'w_text': 'الوضوء قبل الصلاة خطوة بخطوة مع رسوم متحركة، وما ينقض الوضوء.',
+        's_title': 'كيف تصوم رمضان',
+        's_text': 'يوم الصائم من السحور إلى الإفطار، وما يفطّر وما لا يفطّر، وليلة القدر وزكاة الفطر.',
         'go': 'ابدأ الدليل', 'soon': 'شروح أخرى قريبا', 'soon_text': 'نعمل على شروح جديدة، إن شاء الله.',
     },
     'en': {
@@ -48,6 +50,8 @@ HOME = {
         'c_text': 'Step by step with animations: what to do, what to say, forgetting, group prayer and special cases.',
         'w_title': 'How to make wudu',
         'w_text': 'Washing before prayer, step by step with animations, and what breaks wudu.',
+        's_title': 'How to fast in Ramadan',
+        's_text': 'The fasting day from suhur to iftar, what breaks the fast and what does not, Laylat al-Qadr and Zakat al-Fitr.',
         'go': 'Start the guide', 'soon': 'More guides soon', 'soon_text': 'New guides are on the way, in sha Allah.',
     },
 }
@@ -66,6 +70,9 @@ def home(lang):
             '      <span class="go">' + h['go'] + '</span>\n    </a>\n'
             '    <a class="card" href="' + PAGES['salah'][lang] + '">\n'
             '      <h2>' + h['c_title'] + '</h2>\n      <p>' + h['c_text'] + '</p>\n'
+            '      <span class="go">' + h['go'] + '</span>\n    </a>\n'
+            '    <a class="card" href="' + PAGES['siyam'][lang] + '">\n'
+            '      <h2>' + h['s_title'] + '</h2>\n      <p>' + h['s_text'] + '</p>\n'
             '      <span class="go">' + h['go'] + '</span>\n    </a>\n'
             '    <div class="card soon">\n      <h2>' + h['soon'] + '</h2>\n      <p>' + h['soon_text'] + '</p>\n    </div>\n'
             '  </div>\n</main>\n')
@@ -101,5 +108,5 @@ write('en.html', home('en'))
 write('404.html', page('ar', 'الصفحة غير موجودة | Page not found', '', '', NOT_FOUND, robots='<meta name="robots" content="noindex">\n'))
 write('sitemap.xml', sitemap())
 print('built public: assets/, index.html, en.html, 404.html, sitemap.xml')
-for b in (('salah', 'i18n', 'build.py'), ('wudu', 'build.py')):
+for b in (('salah', 'i18n', 'build.py'), ('wudu', 'build.py'), ('siyam', 'build.py')):
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', *b), run_name='__main__')
