@@ -4,9 +4,9 @@ Static bilingual (Arabic/English) site for deenyusr.com: simple Islamic guides f
 
 ## Rules for this repo
 
-- Never edit generated files by hand: `public/index.html`, `public/en.html`, `public/404.html`, `public/sitemap.xml`, `public/assets/*`, `public/salah/*.html`, `public/wudu/*.html`. Run `python3 src/site/build.py` (builds everything, salah and wudu included) and commit `src/` and `public/` together (CI rejects a stale `public/`).
+- Never edit generated files by hand: `public/index.html`, `public/en.html`, `public/404.html`, `public/sitemap.xml`, `public/assets/*`, `public/salah/**/*.html`, `public/wudu/*.html`. Run `python3 src/site/build.py` (builds everything, salah and wudu included) and commit `src/` and `public/` together (CI rejects a stale `public/`).
 - Navigation bar, footer, theme toggle and language switch are shared: `src/site/layout.py` (page map `PAGES`, UI strings `T`), `src/site/site.css`, `src/site/site.js`. A new page goes in `PAGES` with its Arabic and English URL so the language switch and the saved language (`localStorage.lang`) work on it. Home page content: `src/site/build.py`.
-- Salah content: edit `src/salah/salah_source.html` and `src/salah/i18n/translations.json`.
+- Salah content: edit `src/salah/salah_source.html` and `src/salah/i18n/translations.json`. The source holds all 7 tabs; `src/salah/i18n/build.py` (`VIEWS`) splits them into the main guide (`/salah/`: steps, five prayers, adhkar) and `/salah/more/` (sahw, cases, jama'ah, rules). JS that touches a view's elements must sit behind `if(ON("view"))`, since each page drops the other page's sections. Old `#view` links redirect to the right page.
 - Wudu guide: content for both languages, sources and school notes are in `src/wudu/build.py`; its poses are `src/wudu/poses.js` and its looping player `src/wudu/player.js`. It reuses the salah rig (`src/salah/figure/rig.js`), so check both guides after editing the rig.
 - Figure/animation code lives in `src/salah/figure/`. After editing it, run `python3 src/salah/figure/inject.py`, then `python3 src/site/build.py`.
 - Every Arabic string in the source needs an entry in `translations.json` (keyed by the exact Arabic text; the n-th occurrence of a text uses the n-th entry). The build fails and names missing ones.

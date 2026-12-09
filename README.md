@@ -11,6 +11,7 @@ The site is plain static HTML (no server code, no database), so it runs on any s
 | How to pray, Arabic (same redirect, to `/salah/en`) | `/salah/` |
 | How to pray, Arabic, never redirects | `/salah/ar` |
 | How to pray, English | `/salah/en` |
+| Prayer rulings (forgetting, special cases, group prayer, rules), Arabic / English | `/salah/more/`, `/salah/more/en` |
 
 Every page shares one navigation bar (with language switch and dark mode) and one footer. The language of the last page read is saved site-wide, and the redirects above only happen when a visitor arrives from outside the site.
 
@@ -20,7 +21,7 @@ Every page shares one navigation bar (with language switch and dark mode) and on
 public/                  what goes online (the web root)
   index.html, en.html    home page (built)
   assets/                site.css, site.js (built)
-  salah/                 built pages: index.html, ar.html, en.html (do not edit by hand)
+  salah/                 built pages: index.html, ar.html, en.html, more/ (do not edit by hand)
   .htaccess              HTTPS, one host, clean URLs, cache and security headers
   404.html, sitemap.xml  built; favicon.svg, robots.txt by hand
 src/site/

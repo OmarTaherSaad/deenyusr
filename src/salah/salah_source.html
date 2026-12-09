@@ -983,6 +983,8 @@ if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
 
 /* Theme and language switch: /assets/site.js, shared by every page */
 /* Helpers */
+/* The guide is built as two pages (src/salah/i18n/build.py); each runs only the views it has */
+function ON(v){return !!document.getElementById("v-"+v);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var REFS='<details class="refs"><summary>'+"الدليل والتفصيل"+'</summary>';
 var BADGE={shart:["b-shart","شرط"],rukn:["b-rukn","ركن"],wajib:["b-wajib","واجب"],sunna:["b-sunna","سنة"],move:["b-move","انتقال"]};
@@ -1308,11 +1310,13 @@ function stepHtml(s,i,withFig){
   if(s.link){h+='<p style="margin-top:14px"><a href="#adhkar" style="color:var(--lapis);font-weight:700">انتقل إلى أذكار ما بعد الصلاة</a></p>';}
   return h+'</article>';
 }
+if(ON("steps")){
 STEPS.forEach(function(s,i){
   var b=document.createElement("button");b.className="dot";b.type="button";b.textContent=arNum(i+1);b.setAttribute("aria-label","الخطوة "+(i+1)+": "+s.t);
   b.addEventListener("click",function(){go(i);});dots.appendChild(b);
 });
 allSteps.innerHTML=STEPS.map(function(s,i){return stepHtml(s,i,false);}).join("");
+}
 function go(i){
   var dir=i>cur?"enter-next":(i<cur?"enter-prev":"");
   cur=Math.max(0,Math.min(STEPS.length-1,i));
@@ -1325,6 +1329,7 @@ function go(i){
   var active=dots.children[cur];if(active&&active.scrollIntoView)active.scrollIntoView({block:"nearest",inline:"center"});
   prevBtn.disabled=cur===0;nextBtn.disabled=cur===STEPS.length-1;
 }
+if(ON("steps")){
 prevBtn.addEventListener("click",function(){go(cur-1);});
 nextBtn.addEventListener("click",function(){go(cur+1);});
 var touchX=null;
@@ -1341,6 +1346,7 @@ modeBtn.addEventListener("click",function(){
   stepCount.hidden=listMode;modeBtn.textContent=listMode?"عرض خطوة بخطوة":"عرض كل الخطوات";
 });
 go(0);
+}
 
 /* Prayers */
 var PRAYERS=[
@@ -1353,11 +1359,13 @@ var PRAYERS=[
 ];
 var ORD=["الأولى","الثانية","الثالثة","الرابعة"];
 var pSel=0, pchips=document.getElementById("pchips"), qasr=document.getElementById("qasr"), qasrWrap=document.getElementById("qasrWrap");
+if(ON("prayers")){
 PRAYERS.forEach(function(p,i){
   var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=p.n;
   b.addEventListener("click",function(){pSel=i;renderPrayer();});pchips.appendChild(b);
 });
 qasr.addEventListener("change",renderPrayer);
+}
 function renderPrayer(){
   var p=PRAYERS[pSel];
   Array.prototype.forEach.call(pchips.children,function(c,i){c.setAttribute("aria-pressed",i===pSel?"true":"false");});
@@ -1388,7 +1396,7 @@ function renderPrayer(){
   if(p.k==="jumuah")h='<p class="note" style="margin-top:0"><b>قبلها: </b>خطبتان يجلس الإمام بينهما، ويجب الإنصات. ومن فاتته الجمعة صلّاها ظهرا أربعا.</p>'+h;
   document.getElementById("rakaat").innerHTML=h;
 }
-renderPrayer();
+if(ON("prayers"))renderPrayer();
 
 /* Sahw wizard */
 var W={
@@ -1442,7 +1450,7 @@ function renderWiz(){
   if(back)back.addEventListener("click",function(){path.pop();renderWiz();});
   if(rs)rs.addEventListener("click",function(){path=[];renderWiz();});
 }
-renderWiz();
+if(ON("sahw"))renderWiz();
 
 /* Cases */
 var CASES=[
@@ -1481,8 +1489,7 @@ function renderCases(){
     return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
   }).join(""):'<p class="empty">لا توجد حالة بهذا الوصف. جرّب كلمة أخرى مثل: سفر، مرض، شك.</p>';
 }
-caseSearch.addEventListener("input",renderCases);
-renderCases();
+if(ON("cases")){caseSearch.addEventListener("input",renderCases);renderCases();}
 
 /* Jama'ah: masbooq calculator */
 var MP=[["الفجر",2],["الظهر",4],["العصر",4],["المغرب",3],["العشاء",4],["الجمعة",2]];
@@ -1523,7 +1530,7 @@ function renderM(){
   }
   document.getElementById("mOut").innerHTML='<p class="msum">'+sum+'</p><ol class="mtl">'+h.join("")+'</ol><p class="note"><b>القاعدة: </b>ما تدركه مع الإمام تتابعه فيه في كل شيء، والركعة تُحسب بإدراك الركوع. وبعد سلام الإمام تبني على عدد ركعاتك أنت: تجلس للتشهد بعد ثانيتك وفي آخر صلاتك. «فما أدركتم فصلّوا وما فاتكم فأتمّوا» البخاري (636)، مسلم (602).</p>';
 }
-renderM();
+if(ON("jamaah"))renderM();
 var JCASES=[
  {t:"هل أقرأ الفاتحة خلف الإمام أم أنصت؟",b:["الشافعية: تجب على المأموم في كل ركعة، في السرية والجهرية، فيقرؤها في سكتات الإمام أو سرا.","الحنابلة: لا تجب، ويُستحب أن يقرأها في السرية وفي سكتات الإمام في الجهرية، وينصت إذا قرأ الإمام.","المالكية: تُستحب في السرية، وتُكره في الجهرية بل ينصت.","الحنفية: لا يقرأ المأموم خلف الإمام في السرية ولا الجهرية.","المسبوق الذي أدرك الإمام راكعا تسقط عنه الفاتحة في تلك الركعة عند الجمهور."],e:"«لا صلاة لمن لم يقرأ بفاتحة الكتاب» البخاري (756). ﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا﴾ الأعراف: 204. وحديث عبادة «لا تفعلوا إلا بأم القرآن» أبو داود (823)"},
  {t:"متى تُحسب لي الركعة مع الإمام؟",b:["تُحسب إذا أدركت الإمام في الركوع واطمأننت راكعا قبل أن يرفع رأسه، عند جمهور العلماء.","إن رفع الإمام قبل أن تركع فاتتك الركعة، فتابعه في سجوده ولا تعتدّ بها.","إن شككت هل أدركت الركوع معه أم لا، فالأصل أنك لم تدركه، فتقضي تلك الركعة، ويسجد للسهو عند كثير من العلماء."],e:"ركع أبو بكرة قبل أن يصل إلى الصف فلم يأمره النبي ﷺ بالإعادة: البخاري (783)"},
@@ -1542,7 +1549,7 @@ var JCASES=[
  {t:"متى أدرك فضل الجماعة؟",b:["عند الحنفية والشافعية والحنابلة: بإدراك أي جزء من الصلاة قبل سلام الإمام.","عند المالكية: بإدراك ركعة كاملة."],e:"خلاف معتبر بين المذاهب"},
  {t:"فاتتني الجماعة كلها",b:["صلِّ منفردا، أو صلِّ مع من فاتته في جماعة ثانية.","يُستحب لمن صلى أن يصلي مع من دخل وحده ليحصل له فضل الجماعة."],e:"«من يتصدّق على هذا فيصلي معه؟» أبو داود (574)، الترمذي (220)"}
 ];
-document.getElementById("jList").innerHTML=JCASES.map(function(c){
+if(ON("jamaah"))document.getElementById("jList").innerHTML=JCASES.map(function(c){
   return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
 }).join("");
 
@@ -1568,6 +1575,7 @@ function renderAdk(){
       '<div class="counter"><button class="tap'+(full?' full':'')+'" type="button" data-i="'+i+'" aria-live="polite">'+(full?'تم: ':'')+arNum(counts[i])+' / '+arNum(a.n)+'</button><button class="reset" type="button" data-r="'+i+'" aria-label="تصفير العداد">تصفير</button></div></div>';
   }).join("");
 }
+if(ON("adhkar")){
 adkList.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.dataset.i!==undefined){var i=+t.dataset.i;if(counts[i]<ADK[i].n){counts[i]++;if(counts[i]===ADK[i].n&&navigator.vibrate){try{navigator.vibrate(60);}catch(err){}}}}
@@ -1578,13 +1586,16 @@ adkList.addEventListener("click",function(e){
 });
 document.getElementById("resetAll").addEventListener("click",function(){counts=counts.map(function(){return 0;});renderAdk();});
 renderAdk();
+}
 
 /* Tabs routing */
 var VIEWS=["steps","prayers","sahw","cases","jamaah","adhkar","rules"];
-var tabs=document.querySelectorAll(".tab");
+var HERE=VIEWS.filter(ON), tabs=document.querySelectorAll("button.tab");
+var OTHER=document.querySelector("a.tab[data-other]");
 function show(v){
-  if(VIEWS.indexOf(v)<0)v="steps";
-  VIEWS.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
+  if(!ON(v)&&VIEWS.indexOf(v)>=0&&OTHER){location.replace(OTHER.getAttribute("href")+"#"+v);return;}
+  if(HERE.indexOf(v)<0)v=HERE[0];
+  HERE.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
   Array.prototype.forEach.call(tabs,function(t){var on=t.dataset.view===v;t.setAttribute("aria-selected",on?"true":"false");if(on&&t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"center"});});
 }
 Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",function(){

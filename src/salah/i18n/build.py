@@ -121,12 +121,28 @@ en = build('en')
 sys.path.insert(0, os.path.join(ROOT, 'src', 'site'))
 import layout
 
-def common(h, lang, redirect=False):
-    h = h.replace('<style>', layout.head(lang, 'salah', redirect) + '<style>', 1)
-    h = h.replace('<body>\n', '<body>\n' + layout.nav(lang, 'salah'), 1)
+def common(h, lang, page='salah', redirect=False):
+    h = h.replace('<style>', layout.head(lang, page, redirect) + '<style>', 1)
+    h = h.replace('<body>\n', '<body>\n' + layout.nav(lang, page), 1)
     h = h.replace('<main class="wrap">', '<main id="content" class="wrap">', 1)
-    h = h.replace('</footer>\n', '</footer>\n' + layout.footer(lang, 'salah'), 1)
+    h = h.replace('</footer>\n', '</footer>\n' + layout.footer(lang, page), 1)
     return h
+
+# The guide is two pages: the basics, and the reference views moved to /salah/more/.
+# Both come from the one source; each keeps its views and tabs and links to the other.
+VIEWS = {'salah': ['steps', 'prayers', 'adhkar'], 'salah_more': ['sahw', 'cases', 'jamaah', 'rules']}
+OTHER_TAB = {('salah', 'ar'): 'المزيد: السهو والجماعة والأحكام', ('salah', 'en'): 'More: mistakes, group prayer, rules',
+             ('salah_more', 'ar'): 'العودة إلى صفة الصلاة', ('salah_more', 'en'): 'Back to how to pray'}
+
+def split(h, lang, page):
+    other = 'salah_more' if page == 'salah' else 'salah'
+    for v in VIEWS[other]:
+        a = h.index('<section class="view" id="v-' + v + '"')
+        ends = [i for i in (h.find('\n  <section class="view"', a + 1), h.index('\n</main>', a)) if i > 0]
+        h = h[:a] + h[min(ends) + 1:]
+        h = re.sub(r'\s*<button class="tab" role="tab" data-view="' + v + '">.*?</button>', '', h, count=1)
+    link = '<a class="tab tab-other" href="' + layout.PAGES[other][lang] + '" data-other>' + OTHER_TAB[(page, lang)] + '</a>'
+    return h.replace('\n  </nav>\n</header>', '\n    ' + link + '\n  </nav>\n</header>', 1).replace('</style>', '.tab-other{text-decoration:underline;text-underline-offset:3px}\n</style>', 1)
 
 en = en.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">', 1)
 assert '<html lang="en" dir="ltr">' in en
@@ -162,8 +178,11 @@ en = en.replace('</style>', EN_CSS + '\n</style>', 1)
 left = re.findall(r'[\u0600-\u06FF][^<>"]{0,40}', re.sub(r'<p class="ar">.*?</p>', '', en, flags=re.S))
 
 # search engines and sharing
-def seo(h, lang, url):
-    if lang == 'ar':
+def seo(h, lang, url, page='salah'):
+    if page == 'salah_more':
+        title, desc = {'ar': ('أحكام الصلاة: السهو والجماعة والشروط | دين يسر', 'سجود السهو خطوة بخطوة، وحاسبة المسبوق، والحالات الخاصة كالمرض والسفر، وشروط الصلاة وأركانها وواجباتها ومبطلاتها، بالأدلة وأقوال المذاهب.'),
+                       'en': ('Prayer Rulings: Forgetting, Joining Late, Conditions | Deen Yusr', 'Prostration of forgetfulness (sahw) step by step, a calculator for joining the prayer late, special cases like illness and travel, and the conditions, pillars and obligations of prayer, with proofs and the views of the schools.')}[lang]
+    elif lang == 'ar':
         title, desc = 'كيف تصلي كما صلّى النبي ﷺ | دين يسر', 'دليل تفاعلي مبسّط لصفة الصلاة خطوة بخطوة مع رسوم متحركة، وماذا تقول في كل ركن، وسجود السهو، والمسبوق، والحالات الخاصة، بالأدلة وأقوال المذاهب.'
     else:
         title, desc = 'How to Pray, the Way the Prophet Prayed | Deen Yusr', 'A simple, interactive step-by-step prayer guide with animations, what to say in each position with transliteration, forgetting (sahw), joining late, and special cases, with proofs and the views of the schools.'
@@ -178,10 +197,15 @@ def seo(h, lang, url):
     return h.replace('</title>', '</title>\n' + tags, 1)
 
 # /salah/ sends visitors who chose English to /salah/en; ar.html never redirects
-main = common(ar, 'ar', redirect=True)
-ar = common(ar, 'ar')
-en = common(en, 'en')
-os.makedirs(OUT, exist_ok=True)
-for name, html, lang, url in [('index.html', main, 'ar', SITE + '/salah/'), ('ar.html', ar, 'ar', SITE + '/salah/'), ('en.html', en, 'en', SITE + '/salah/en')]:
-    open(os.path.join(OUT, name), 'w', encoding='utf-8').write(seo(html, lang, url))
-print('built public/salah: index.html, ar.html, en.html (arabic left in en outside prayer text: %d)' % len(left))
+os.makedirs(os.path.join(OUT, 'more'), exist_ok=True)
+pages = []
+for page in ('salah', 'salah_more'):
+    a, e = split(ar, 'ar', page), split(en, 'en', page)
+    base = '' if page == 'salah' else 'more/'
+    pages += [(base + 'index.html', common(a, 'ar', page, redirect=True), 'ar', page),
+              (base + 'en.html', common(e, 'en', page), 'en', page)]
+    if page == 'salah':
+        pages.append(('ar.html', common(a, 'ar', page), 'ar', page))
+for name, html, lang, page in pages:
+    open(os.path.join(OUT, name), 'w', encoding='utf-8').write(seo(html, lang, SITE + layout.PAGES[page][lang], page))
+print('built public/salah: ' + ', '.join(n for n, *_ in pages) + ' (arabic left in en outside prayer text: %d)' % len(left))
