@@ -15,11 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=45f15c5c">
-<script src="/assets/site.js?v=4570ccce" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=03c5968d">
+<script src="/assets/site.js?v=d75d599f" defer></script>
 <script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/more/">
 <link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/more/en">
+<link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/more/eg">
 <link rel="alternate" hreflang="x-default" href="https://deenyusr.com/salah/more/">
 <style>
 :root{
@@ -78,7 +79,7 @@ section.view.active{display:block}
 .glance li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:.85rem;line-height:1.35}
 .glance svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin-bottom:4px}
 .glance{counter-reset:g}.glance li::before{counter-increment:g;content:counter(g) ". ";font-weight:700;color:var(--lapis)}
-html[lang=ar] .glance li::before{content:counter(g,arabic-indic) ". "}
+html[lang|=ar] .glance li::before{content:counter(g,arabic-indic) ". "}
 .print-btn{font:inherit;font-size:.9rem;border:1px solid var(--lapis);background:var(--surface);color:var(--lapis);border-radius:999px;padding:4px 14px;cursor:pointer;margin-top:8px}
 @media print{
 body *{visibility:hidden}
@@ -246,7 +247,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<nav class="site-nav" aria-label="Main menu"><div class="site-nav-in"><a class="brand" href="/en"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>Deen Yusr</span></a><ul class="nav-links"><li><a href="/wudu/en">Wudu</a></li><li><a href="/ghusl/en">Ghusl</a></li><li><a href="/tayammum/en">Tayammum</a></li><li><a href="/salah/en" aria-current="page">Prayer</a></li><li><a href="/siyam/en">Fasting</a></li></ul><div class="nav-tools"><a class="lang-switch" href="/salah/more/" hreflang="ar" lang="ar">العربية</a><button class="theme-toggle" id="themeBtn" type="button" data-dark="Dark mode" data-light="Light mode" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div></nav>
+<nav class="site-nav" aria-label="Main menu"><div class="site-nav-in"><a class="brand" href="/en"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>Deen Yusr</span></a><ul class="nav-links"><li><a href="/wudu/en">Wudu</a></li><li><a href="/ghusl/en">Ghusl</a></li><li><a href="/tayammum/en">Tayammum</a></li><li><a href="/salah/en" aria-current="page">Prayer</a></li><li><a href="/siyam/en">Fasting</a></li></ul><div class="nav-tools"><a class="lang-switch" href="/salah/more/" hreflang="ar" lang="ar">العربية</a><a class="lang-switch" href="/salah/more/eg" hreflang="ar-EG" lang="ar-EG">مصري</a><button class="theme-toggle" id="themeBtn" type="button" data-dark="Dark mode" data-light="Light mode" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div></nav>
 
 <div class="hero">
   <svg class="pattern" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="18"/><circle cx="50" cy="50" r="44"/></g></svg>
@@ -329,7 +330,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     <p>Hadith numbers: al-Bukhari as in Fath al-Bari, Muslim as numbered by Muhammad Fu'ad 'Abd al-Baqi, and Abu Dawud, at-Tirmidhi and Ibn Majah in the common numbering. This guide is for learning. It is not a fatwa (a scholar's ruling). For your own situation, ask a scholar you trust.</p>
   </div>
 </footer>
-<footer class="site-foot"><div class="site-foot-in"><p class="sadaqa"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>Made by Omar Taher Saad as a sadaqa</span></p><ul class="foot-links" aria-label="Site links"><li><a href="/en">Home</a></li><li><a href="/wudu/en">Wudu</a></li><li><a href="/ghusl/en">Ghusl</a></li><li><a href="/tayammum/en">Tayammum</a></li><li><a href="/salah/en">Prayer</a></li><li><a href="/siyam/en">Fasting</a></li><li><a href="/salah/more/" hreflang="ar" lang="ar">العربية</a></li></ul><p class="foot-note">For learning, not a fatwa.</p></div></footer>
+<footer class="site-foot"><div class="site-foot-in"><p class="sadaqa"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><rect x="22" y="22" width="56" height="56" rx="3"/><rect x="22" y="22" width="56" height="56" rx="3" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="10" fill="currentColor"/></svg><span>Made by Omar Taher Saad as a sadaqa</span></p><ul class="foot-links" aria-label="Site links"><li><a href="/en">Home</a></li><li><a href="/wudu/en">Wudu</a></li><li><a href="/ghusl/en">Ghusl</a></li><li><a href="/tayammum/en">Tayammum</a></li><li><a href="/salah/en">Prayer</a></li><li><a href="/siyam/en">Fasting</a></li><li><a href="/salah/more/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/salah/more/eg" hreflang="ar-EG" lang="ar-EG">مصري</a></li></ul><p class="foot-note">For learning, not a fatwa.</p></div></footer>
 
 <script>
 /* 2D side-view prayer figure. Math coords: x forward (qibla, screen right), y up.
