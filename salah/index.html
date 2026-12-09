@@ -241,6 +241,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .verdict{animation:pop .35s ease-out}
+.tab-other{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -260,11 +261,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
   <nav class="tablist" role="tablist" aria-label="أقسام الدليل">
     <button class="tab" role="tab" data-view="steps">كيف تصلي</button>
     <button class="tab" role="tab" data-view="prayers">الصلوات الخمس</button>
-    <button class="tab" role="tab" data-view="sahw">السهو في الصلاة</button>
-    <button class="tab" role="tab" data-view="cases">حالات خاصة</button>
-    <button class="tab" role="tab" data-view="jamaah">صلاة الجماعة</button>
     <button class="tab" role="tab" data-view="adhkar">أذكار بعد الصلاة</button>
-    <button class="tab" role="tab" data-view="rules">الشروط والأركان</button>
+    <a class="tab tab-other" href="/salah/more/" data-other>المزيد: السهو والجماعة والأحكام</a>
   </nav>
 </header>
 
@@ -320,66 +318,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     </div>
   </section>
 
-  <section class="view" id="v-sahw" aria-label="السهو في الصلاة">
-    <p class="lead">أجب عن الأسئلة لتعرف: هل عليك سجود السهو؟ ومتى تسجد: قبل السلام أم بعده؟</p>
-    <div class="card wiz" id="wiz"></div>
-    <div class="card" style="margin-top:14px">
-      <h3 class="part" style="margin-top:0">كيف تسجد للسهو؟</h3>
-      <ol style="margin:0;padding-inline-start:22px">
-        <li>كبّر واسجد مثل سجود الصلاة، وقل فيه ما تقوله في السجود.</li>
-        <li>كبّر واجلس، ثم كبّر واسجد مرة ثانية.</li>
-        <li>إن كان السجود قبل السلام: اجلس ثم سلّم. وإن كان بعد السلام: سلّم مرة ثانية بعده.</li>
-      </ol>
-      <p class="note"><b>أقوال العلماء:</b> ما نتبعه هنا: إن زدت شيئا فالسجود بعد السلام، وإن نقصت فقبله، وإن شككت فحسب الحالة. هذا رأي ابن تيمية وابن عثيمين، وهو قريب من رأي المالكية. وعند الحنابلة: السجود كله قبل السلام، إلا إذا سلّمت قبل أن تكمل الصلاة. والحنفية يسجدون بعد السلام دائما، والشافعية قبله دائما. وأكثر العلماء يقولون: الخلاف في الأفضل فقط، والسجود قبل السلام أو بعده صحيح.</p>
-    </div>
-  </section>
-
-  <section class="view" id="v-cases" aria-label="حالات خاصة">
-    <p class="lead">المرض، والسفر، والتأخر عن الجماعة، والشك، وغيرها. ابحث بكلمة أو تصفّح.</p>
-    <input class="search" id="caseSearch" type="search" placeholder="ابحث: سفر، كرسي، طائرة، تيمم، مسبوق..." aria-label="بحث في الحالات">
-    <div id="caseList"></div>
-  </section>
-
-  <section class="view" id="v-jamaah" aria-label="صلاة الجماعة">
-    <p class="lead">متى تُحسب لك الركعة؟ ومتى تجلس للتشهد إذا دخلت متأخرا؟ وهل تقرأ الفاتحة خلف الإمام؟</p>
-    <div class="card">
-      <h2 style="font-size:1.3rem;margin-bottom:6px">حاسبة المتأخر عن الجماعة</h2>
-      <h3 class="part" style="margin-top:0">الصلاة</h3><div class="chips" id="mPrayer"></div>
-      <h3 class="part">في أي ركعة من ركعات الإمام دخلت؟</h3><div class="chips" id="mRak"></div>
-      <h3 class="part">أين كان الإمام حين كبّرت؟</h3><div class="chips" id="mState"></div>
-      <div id="mOut" aria-live="polite"></div>
-    </div>
-    <h2 style="font-size:1.3rem;margin:26px 0 10px">أسئلة عن صلاة الجماعة</h2>
-    <div id="jList"></div>
-  </section>
-
-  <section class="view" id="v-adhkar" aria-label="أذكار بعد الصلاة">
+        <section class="view" id="v-adhkar" aria-label="أذكار بعد الصلاة">
     <p class="lead">اضغط العدّاد مع كل ذكر، ويصبح أخضر عندما تُكمل العدد.</p>
     <div class="row" style="margin-bottom:14px"><button class="btn" id="resetAll" type="button">تصفير كل العدادات</button></div>
     <div id="adkList"></div>
   </section>
 
-  <section class="view" id="v-rules" aria-label="الشروط والأركان والواجبات وما يُبطل الصلاة">
-    <p class="lead">نتبع هنا تقسيم المذهب الحنبلي لأنه الأكثر تفصيلا والأكثر استعمالا في التعليم، ونذكر أهم الخلاف.</p>
-    <div class="grid2">
-      <div class="card"><h2>شروط الصلاة (9)</h2><ol>
-        <li>الإسلام</li><li>العقل</li><li>التمييز: أن يفهم الطفل ويفرّق بين الأشياء (نحو سبع سنين)</li><li>الطهارة (الوضوء، أو الغسل)</li><li>إزالة النجاسة (مثل البول) عن الجسم والثوب والمكان</li><li>ستر العورة (تغطية ما يجب تغطيته من الجسم)</li><li>دخول وقت الصلاة</li><li>استقبال القبلة</li><li>النية</li></ol></div>
-      <div class="card"><h2>أركان الصلاة (14)</h2><ol>
-        <li>الوقوف في صلاة الفرض لمن يستطيع</li><li>تكبيرة الإحرام (أول «الله أكبر»)</li><li>قراءة الفاتحة</li><li>الركوع</li><li>الرفع من الركوع</li><li>الوقوف مستقيما بعد الركوع</li><li>السجود على الأعضاء السبعة</li><li>الرفع من السجود</li><li>الجلوس بين السجدتين</li><li>الطمأنينة: أن يسكن جسمك قليلا في كل ركن</li><li>التشهد الأخير</li><li>الجلوس للتشهد الأخير وللتسليم</li><li>التسليم</li><li>ترتيب الأركان كما هي</li></ol>
-        <p class="note"><b>حكمها:</b> من تركه قاصدا بطلت صلاته، ومن نسيه يجب أن يرجع ويفعله، ولا يكفي سجود السهو وحده.</p></div>
-      <div class="card"><h2>واجبات الصلاة (8)</h2><ol>
-        <li>قول «الله أكبر» عند الانتقال من حركة إلى حركة</li><li>قول «سمع الله لمن حمده» (للإمام ومن يصلي وحده)</li><li>قول «ربنا ولك الحمد»</li><li>«سبحان ربي العظيم» مرة في الركوع</li><li>«سبحان ربي الأعلى» مرة في السجود</li><li>«رب اغفر لي» بين السجدتين</li><li>التشهد الأول</li><li>الجلوس للتشهد الأول</li></ol>
-        <p class="note"><b>حكمها:</b> تبطل الصلاة إن تركتها قاصدا، وإن نسيتها تسجد سجدتي السهو. وهي عند أكثر العلماء (المالكية والشافعية) سنن، إلا التشهد الأول فيُسجد لنسيانه عندهم أيضا.</p></div>
-      <div class="card"><h2>ما يُبطل الصلاة</h2><ol>
-        <li>ترك ركن أو شرط قاصدا، أو نسيانه وعدم الرجوع إليه</li><li>الكلام قاصدا لغير مصلحة الصلاة</li><li>الأكل والشرب</li><li>الضحك بصوت عال (القهقهة)</li><li>انتقاض الوضوء (حدوث ما يُبطله)</li><li>كشف العورة قاصدا</li><li>الحركة الكثيرة المتتالية بلا حاجة</li><li>الانحراف عن القبلة بالجسم كله</li><li>زيادة ركوع أو سجود قاصدا</li><li>سبق الإمام بركن قاصدا</li></ol>
-        <details class="refs"><summary>الدليل والتفصيل</summary><p class="ev">«إن هذه الصلاة لا يصلح فيها شيء من كلام الناس» رواه مسلم (537).</p></details></div>
-    </div>
-    <div class="card" style="margin-top:14px">
-      <h3 class="part" style="margin-top:0">الطمأنينة: أشهر خطأ في الصلاة</h3>
-      <p style="margin:0">قال النبي ﷺ لرجل أساء صلاته: «ارجع فصلِّ فإنك لم تصلِّ»، ثم علّمه: «ثم اركع حتى تطمئن راكعا، ثم ارفع حتى تعتدل قائما، ثم اسجد حتى تطمئن ساجدا». البخاري (757) ومسلم (397). الطمأنينة: أن يسكن جسمك في كل وضع قبل أن تنتقل إلى غيره.</p>
-    </div>
-  </section>
-</main>
+  </main>
 
 <footer>
   <div class="wrap">
@@ -1003,6 +948,8 @@ if(typeof module!=="undefined")module.exports=A;else root.SalahInsets=A;
 
 /* Theme and language switch: /assets/site.js, shared by every page */
 /* Helpers */
+/* The guide is built as two pages (src/salah/i18n/build.py); each runs only the views it has */
+function ON(v){return !!document.getElementById("v-"+v);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var REFS='<details class="refs"><summary>'+"الدليل والتفصيل"+'</summary>';
 var BADGE={shart:["b-shart","شرط"],rukn:["b-rukn","ركن"],wajib:["b-wajib","واجب"],sunna:["b-sunna","سنة"],move:["b-move","انتقال"]};
@@ -1328,11 +1275,13 @@ function stepHtml(s,i,withFig){
   if(s.link){h+='<p style="margin-top:14px"><a href="#adhkar" style="color:var(--lapis);font-weight:700">انتقل إلى أذكار ما بعد الصلاة</a></p>';}
   return h+'</article>';
 }
+if(ON("steps")){
 STEPS.forEach(function(s,i){
   var b=document.createElement("button");b.className="dot";b.type="button";b.textContent=arNum(i+1);b.setAttribute("aria-label","الخطوة "+(i+1)+": "+s.t);
   b.addEventListener("click",function(){go(i);});dots.appendChild(b);
 });
 allSteps.innerHTML=STEPS.map(function(s,i){return stepHtml(s,i,false);}).join("");
+}
 function go(i){
   var dir=i>cur?"enter-next":(i<cur?"enter-prev":"");
   cur=Math.max(0,Math.min(STEPS.length-1,i));
@@ -1345,6 +1294,7 @@ function go(i){
   var active=dots.children[cur];if(active&&active.scrollIntoView)active.scrollIntoView({block:"nearest",inline:"center"});
   prevBtn.disabled=cur===0;nextBtn.disabled=cur===STEPS.length-1;
 }
+if(ON("steps")){
 prevBtn.addEventListener("click",function(){go(cur-1);});
 nextBtn.addEventListener("click",function(){go(cur+1);});
 var touchX=null;
@@ -1361,6 +1311,7 @@ modeBtn.addEventListener("click",function(){
   stepCount.hidden=listMode;modeBtn.textContent=listMode?"عرض خطوة بخطوة":"عرض كل الخطوات";
 });
 go(0);
+}
 
 /* Prayers */
 var PRAYERS=[
@@ -1373,11 +1324,13 @@ var PRAYERS=[
 ];
 var ORD=["الأولى","الثانية","الثالثة","الرابعة"];
 var pSel=0, pchips=document.getElementById("pchips"), qasr=document.getElementById("qasr"), qasrWrap=document.getElementById("qasrWrap");
+if(ON("prayers")){
 PRAYERS.forEach(function(p,i){
   var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=p.n;
   b.addEventListener("click",function(){pSel=i;renderPrayer();});pchips.appendChild(b);
 });
 qasr.addEventListener("change",renderPrayer);
+}
 function renderPrayer(){
   var p=PRAYERS[pSel];
   Array.prototype.forEach.call(pchips.children,function(c,i){c.setAttribute("aria-pressed",i===pSel?"true":"false");});
@@ -1408,7 +1361,7 @@ function renderPrayer(){
   if(p.k==="jumuah")h='<p class="note" style="margin-top:0"><b>قبلها: </b>خطبتان يجلس الإمام بينهما، ويجب الاستماع والسكوت. ومن فاتته الجمعة صلّاها ظهرا أربع ركعات.</p>'+h;
   document.getElementById("rakaat").innerHTML=h;
 }
-renderPrayer();
+if(ON("prayers"))renderPrayer();
 
 /* Sahw wizard */
 var W={
@@ -1462,7 +1415,7 @@ function renderWiz(){
   if(back)back.addEventListener("click",function(){path.pop();renderWiz();});
   if(rs)rs.addEventListener("click",function(){path=[];renderWiz();});
 }
-renderWiz();
+if(ON("sahw"))renderWiz();
 
 /* Cases */
 var CASES=[
@@ -1501,8 +1454,7 @@ function renderCases(){
     return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
   }).join(""):'<p class="empty">لا توجد حالة بهذا الوصف. جرّب كلمة أخرى مثل: سفر، مرض، شك.</p>';
 }
-caseSearch.addEventListener("input",renderCases);
-renderCases();
+if(ON("cases")){caseSearch.addEventListener("input",renderCases);renderCases();}
 
 /* Jama'ah: masbooq calculator */
 var MP=[["الفجر",2],["الظهر",4],["العصر",4],["المغرب",3],["العشاء",4],["الجمعة",2]];
@@ -1543,7 +1495,7 @@ function renderM(){
   }
   document.getElementById("mOut").innerHTML='<p class="msum">'+sum+'</p><ol class="mtl">'+h.join("")+'</ol><p class="note"><b>القاعدة: </b>ما تدركه مع الإمام تتابعه فيه في كل شيء، والركعة تُحسب بإدراك الركوع. وبعد سلام الإمام تعتمد عدد ركعاتك أنت: تجلس للتشهد بعد ركعتك الثانية وفي آخر صلاتك. «فما أدركتم فصلّوا وما فاتكم فأتمّوا» البخاري (636)، مسلم (602).</p>';
 }
-renderM();
+if(ON("jamaah"))renderM();
 var JCASES=[
  {t:"هل أقرأ الفاتحة خلف الإمام أم أستمع فقط؟",b:["الشافعية: يجب أن يقرأها من خلف الإمام في كل ركعة، في السرية والجهرية، في سكتات الإمام أو بصوت منخفض.","الحنابلة: لا تجب، ويُستحب أن يقرأها في السرية وفي سكتات الإمام في الجهرية، ويستمع إذا قرأ الإمام.","المالكية: تُستحب في السرية، وتُكره في الجهرية، بل يستمع.","الحنفية: لا يقرأ من خلف الإمام شيئا في السرية ولا الجهرية.","من أدرك الإمام راكعا سقطت عنه الفاتحة في تلك الركعة عند أكثر العلماء."],e:"«لا صلاة لمن لم يقرأ بفاتحة الكتاب» البخاري (756). ﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا﴾ الأعراف: 204. وحديث عبادة «لا تفعلوا إلا بأم القرآن» أبو داود (823)"},
  {t:"متى تُحسب لي الركعة مع الإمام؟",b:["تُحسب إذا أدركت الإمام في الركوع وسكنت راكعا قبل أن يرفع رأسه، عند أكثر العلماء.","إن رفع الإمام قبل أن تركع فاتتك الركعة، فتابعه في سجوده ولا تحسبها.","إن شككت هل أدركت الركوع معه أم لا، فالأصل أنك لم تدركه: اقضِ تلك الركعة، ويسجد للسهو عند كثير من العلماء."],e:"ركع أبو بكرة قبل أن يصل إلى الصف فلم يأمره النبي ﷺ بالإعادة: البخاري (783)"},
@@ -1562,7 +1514,7 @@ var JCASES=[
  {t:"متى أدرك أجر صلاة الجماعة؟",b:["عند الحنفية والشافعية والحنابلة: بإدراك أي جزء من الصلاة قبل سلام الإمام.","عند المالكية: بإدراك ركعة كاملة."],e:"خلاف قوي بين المذاهب"},
  {t:"فاتتني الجماعة كلها",b:["صلِّ وحدك، أو صلِّ مع من فاتته في جماعة ثانية.","يُستحب لمن صلى أن يصلي مع من جاء وحده ليأخذ أجر الجماعة."],e:"«من يتصدّق على هذا فيصلي معه؟» أبو داود (574)، الترمذي (220)"}
 ];
-document.getElementById("jList").innerHTML=JCASES.map(function(c){
+if(ON("jamaah"))document.getElementById("jList").innerHTML=JCASES.map(function(c){
   return '<details class="case"><summary>'+esc(c.t)+'</summary><div class="body">'+c.b.map(function(x){return '<p>• '+esc(x)+'</p>';}).join("")+'<p class="ev">'+esc(c.e)+'</p></div></details>';
 }).join("");
 
@@ -1588,6 +1540,7 @@ function renderAdk(){
       '<div class="counter"><button class="tap'+(full?' full':'')+'" type="button" data-i="'+i+'" aria-live="polite">'+(full?'تم: ':'')+arNum(counts[i])+' / '+arNum(a.n)+'</button><button class="reset" type="button" data-r="'+i+'" aria-label="تصفير العداد">تصفير</button></div></div>';
   }).join("");
 }
+if(ON("adhkar")){
 adkList.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;
   if(t.dataset.i!==undefined){var i=+t.dataset.i;if(counts[i]<ADK[i].n){counts[i]++;if(counts[i]===ADK[i].n&&navigator.vibrate){try{navigator.vibrate(60);}catch(err){}}}}
@@ -1598,13 +1551,16 @@ adkList.addEventListener("click",function(e){
 });
 document.getElementById("resetAll").addEventListener("click",function(){counts=counts.map(function(){return 0;});renderAdk();});
 renderAdk();
+}
 
 /* Tabs routing */
 var VIEWS=["steps","prayers","sahw","cases","jamaah","adhkar","rules"];
-var tabs=document.querySelectorAll(".tab");
+var HERE=VIEWS.filter(ON), tabs=document.querySelectorAll("button.tab");
+var OTHER=document.querySelector("a.tab[data-other]");
 function show(v){
-  if(VIEWS.indexOf(v)<0)v="steps";
-  VIEWS.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
+  if(!ON(v)&&VIEWS.indexOf(v)>=0&&OTHER){location.replace(OTHER.getAttribute("href")+"#"+v);return;}
+  if(HERE.indexOf(v)<0)v=HERE[0];
+  HERE.forEach(function(x){document.getElementById("v-"+x).classList.toggle("active",x===v);});
   Array.prototype.forEach.call(tabs,function(t){var on=t.dataset.view===v;t.setAttribute("aria-selected",on?"true":"false");if(on&&t.scrollIntoView)t.scrollIntoView({block:"nearest",inline:"center"});});
 }
 Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",function(){
