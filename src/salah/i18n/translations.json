@@ -103,7 +103,7 @@
  ],
  "خطوة بخطوة: ماذا تفعل، وماذا تقول، والدليل، وأقوال المذاهب حيث يختلفون.": [
   {
-   "en": "Step by step: what to do, what to say, the proof, and where the schools of fiqh differ.",
+   "en": "Step by step: what to do, what to say, the proof, and where scholars differ.",
    "ar": "خطوة بخطوة: ماذا تفعل، وماذا تقول، والدليل، وأين يختلف العلماء."
   }
  ],
@@ -123,14 +123,14 @@
  ],
  "ركن: لا تصح الصلاة بدونه": [
   {
-   "en": "Pillar: the prayer is invalid without it",
+   "en": "Pillar: the prayer does not count without it",
    "ar": "ركن: لا تصح الصلاة بدونه"
   }
  ],
  "واجب: يُجبر بسجود السهو": [
   {
-   "en": "Obligatory: if forgotten, fix it with the sahw prostrations",
-   "ar": "واجب: إن نسيته تسجد سجدتي السهو"
+   "en": "Obligatory: if you forget it, do the two sahw (forgetting) prostrations",
+   "ar": "واجب: إن نسيته تسجد سجدتي السهو (سجدتان لمن نسي)"
   }
  ],
  "سنة": [
@@ -357,8 +357,8 @@
  ],
  "وقته من بعد صلاة العشاء إلى طلوع الفجر، وأقله ركعة واحدة، وأدنى الكمال ثلاث. وهو سنة مؤكدة عند الجمهور، وواجب عند الحنفية (ثلاث ركعات بتسليمة واحدة).": [
   {
-   "en": "Its time is from after Isha until Fajr. The minimum is 1 rak'ah, and 3 is better. Most scholars say it is a strong sunnah; the Hanafis say it is obligatory (3 rak'ahs with one salam).",
-   "ar": "وقته من بعد العشاء إلى الفجر. أقله ركعة واحدة، والأفضل ثلاث أو أكثر. هو سنة مهمة جدا عند أكثر العلماء، وواجب عند الحنفية (ثلاث ركعات بسلام واحد)."
+   "en": "Its time is from after Isha until Fajr. The least is 1 rak'ah; 3 or more is better. Most scholars say it is a very important sunnah. The Hanafis say it is a must: 3 rak'ahs with one salam at the end.",
+   "ar": "وقته من بعد العشاء إلى الفجر. أقله ركعة واحدة، والأفضل ثلاث أو أكثر. أكثر العلماء يقولون: هو سنة مهمة جدا. والحنفية يقولون: هو واجب، ثلاث ركعات تسلّم في آخرها مرة واحدة."
   }
  ],
  "دعاء القنوت (يُقال في الوتر بعد الركوع أو قبله)": [
@@ -381,7 +381,7 @@
  ],
  "أجب عن الأسئلة لتعرف هل عليك سجود سهو، وأين تسجد: قبل السلام أم بعده.": [
   {
-   "en": "Answer the questions to know if you need the sahw prostrations, and where: before or after the salam.",
+   "en": "Answer the questions to find out if you need the sahw prostrations (two extra sujuds for a mistake), and when: before or after the salam.",
    "ar": "أجب عن الأسئلة لتعرف: هل عليك سجود السهو؟ ومتى تسجد: قبل السلام أم بعده؟"
   }
  ],
@@ -417,8 +417,8 @@
  ],
  " التفصيل في الموضع هنا (الزيادة بعد السلام، والنقص قبله، والشك بحسبه) اختيار ابن تيمية وابن عثيمين جمعا بين الأحاديث، وهو قريب من مذهب المالكية: قبله في النقص وبعده في الزيادة. والمعتمد عند الحنابلة أن السجود كله قبل السلام إلا إذا سلّم عن نقص ركعة فأكثر. والحنفية يسجدون بعد السلام دائما، والشافعية قبله دائما. وجمهور العلماء على أن الخلاف في الأفضل، وأن السجود في أي الموضعين مجزئ.": [
   {
-   "en": " The before/after rule used here (adding: after the salam; missing something: before; doubt: depends) is the view of Ibn Taymiyyah and Ibn Uthaymin, combining the hadiths; it is close to the Maliki view. The main Hanbali view is that all sahw prostrations are before the salam, except when you ended the prayer a rak'ah or more early. The Hanafis always prostrate after the salam, and the Shafi'is always before it. Most scholars say this difference is only about what is better: prostrating in either place is valid.",
-   "ar": " ما نتبعه هنا: إن زدت شيئا فالسجود بعد السلام، وإن نقصت فقبله، وإن شككت فحسب الحالة. هذا رأي ابن تيمية وابن عثيمين، وهو قريب من رأي المالكية. وعند الحنابلة: السجود كله قبل السلام، إلا إذا سلّمت قبل أن تكمل الصلاة. والحنفية يسجدون بعد السلام دائما، والشافعية قبله دائما. وأكثر العلماء يقولون: الخلاف في الأفضل فقط، والسجود قبل السلام أو بعده صحيح."
+   "en": " The rule used here: if you added something, prostrate after the salam; if you missed something, before it; if you are in doubt, it depends. This is the view of Ibn Taymiyyah and Ibn Uthaymin, who combine the hadiths, and it is close to the Maliki view. The main Hanbali view: always before the salam, except when you ended the prayer a rak'ah or more early. The Hanafis always prostrate after the salam, and the Shafi'is always before it. Most scholars say this is only about what is better: both places are valid.",
+   "ar": " ما نتبعه هنا: إن زدت شيئا فاسجد بعد السلام، وإن نقصت شيئا فاسجد قبله، وإن شككت فحسب الحالة. هذا رأي ابن تيمية وابن عثيمين، وهو قريب من رأي المالكية. وعند الحنابلة: السجود كله قبل السلام، إلا إذا سلّمت قبل أن تكمل الصلاة. والحنفية يسجدون بعد السلام دائما، والشافعية قبله دائما. وأكثر العلماء يقولون: هذا خلاف في الأفضل فقط، فالسجود قبل السلام أو بعده صحيح."
   }
  ],
  "المرض والسفر والتأخر عن الجماعة والشك وغيرها. ابحث بكلمة أو تصفح.": [
@@ -495,8 +495,8 @@
  ],
  "التقسيم أدناه على المذهب الحنبلي لأنه الأكثر تفصيلا وشيوعا في التعليم، مع الإشارة إلى أبرز الخلاف.": [
   {
-   "en": "The lists below follow the Hanbali school, since it is the most detailed and widely taught, with the main differences noted.",
-   "ar": "نتبع هنا تقسيم المذهب الحنبلي لأنه الأكثر تفصيلا والأكثر استعمالا في التعليم، ونذكر أهم الخلاف."
+   "en": "These lists follow the Hanbali school. It is detailed and widely taught. We note the main differences.",
+   "ar": "نتبع هنا ترتيب الحنابلة، لأنه مفصّل ويُدرَّس كثيرا. ونذكر أهم ما يختلف فيه العلماء."
   }
  ],
  "شروط الصلاة (9)": [
@@ -513,7 +513,7 @@
  ],
  "العقل": [
   {
-   "en": "Sanity",
+   "en": "A sound mind",
    "ar": null
   }
  ],
@@ -525,7 +525,7 @@
  ],
  "الطهارة من الحدث (الوضوء أو الغسل)": [
   {
-   "en": "Purity from hadath (wudu, or ghusl)",
+   "en": "Being clean for prayer (wudu, or ghusl)",
    "ar": "الطهارة (الوضوء، أو الغسل)"
   }
  ],
@@ -537,7 +537,7 @@
  ],
  "ستر العورة": [
   {
-   "en": "Covering the 'awrah",
+   "en": "Covering the 'awrah (the body parts that must be covered)",
    "ar": "ستر العورة (تغطية ما يجب تغطيته من الجسم)"
   }
  ],
@@ -641,7 +641,7 @@
  ],
  "الطمأنينة في كل ركن": [
   {
-   "en": "Calmness (tuma'ninah) in every pillar",
+   "en": "Calmness (tuma'ninah): staying still for a moment in each position",
    "ar": "الطمأنينة: أن يسكن جسمك قليلا في كل ركن"
   }
  ],
@@ -689,8 +689,8 @@
  ],
  " من تركه عمدا بطلت صلاته، ومن تركه سهوا لزمه أن يأتي به، ولا يُجبر بسجود السهو وحده.": [
   {
-   "en": " Leaving one on purpose breaks the prayer. If you forget one, you must go back and do it; the sahw prostrations alone are not enough.",
-   "ar": " من تركه قاصدا بطلت صلاته، ومن نسيه يجب أن يرجع ويفعله، ولا يكفي سجود السهو وحده."
+   "en": " If you leave one on purpose, the prayer is broken. If you forget one, go back and do it. The sahw prostrations alone are not enough.",
+   "ar": " إن تركته قاصدا بطلت صلاتك. وإن نسيته فارجع وافعله، ولا يكفي سجود السهو وحده."
   }
  ],
  "واجبات الصلاة (8)": [
@@ -753,8 +753,8 @@
  ],
  " تُبطل الصلاة بتركها عمدا، ويُجبر تركها سهوا بسجود السهو. وهي عند الجمهور (المالكية والشافعية) سنن، ما عدا التشهد الأول فيُجبر عندهم أيضا بالسجود.": [
   {
-   "en": " Leaving one on purpose breaks the prayer; if forgotten, the sahw prostrations fix it. Most scholars (Malikis and Shafi'is) call these sunnah, except the first tashahhud, which they also fix with sahw prostrations.",
-   "ar": " تبطل الصلاة إن تركتها قاصدا، وإن نسيتها تسجد سجدتي السهو. وهي عند أكثر العلماء (المالكية والشافعية) سنن، إلا التشهد الأول فيُسجد لنسيانه عندهم أيضا."
+   "en": " If you leave one on purpose, the prayer is broken. If you forget one, the sahw prostrations fix it. Most scholars (Malikis and Shafi'is) count these as sunnah. But they too say: if you forget the first tashahhud, do the sahw prostrations.",
+   "ar": " إن تركت واحدا منها قاصدا بطلت صلاتك. وإن نسيته فاسجد سجدتي السهو. وأكثر العلماء (المالكية والشافعية) يعدّونها سننا، لكن من نسي التشهد الأول يسجد للسهو عندهم أيضا."
   }
  ],
  "مبطلات الصلاة": [
@@ -765,14 +765,14 @@
  ],
  "ترك ركن أو شرط عمدا، أو سهوا دون تداركه": [
   {
-   "en": "Leaving a pillar or condition on purpose, or forgetting it and not making it up",
-   "ar": "ترك ركن أو شرط قاصدا، أو نسيانه وعدم الرجوع إليه"
+   "en": "Leaving a pillar or condition on purpose, or forgetting it and not going back to do it",
+   "ar": "أن تترك ركنا أو شرطا قاصدا، أو تنساه ولا ترجع إليه"
   }
  ],
  "الكلام عمدا لغير مصلحة الصلاة": [
   {
    "en": "Talking on purpose, for something not related to the prayer",
-   "ar": "الكلام قاصدا لغير مصلحة الصلاة"
+   "ar": "أن تتكلم قاصدا بكلام لا علاقة له بالصلاة"
   }
  ],
  "الأكل والشرب": [
@@ -790,7 +790,7 @@
  "انتقاض الوضوء": [
   {
    "en": "Losing wudu",
-   "ar": "انتقاض الوضوء (حدوث ما يُبطله)"
+   "ar": "أن يبطل وضوؤك"
   }
  ],
  "انكشاف العورة عمدا": [
@@ -819,8 +819,8 @@
  ],
  "تعمد سبق الإمام بركن": [
   {
-   "en": "Moving to a pillar before the imam on purpose",
-   "ar": "سبق الإمام بركن قاصدا"
+   "en": "Moving into a pillar (like ruku or sujud) before the imam, on purpose",
+   "ar": "أن تسبق الإمام قاصدا إلى ركن (مثل الركوع أو السجود)"
   }
  ],
  "«إن هذه الصلاة لا يصلح فيها شيء من كلام الناس» رواه مسلم (537).": [
@@ -843,8 +843,8 @@
  ],
  "أرقام أحاديث البخاري على ترقيم فتح الباري، وأرقام مسلم على ترقيم محمد فؤاد عبد الباقي، وسنن أبي داود والترمذي وابن ماجه على الترقيم الشائع. هذا الدليل للتعليم وليس فتوى؛ وعند الحالات الخاصة بك يُرجع إلى أهل العلم الموثوقين.": [
   {
-   "en": "Hadith numbers: al-Bukhari as in Fath al-Bari, Muslim as numbered by Muhammad Fu'ad 'Abd al-Baqi, and Abu Dawud, at-Tirmidhi and Ibn Majah in the common numbering. This guide is for learning and is not a fatwa; for your own situation, ask trusted scholars.",
-   "ar": "أرقام البخاري على ترقيم فتح الباري، وأرقام مسلم على ترقيم محمد فؤاد عبد الباقي، وأبو داود والترمذي وابن ماجه على الترقيم المشهور. هذا الدليل للتعلّم وليس فتوى، وفي حالتك الخاصة اسأل أهل العلم الموثوقين."
+   "en": "Hadith numbers: al-Bukhari as in Fath al-Bari, Muslim as numbered by Muhammad Fu'ad 'Abd al-Baqi, and Abu Dawud, at-Tirmidhi and Ibn Majah in the common numbering. This guide is for learning. It is not a fatwa (a scholar's ruling). For your own situation, ask a scholar you trust.",
+   "ar": "أرقام البخاري على ترقيم فتح الباري، وأرقام مسلم على ترقيم محمد فؤاد عبد الباقي، وأبو داود والترمذي وابن ماجه على الترقيم المشهور. هذا الدليل للتعلّم، وليس فتوى. وإن كانت لك حالة خاصة فاسأل عالما تثق به."
   }
  ],
  "الكفّان حذو المنكبين، وأطراف الأصابع عند أعلى الأذنين، والأصابع مضمومة وباطن الكفين إلى القبلة": [
@@ -937,7 +937,7 @@
  ],
  "تأكد من طهارتك: الوضوء، أو الغسل إن كنت على جنابة.": [
   {
-   "en": "Make sure you have wudu, or ghusl if you need it (janabah).",
+   "en": "Make sure you have wudu. If you need a ghusl (full bath), take it.",
    "ar": "تأكد أنك متوضئ، أو اغتسل إن كان الغسل واجبا عليك."
   }
  ],
@@ -1009,8 +1009,8 @@
  ],
  "محل النية القلب، ولم يُنقل عن النبي ﷺ أنه تلفظ بها. واستحب بعض الشافعية والحنابلة التلفظ بها سرا ليوافق اللسان القلب، والأكثرون على أن تركه أولى.": [
   {
-   "en": "The intention is in the heart. The Prophet ﷺ was not reported to say it out loud. Some Shafi'is and Hanbalis liked saying it quietly; most scholars say it is better not to.",
-   "ar": "مكان النية القلب، ولم يُنقل أن النبي ﷺ قالها بلسانه. واستحب بعض الشافعية والحنابلة قولها بصوت منخفض، وأكثر العلماء يرون أن تركه أفضل."
+   "en": "The intention is in the heart. We have no report that the Prophet ﷺ said it out loud. Some Shafi'is and Hanbalis liked saying it quietly; most scholars say it is better not to.",
+   "ar": "النية في القلب. ولم يصلنا أن النبي ﷺ قالها بلسانه. وبعض الشافعية والحنابلة يحبون أن تقولها بصوت منخفض، وأكثر العلماء يرون أن ترك ذلك أفضل."
   }
  ],
  "قف معتدلا مستقبل القبلة.": [
@@ -1022,7 +1022,7 @@
  "ارفع يديك مع التكبير حذو منكبيك أو إلى فروع أذنيك، مضمومة الأصابع ممدودة. ويستحب كثير من الفقهاء أن يكون باطن الكفين إلى القبلة.": [
   {
    "en": "Raise your hands as you say Allahu Akbar, level with your shoulders or up to the tops of your ears, fingers together and straight. Many scholars like the palms to face the qiblah.",
-   "ar": "ارفع يديك مع التكبير حتى تكونا عند كتفيك أو عند أعلى أذنيك، والأصابع مضمومة ممدودة. ويستحب كثير من العلماء أن يكون باطن الكفين إلى القبلة."
+   "ar": "ارفع يديك مع التكبير حتى تكونا عند كتفيك أو عند أعلى أذنيك، والأصابع مضمومة ممدودة. وكثير من العلماء يحبون أن يكون باطن كفيك نحو القبلة."
   }
  ],
  "انظر إلى موضع سجودك.": [
@@ -1043,7 +1043,7 @@
  ],
  "تُقال جهرا للإمام، وسرا للمأموم والمنفرد": [
   {
-   "en": "Said aloud by the imam, and quietly by followers and people praying alone",
+   "en": "The imam says it aloud. Those behind him, and those praying alone, say it quietly.",
    "ar": "يقولها الإمام بصوت مرتفع، ومن خلفه ومن يصلي وحده بصوت منخفض"
   }
  ],
@@ -1067,8 +1067,8 @@
  ],
  "لا تنعقد الصلاة عند الجمهور إلا بلفظ «الله أكبر»، وأجاز الحنفية كل لفظ فيه تعظيم لله. والقيام ركن في الفريضة للقادر.": [
   {
-   "en": "For most scholars the prayer only starts with the words “Allahu Akbar”; the Hanafis accept any words that glorify Allah. Standing is a pillar in obligatory prayers for anyone able.",
-   "ar": "لا تبدأ الصلاة عند أكثر العلماء إلا بقول «الله أكبر»، وأجاز الحنفية أي كلمة فيها تعظيم لله. والوقوف ركن في صلاة الفرض لمن يستطيع."
+   "en": "For most scholars, the prayer only starts with the words “Allahu Akbar”. The Hanafis accept any words that praise Allah's greatness. Standing is a pillar in obligatory prayers for anyone who can stand.",
+   "ar": "عند أكثر العلماء لا تبدأ الصلاة إلا بقول «الله أكبر». والحنفية يقبلون أي كلمة فيها تعظيم لله. والوقوف ركن في صلاة الفرض لمن يستطيعه."
   }
  ],
  "وضع اليمنى على اليسرى": [
@@ -1091,8 +1091,8 @@
  ],
  "موضع اليدين: تحت الصدر فوق السرة عند الشافعية، وتحت السرة عند الحنفية والحنابلة، وورد «على صدره» عند ابن خزيمة (479). والمشهور عند المالكية إرسال اليدين في الفريضة. والأمر واسع.": [
   {
-   "en": "Where to place them: below the chest and above the navel for the Shafi'is, below the navel for the Hanafis and Hanbalis, and “on his chest” is reported by Ibn Khuzaymah (479). The well-known Maliki view is to let the hands hang in obligatory prayers. There is room here.",
-   "ar": "مكان اليدين: تحت الصدر وفوق السرة عند الشافعية، وتحت السرة عند الحنفية والحنابلة، وجاء «على صدره» عند ابن خزيمة (479). والمشهور عند المالكية ترك اليدين إلى الجانبين في الفرض. والأمر واسع."
+   "en": "Where do the hands go? Shafi'is: below the chest and above the navel. Hanafis and Hanbalis: below the navel. Ibn Khuzaymah (479) reports “on his chest”. The well-known Maliki view: let the hands hang by your sides in obligatory prayers. There is room for all of these.",
+   "ar": "أين تضع يديك؟ الشافعية: تحت الصدر وفوق السرة. الحنفية والحنابلة: تحت السرة. وفي رواية ابن خزيمة (479): «على صدره». والمشهور عند المالكية: تترك يديك إلى جانبيك في الفرض. والأمر واسع."
   }
  ],
  "دعاء الاستفتاح": [
@@ -1151,8 +1151,8 @@
  ],
  "لا يرى المالكية دعاء الاستفتاح في الفريضة. والمسبوق إن خشي فوات الفاتحة تركه.": [
   {
-   "en": "The Malikis do not say the opening dua in obligatory prayers. If you join late and fear missing al-Fatiha, skip it.",
-   "ar": "لا يرى المالكية دعاء الاستفتاح في صلاة الفرض. وإن دخلت متأخرا وخفت أن تفوتك الفاتحة فاتركه."
+   "en": "The Malikis do not say the opening dua in obligatory prayers. If you join late and are afraid you won't finish al-Fatiha with the imam, skip it.",
+   "ar": "المالكية لا يقولون دعاء الاستفتاح في صلاة الفرض. وإن جئت متأخرا وخفت ألا تُكمل الفاتحة مع الإمام فاتركه."
   }
  ],
  "الاستعاذة والبسملة": [
@@ -1187,7 +1187,7 @@
  ],
  "البسملة آية من الفاتحة عند الشافعية، فيجهرون بها في الصلاة الجهرية. والجمهور يسرّون بها.": [
   {
-   "en": "For the Shafi'is, Bismillah is a verse of al-Fatiha, so they say it aloud in loud prayers. Most scholars say it quietly.",
+   "en": "For the Shafi'is, Bismillah is a verse of al-Fatiha, so they say it aloud in prayers that are recited aloud. Most scholars say it quietly.",
    "ar": "البسملة آية من الفاتحة عند الشافعية، فيقولونها بصوت مرتفع في الصلاة الجهرية (التي يرفع فيها الإمام صوته). وأكثر العلماء يقولونها بصوت منخفض."
   }
  ],
@@ -1205,8 +1205,8 @@
  ],
  "بعد الانتهاء قل «آمين» (جهرا في الجهرية).": [
   {
-   "en": "When you finish, say “Amin” (aloud in loud prayers).",
-   "ar": "بعد أن تنتهي قل «آمين» (بصوت مرتفع في الصلاة الجهرية)."
+   "en": "When you finish, say “Amin” (aloud in prayers that are recited aloud).",
+   "ar": "بعد أن تنتهي قل «آمين» (بصوت مرتفع في الصلاة التي يرفع فيها الإمام صوته)."
   }
  ],
  "آمِين": [
@@ -1229,8 +1229,8 @@
  ],
  "المأموم في الجهرية: تجب عليه قراءتها عند الشافعية، ويكفيه الإنصات لقراءة الإمام عند المالكية والحنابلة، ولا يقرأ خلف الإمام عند الحنفية. أما في السرية فيقرؤها عند الجمهور. والعاجز عن حفظها يقرأ ما تيسر أو يذكر الله حتى يتعلمها.": [
   {
-   "en": "Behind the imam in loud prayers: the Shafi'is say you must recite it; the Malikis and Hanbalis say listening to the imam is enough; the Hanafis say you do not recite behind the imam. In quiet prayers, most scholars say you recite it. If you have not memorized it yet, recite what you can or remember Allah until you learn it.",
-   "ar": "خلف الإمام في الصلاة الجهرية: يجب أن تقرأها عند الشافعية، ويكفيك أن تستمع للإمام عند المالكية والحنابلة، ولا تقرأ خلف الإمام عند الحنفية. أما في الصلاة السرية (التي لا يرفع فيها الإمام صوته) فتقرؤها عند أكثر العلماء. ومن لا يحفظها يقرأ ما يستطيع أو يذكر الله حتى يتعلمها."
+   "en": "Behind an imam who recites aloud: the Shafi'is say you must recite it. The Malikis and Hanbalis say listening to the imam is enough. The Hanafis say you do not recite behind the imam. When the imam recites quietly, most scholars say you recite it. If you have not memorized it yet, recite what you can, or remember Allah, until you learn it.",
+   "ar": "إذا صليت خلف إمام يقرأ بصوت مرتفع: الشافعية يقولون: يجب أن تقرأها. والمالكية والحنابلة يقولون: يكفيك أن تستمع للإمام. والحنفية يقولون: لا تقرأ خلف الإمام. وإذا كان الإمام يقرأ بصوت منخفض فاقرأها، وهذا قول أكثر العلماء. وإن كنت لا تحفظها فاقرأ ما تستطيع، أو اذكر الله حتى تتعلمها."
   }
  ],
  "قراءة سورة بعد الفاتحة": [
@@ -1305,7 +1305,7 @@
  ],
  "مسلم (772) عن حذيفة. الواجب مرة، وأدنى الكمال ثلاث": [
   {
-   "en": "Muslim (772), from Hudhayfah. Once is obligatory; three times is the minimum of the complete form",
+   "en": "Muslim (772), from Hudhayfah. Once is obligatory; three times or more is better",
    "ar": "مسلم (772) عن حذيفة. الواجب مرة، والأفضل ثلاث أو أكثر"
   }
  ],
@@ -1365,8 +1365,8 @@
  ],
  "رفع اليدين عند الركوع والرفع منه سنة عند الشافعية والحنابلة، ولا يراه الحنفية والمشهور عند المالكية إلا في تكبيرة الإحرام.": [
   {
-   "en": "Raising the hands for ruku and when rising from it is sunnah for the Shafi'is and Hanbalis; the Hanafis and the well-known Maliki view raise them only in the opening takbir.",
-   "ar": "رفع اليدين عند الركوع وعند الرفع منه سنة عند الشافعية والحنابلة، ولا يرفعهما الحنفية والمالكية في المشهور إلا في أول تكبيرة."
+   "en": "Shafi'is and Hanbalis: raising the hands for ruku and when rising from it is sunnah. Hanafis, and the well-known Maliki view: raise them only at the opening takbir.",
+   "ar": "الشافعية والحنابلة: رفع اليدين عند الركوع وعند الرفع منه سنة. والحنفية، والمشهور عند المالكية: لا ترفع يديك إلا في أول تكبيرة."
   }
  ],
  "التسميع والتحميد: واجبان": [
@@ -1501,7 +1501,7 @@
  ],
  "مسلم (772). الواجب مرة، وأدنى الكمال ثلاث": [
   {
-   "en": "Muslim (772). Once is obligatory; three times is the minimum of the complete form",
+   "en": "Muslim (772). Once is obligatory; three times or more is better",
    "ar": "مسلم (772). الواجب مرة، والأفضل ثلاث أو أكثر"
   }
  ],
@@ -1531,8 +1531,8 @@
  ],
  "النزول على الركبتين قبل اليدين عند الحنفية والشافعية والمشهور عند الحنابلة، وعلى اليدين قبل الركبتين عند المالكية. وفي المسألة حديثان عند أبي داود (838، 840) تكلم العلماء في كل منهما.": [
   {
-   "en": "Knees down before the hands: Hanafis, Shafi'is and the well-known Hanbali view; hands before knees: Malikis. Each side has a hadith in Abu Dawud (838, 840), and scholars discussed the strength of both.",
-   "ar": "تنزل على ركبتيك قبل يديك عند الحنفية والشافعية والمشهور عند الحنابلة، وعلى يديك قبل ركبتيك عند المالكية. وفي ذلك حديثان عند أبي داود (838، 840)، وتكلم العلماء في صحة كل منهما."
+   "en": "Knees before hands: Hanafis, Shafi'is and the well-known Hanbali view. Hands before knees: Malikis. Each view has a hadith in Abu Dawud (838, 840), and scholars discussed how strong each one is.",
+   "ar": "الركبتان قبل اليدين: عند الحنفية والشافعية والمشهور عند الحنابلة. واليدان قبل الركبتين: عند المالكية. ولكل رأي حديث عند أبي داود (838، 840)، وقد ناقش العلماء قوة كل حديث منهما."
   }
  ],
  "الجلسة بين السجدتين": [
@@ -1637,8 +1637,8 @@
  ],
  "جلسة الاستراحة سنة عند الشافعية، وعند الحنفية والمالكية والمشهور عند الحنابلة لا تُشرع إلا لحاجة ككِبَر أو ثقل.": [
   {
-   "en": "The resting sit is sunnah for the Shafi'is; for the Hanafis, Malikis and the well-known Hanbali view, it is only for a need, like old age or heaviness.",
-   "ar": "جلسة الاستراحة سنة عند الشافعية، وعند الحنفية والمالكية والمشهور عند الحنابلة لا تكون إلا لحاجة، مثل كبر السن أو ثقل الجسم."
+   "en": "The resting sit is sunnah for the Shafi'is. The Hanafis, the Malikis and the well-known Hanbali view say: only sit it if you need to, like an old or heavy person.",
+   "ar": "جلسة الاستراحة سنة عند الشافعية. أما الحنفية والمالكية والمشهور عند الحنابلة فيقولون: لا تجلسها إلا لحاجة، مثل كبر السن أو ثقل الجسم."
   }
  ],
  "واجب (عند الحنابلة)": [
@@ -1691,8 +1691,8 @@
  ],
  "التشهد الأول واجب عند الحنابلة والحنفية، وسنة عند المالكية والشافعية، ويُجبر تركه سهوا بسجود السهو عند الجميع. ويستحب الشافعية الصلاة على النبي ﷺ فيه أيضا.": [
   {
-   "en": "The first tashahhud is obligatory for the Hanbalis and Hanafis and sunnah for the Malikis and Shafi'is; everyone fixes forgetting it with the sahw prostrations. The Shafi'is also like sending prayers on the Prophet ﷺ in it.",
-   "ar": "التشهد الأول واجب عند الحنابلة والحنفية، وسنة عند المالكية والشافعية، ومن نسيه يسجد للسهو عند الجميع. ويستحب الشافعية الصلاة على النبي ﷺ فيه أيضا."
+   "en": "The first tashahhud is obligatory for the Hanbalis and Hanafis, and sunnah for the Malikis and Shafi'is. If you forget it, all of them say do the sahw prostrations. The Shafi'is also like adding the prayer on the Prophet ﷺ in it.",
+   "ar": "التشهد الأول واجب عند الحنابلة والحنفية، وسنة عند المالكية والشافعية. ومن نسيه يسجد للسهو عند الجميع. والشافعية يحبون أن تصلي على النبي ﷺ فيه أيضا."
   }
  ],
  "الركعتان الثالثة والرابعة": [
@@ -1727,7 +1727,7 @@
  ],
  "في الصلاة ذات التشهدين: اجلس متوركا، أي أخرج رجلك اليسرى من تحت ساقك اليمنى واجلس بمقعدتك على الأرض، وانصب اليمنى.": [
   {
-   "en": "In prayers with two tashahhuds, sit in tawarruk: bring your left foot out from under your right shin, sit with your seat on the floor, and keep the right foot upright.",
+   "en": "In prayers with two tashahhuds, sit in tawarruk: bring your left foot out from under your right shin, sit on the floor, and keep the right foot upright.",
    "ar": "في الصلاة التي فيها تشهدان: اجلس جلسة التورك، أي أخرج قدمك اليسرى من تحت ساقك اليمنى، واجلس على الأرض، وأوقف قدمك اليمنى."
   }
  ],
@@ -1805,8 +1805,8 @@
  ],
  "التورك في كل تشهد أخير عند الشافعية (حتى في الثنائية)، وفي التشهد الأخير من الثلاثية والرباعية فقط عند الحنابلة، ويفترش الحنفية في الكل. والصلاة على النبي ﷺ ركن عند الشافعية والحنابلة، وسنة عند الحنفية والمالكية.": [
   {
-   "en": "Tawarruk in every final tashahhud for the Shafi'is (even in 2-rak'ah prayers); only in the final tashahhud of 3- and 4-rak'ah prayers for the Hanbalis; the Hanafis sit in iftirash in all. Sending prayers on the Prophet ﷺ is a pillar for the Shafi'is and Hanbalis, and sunnah for the Hanafis and Malikis.",
-   "ar": "التورك في كل تشهد أخير عند الشافعية (حتى في صلاة الركعتين)، وفي التشهد الأخير من الصلاة التي فيها ثلاث أو أربع ركعات فقط عند الحنابلة، والحنفية يجلسون جلسة الافتراش دائما. والصلاة على النبي ﷺ ركن عند الشافعية والحنابلة، وسنة عند الحنفية والمالكية."
+   "en": "When to sit in tawarruk: Shafi'is: in every final tashahhud, even in 2-rak'ah prayers. Hanbalis: only in the final tashahhud of 3- and 4-rak'ah prayers. The Hanafis always sit in iftirash (on the left foot). The prayer on the Prophet ﷺ is a pillar for the Shafi'is and Hanbalis, and sunnah for the Hanafis and Malikis.",
+   "ar": "متى تجلس جلسة التورك؟ الشافعية: في كل تشهد أخير، حتى في صلاة الركعتين. الحنابلة: في التشهد الأخير من الصلاة التي فيها ثلاث أو أربع ركعات فقط. والحنفية يجلسون على القدم اليسرى (الافتراش) دائما. والصلاة على النبي ﷺ ركن عند الشافعية والحنابلة، وسنة عند الحنفية والمالكية."
   }
  ],
  "التفت برأسك جهة اليمين مسلّما، ثم جهة اليسار.": [
@@ -1841,8 +1841,8 @@
  ],
  "التسليمة الأولى ركن عند المالكية والشافعية والثانية سنة، والتسليمتان ركنان في الفرض عند الحنابلة، والتسليم واجب لا ركن عند الحنفية.": [
   {
-   "en": "The first salam is a pillar for the Malikis and Shafi'is and the second is sunnah; both are pillars in obligatory prayers for the Hanbalis; for the Hanafis the salam is obligatory, not a pillar.",
-   "ar": "التسليمة الأولى ركن عند المالكية والشافعية والثانية سنة، والتسليمتان ركنان في صلاة الفرض عند الحنابلة، والتسليم واجب وليس ركنا عند الحنفية."
+   "en": "Malikis and Shafi'is: the first salam is a pillar, the second is sunnah. Hanbalis: both are pillars in obligatory prayers. Hanafis: the salam is obligatory, but not a pillar.",
+   "ar": "المالكية والشافعية: التسليمة الأولى ركن، والثانية سنة. الحنابلة: التسليمتان ركنان في صلاة الفرض. الحنفية: التسليم واجب، وليس ركنا."
   }
  ],
  "قف مستقبل القبلة على مكان طاهر": [
@@ -2504,7 +2504,7 @@
  "تُترك في السفر إلا سنة الفجر والوتر": [
   {
    "en": "Skipped when traveling, except the sunnah of Fajr and Witr",
-   "ar": "تُترك في السفر إلا سنة الفجر والوتر"
+   "ar": "في السفر نتركها، إلا سنة الفجر والوتر"
   }
  ],
  "<span class=\"tag\">جهرا</span>": [
@@ -2629,8 +2629,8 @@
  ],
  "<p class=\"note\" style=\"margin-top:0\"><b>قبلها: </b>خطبتان يجلس الإمام بينهما، ويجب الإنصات. ومن فاتته الجمعة صلّاها ظهرا أربعا.</p>": [
   {
-   "en": "<p class=\"note\" style=\"margin-top:0\"><b>Before it: </b>two khutbahs with the imam sitting between them; you must listen quietly. Whoever misses Jumu'ah prays Dhuhr, 4 rak'ahs.</p>",
-   "ar": "<p class=\"note\" style=\"margin-top:0\"><b>قبلها: </b>خطبتان يجلس الإمام بينهما، ويجب الاستماع والسكوت. ومن فاتته الجمعة صلّاها ظهرا أربع ركعات.</p>"
+   "en": "<p class=\"note\" style=\"margin-top:0\"><b>Before it: </b>two khutbahs (talks), and the imam sits between them. You must listen quietly. If you miss Jumu'ah, pray Dhuhr, 4 rak'ahs.</p>",
+   "ar": "<p class=\"note\" style=\"margin-top:0\"><b>قبلها: </b>خطبتان، يجلس الإمام بينهما. ويجب أن تستمع وتسكت. ومن فاتته الجمعة يصلي الظهر أربع ركعات.</p>"
   }
  ],
  "ما الذي حدث في صلاتك؟": [
@@ -2803,14 +2803,14 @@
  ],
  "الرجوع إلى الركن المتروك قول الحنابلة والشافعية. والسجود بعد السلام هنا على اختيار ابن تيمية لما حصل من زيادة، وهو قبل السلام عند الشافعية والمعتمد عند الحنابلة.": [
   {
-   "en": "Going back to the missed pillar is the Hanbali and Shafi'i view. Prostrating after the salam here follows Ibn Taymiyyah's choice, because something was added; it is before the salam for the Shafi'is and in the main Hanbali view.",
-   "ar": "الرجوع إلى الركن المنسي هو قول الحنابلة والشافعية. والسجود بعد السلام هنا على رأي ابن تيمية لأن فيه زيادة، وهو قبل السلام عند الشافعية والحنابلة."
+   "en": "Going back to the missed pillar is the Hanbali and Shafi'i view. Prostrating after the salam here follows Ibn Taymiyyah, because something extra was added to your prayer. For the Shafi'is and the main Hanbali view, it is before the salam.",
+   "ar": "الرجوع إلى الركن الذي نسيته هو قول الحنابلة والشافعية. والسجود هنا بعد السلام على رأي ابن تيمية، لأن في صلاتك زيادة. أما الشافعية والمشهور عند الحنابلة فالسجود قبل السلام."
   }
  ],
  "تُلغى الركعة الناقصة، وتقوم التالية مقامها": [
   {
-   "en": "The incomplete rak'ah is cancelled, and the next one takes its place",
-   "ar": "تُلغى الركعة الناقصة، وتأخذ التالية مكانها"
+   "en": "The incomplete rak'ah doesn't count; the one you are in takes its place",
+   "ar": "لا تُحسب الركعة الناقصة، والركعة التي أنت فيها تأخذ مكانها"
   }
  ],
  "لا ترجع إلى الركعة السابقة.": [
@@ -2837,8 +2837,8 @@
  ],
  "مذهب الجمهور، ويوافقه في الأصل حديث ذي اليدين في البخاري (1229).": [
   {
-   "en": "View of most scholars; the basis is supported by the hadith of Dhul-Yadayn in al-Bukhari (1229).",
-   "ar": "قول أكثر العلماء، ويدل على أصله حديث ذي اليدين في البخاري (1229)."
+   "en": "View of most scholars. Its basis is the hadith of Dhul-Yadayn in al-Bukhari (1229).",
+   "ar": "قول أكثر العلماء، وأصله حديث ذي اليدين في البخاري (1229)."
   }
  ],
  "هل طال الفصل بعد السلام أو انتقض وضوؤك؟": [
@@ -2885,7 +2885,7 @@
  ],
  "قياسا على حديث ذي اليدين: البخاري (1229)، مسلم (573)": [
   {
-   "en": "By analogy with the hadith of Dhul-Yadayn: al-Bukhari (1229), Muslim (573)",
+   "en": "Taken from the hadith of Dhul-Yadayn: al-Bukhari (1229), Muslim (573)",
    "ar": "أخذا من حديث ذي اليدين: البخاري (1229)، مسلم (573)"
   }
  ],
@@ -2897,7 +2897,7 @@
  ],
  "طول الفصل أو الحدث يقطع الصلاة، فلا يمكن البناء عليها.": [
   {
-   "en": "A long gap or losing wudu breaks the link, so you cannot build on that prayer.",
+   "en": "A long gap, or losing wudu, cuts the prayer off, so you can't finish it.",
    "ar": "طول الوقت أو انتقاض الوضوء يقطع الصلاة، فلا يمكن أن تكملها."
   }
  ],
@@ -2909,7 +2909,7 @@
  ],
  "قول جمهور الفقهاء.": [
   {
-   "en": "View of most jurists.",
+   "en": "View of most scholars.",
    "ar": "قول أكثر العلماء."
   }
  ],
@@ -2993,8 +2993,8 @@
  ],
  "واختلف العلماء هل يسجد للسهو في هذه الحالة، والأمر فيه سعة.": [
   {
-   "en": "Scholars differ on whether you do the sahw prostrations in this case; there is room here.",
-   "ar": "واختلف العلماء: هل يسجد للسهو في هذه الحالة؟ والأمر واسع."
+   "en": "Scholars differ on whether you do the sahw prostrations here. There is room for both views.",
+   "ar": "واختلف العلماء: هل تسجد للسهو هنا؟ والأمر واسع."
   }
  ],
  "«إذا قام أحدكم من الركعتين فلم يستتم قائما فليجلس، فإذا استتم قائما فلا يجلس، ويسجد سجدتي السهو» أبو داود (1036)": [
@@ -3047,8 +3047,8 @@
  ],
  "على مذهب الحنابلة الذين يعدونها واجبات. وهي سنن عند الجمهور فلا يلزم لها سجود.": [
   {
-   "en": "This is the Hanbali view, which counts these as obligations. Most scholars count them as sunnah, so no prostration is required.",
-   "ar": "هذا مذهب الحنابلة الذين يعدّونها واجبات. وهي سنن عند أكثر العلماء فلا يلزم لها سجود."
+   "en": "This is the Hanbali view: they count these as obligations. Most scholars count them as sunnah, so you don't have to prostrate for them.",
+   "ar": "هذا رأي الحنابلة، فهم يعدّونها واجبات. وأكثر العلماء يعدّونها سننا، فلا يلزمك أن تسجد لها."
   }
  ],
  "هل يترجح عندك عدد معين؟": [
@@ -3119,7 +3119,7 @@
  ],
  "الشك بعد الفراغ من العبادة لا أثر له، ما لم تتيقن الخطأ.": [
   {
-   "en": "A doubt after finishing an act of worship has no effect, unless you are sure there was a mistake.",
+   "en": "A doubt after you finish the prayer doesn't matter, unless you are sure there was a mistake.",
    "ar": "الشك بعد انتهاء الصلاة لا يضر، إلا إذا تأكدت من الخطأ."
   }
  ],
@@ -3227,8 +3227,8 @@
  ],
  "لا تسقط الصلاة ما دام العقل حاضرا.": [
   {
-   "en": "The prayer is not dropped as long as you are conscious.",
-   "ar": "لا تسقط الصلاة عنك ما دام عقلك حاضرا."
+   "en": "You still have to pray as long as you are conscious.",
+   "ar": "تبقى الصلاة واجبة عليك ما دام عقلك معك."
   }
  ],
  "«صلِّ قائما، فإن لم تستطع فقاعدا، فإن لم تستطع فعلى جنب» البخاري (1117)": [
@@ -3305,8 +3305,8 @@
  ],
  "مسافة القصر عند الجمهور نحو 80 كيلومترا، ولم يحدها بعض المحققين بمسافة بل بالعرف.": [
   {
-   "en": "For most scholars the travel distance is about 80 km; some scholars did not set a distance and went by what people call travel.",
-   "ar": "مسافة القصر عند أكثر العلماء نحو 80 كيلومترا، وبعض العلماء لم يحددها بمسافة بل بما يسميه الناس سفرا."
+   "en": "For most scholars, the trip must be about 80 km. Some scholars set no distance: if people call it travel, it counts.",
+   "ar": "المسافة التي تقصر فيها الصلاة: نحو 80 كيلومترا عند أكثر العلماء. وبعض العلماء لم يحددوها بمسافة، بل بما يسميه الناس سفرا."
   }
  ],
  "إن نوى الإقامة أكثر من أربعة أيام أتم عند الجمهور، وفي المدة خلاف.": [
@@ -3341,8 +3341,8 @@
  ],
  "يجمع الظهر مع العصر، والمغرب مع العشاء، تقديما في وقت الأولى أو تأخيرا في وقت الثانية.": [
   {
-   "en": "Dhuhr is combined with Asr, and Maghrib with Isha, either early (in the time of the first) or late (in the time of the second).",
-   "ar": "تجمع الظهر مع العصر، والمغرب مع العشاء، إما مقدَّما في وقت الأولى أو مؤخَّرا في وقت الثانية."
+   "en": "You can pray Dhuhr with Asr, and Maghrib with Isha, together: either in the time of the first or in the time of the second.",
+   "ar": "تجمع الظهر مع العصر، والمغرب مع العشاء: تصليهما معا في وقت الأولى، أو في وقت الثانية."
   }
  ],
  "لا يُجمع الفجر مع غيره، ولا العصر مع المغرب.": [
@@ -3353,8 +3353,8 @@
  ],
  "أسبابه: السفر، والمطر الشديد عند الجمهور، والمرض، والحاجة الشديدة عند بعض العلماء.": [
   {
-   "en": "Reasons: travel, heavy rain (for most scholars), illness, and real hardship (for some scholars).",
-   "ar": "أسبابه: السفر، والمطر الشديد عند أكثر العلماء، والمرض، والحاجة الشديدة عند بعض العلماء."
+   "en": "When is it allowed? When traveling, in heavy rain (most scholars), when sick, and in real hardship (some scholars).",
+   "ar": "متى يجوز؟ في السفر، وفي المطر الشديد (عند أكثر العلماء)، وفي المرض، وعند الحاجة الشديدة (عند بعض العلماء)."
   }
  ],
  "الجمع لا يستلزم القصر: المقيم المريض يجمع ولا يقصر.": [
@@ -3365,8 +3365,8 @@
  ],
  "الحنفية لا يجيزون الجمع إلا في عرفة ومزدلفة.": [
   {
-   "en": "The Hanafis only allow combining at 'Arafah and Muzdalifah.",
-   "ar": "الحنفية لا يجيزون الجمع إلا في عرفة ومزدلفة."
+   "en": "The Hanafis only allow combining at 'Arafah and Muzdalifah (during Hajj).",
+   "ar": "الحنفية لا يسمحون بالجمع إلا في عرفة ومزدلفة (في الحج)."
   }
  ],
  "جمع النبي ﷺ في المدينة من غير خوف ولا مطر، قال ابن عباس: «أراد ألا يُحرج أمته» مسلم (705)": [
@@ -3389,13 +3389,13 @@
  ],
  "النافلة: تجوز على المركبة جالسا إلى أي جهة اتجهت، مع الإيماء.": [
   {
-   "en": "Voluntary prayers: allowed on a vehicle while seated, facing any direction, with gestures.",
+   "en": "Voluntary prayers: you may pray them sitting in the vehicle, facing any direction, and nod your head for ruku and sujud.",
    "ar": "النافلة (صلاة السنة): تجوز في المركبة جالسا إلى أي اتجاه، وتشير برأسك للركوع والسجود."
   }
  ],
  "الفريضة: صلِّها على الأرض إن أمكن قبل الإقلاع أو بعد الهبوط، مستعينا بالجمع.": [
   {
-   "en": "Obligatory prayers: pray on the ground if you can, before takeoff or after landing, using combining if needed.",
+   "en": "Obligatory prayers: pray on the ground if you can, before takeoff or after landing. You can also combine two prayers.",
    "ar": "الفرض: صلِّه على الأرض إن أمكن، قبل الإقلاع أو بعد الهبوط، ويمكنك الجمع."
   }
  ],
@@ -3438,7 +3438,7 @@
  "من أدرك الركوع مع الإمام فقد أدرك الركعة عند الجمهور، ولا تُحسب ركعة إن أدركه بعد الرفع من الركوع.": [
   {
    "en": "If you catch the ruku with the imam, you have caught the rak'ah (most scholars); if you join after he rises from ruku, that rak'ah does not count.",
-   "ar": "من أدرك الركوع مع الإمام فقد أدرك الركعة عند أكثر العلماء، ولا تُحسب الركعة إن دخلت بعد رفعه من الركوع."
+   "ar": "إن ركعت مع الإمام قبل أن يرفع فقد أدركت الركعة، عند أكثر العلماء. وإن دخلت بعد أن رفع من الركوع فلا تُحسب لك تلك الركعة."
   }
  ],
  "إذا سلّم الإمام فلا تسلّم، بل قم مكبّرا وأتم ما فاتك.": [
@@ -3468,7 +3468,7 @@
  "صلِّها فور أن تستيقظ أو تتذكر، ولو في وقت النهي.": [
   {
    "en": "Pray it as soon as you wake up or remember, even at a time when prayer is normally not allowed.",
-   "ar": "صلِّها فور أن تستيقظ أو تتذكر، ولو في وقت يُنهى عن الصلاة فيه."
+   "ar": "صلِّها فور أن تستيقظ أو تتذكر، حتى لو كان وقتا لا نصلي فيه عادة."
   }
  ],
  "إن فاتتك صلوات متعددة فاقضها مرتبة.": [
@@ -3509,14 +3509,14 @@
  ],
  "يجب القضاء عند الجمهور (الأئمة الأربعة)، فيقضي ما استطاع بحسب طاقته مع صلاته الحاضرة.": [
   {
-   "en": "Most scholars (the four imams) say you must make them up, as much as you can, alongside your current prayers.",
-   "ar": "يجب القضاء (أن تصلي ما فاتك) عند أكثر العلماء (الأئمة الأربعة)، فتصلي ما تستطيع منه مع صلواتك اليومية."
+   "en": "Most scholars (the four imams) say you must make them up (pray them now). Pray as many as you can alongside your daily prayers.",
+   "ar": "أكثر العلماء (الأئمة الأربعة) يقولون: يجب أن تقضي ما فاتك، أي تصليه الآن. فصلِّ ما تستطيع منه مع صلواتك اليومية."
   }
  ],
  "ويرى بعض العلماء كابن تيمية أن القضاء لا يصح من المتعمد، وأن عليه التوبة والإكثار من النوافل.": [
   {
-   "en": "Some scholars, like Ibn Taymiyyah, say making up does not count for prayers left on purpose; instead you repent and pray many voluntary prayers.",
-   "ar": "ويرى بعض العلماء مثل ابن تيمية أن القضاء لا يصح لمن ترك قاصدا، وأن عليه التوبة والإكثار من صلاة السنة."
+   "en": "Some scholars, like Ibn Taymiyyah, say making up does not count for prayers left on purpose. Instead, you repent and pray many voluntary prayers.",
+   "ar": "وبعض العلماء، مثل ابن تيمية، يقولون: من ترك الصلاة قاصدا لا يصح منه القضاء، بل عليه أن يتوب ويُكثر من صلاة السنة."
   }
  ],
  "قول الجمهور، وفي المسألة خلاف معتبر.": [
@@ -3539,8 +3539,8 @@
  ],
  "لا تصلي، ولا تقضي الصلاة بعد الطهر، بخلاف الصوم.": [
   {
-   "en": "She does not pray, and does not make up the prayers afterwards, unlike fasting.",
-   "ar": "لا تصلي، ولا تعيد الصلاة بعد انتهاء الحيض، بخلاف الصوم."
+   "en": "She does not pray during this time, and does not make up those prayers later. Missed fasts, though, are made up.",
+   "ar": "لا تصلي المرأة في الحيض والنفاس، ولا تقضي الصلوات بعد أن تطهر. أما الصوم فتقضيه."
   }
  ],
  "إذا طهرت قبل خروج وقت صلاة وجبت عليها تلك الصلاة.": [
@@ -3617,7 +3617,7 @@
  ],
  "الأصل بقاء الطهارة، فلا تخرج من صلاتك بمجرد الشك.": [
   {
-   "en": "You stay pure by default, so don't leave your prayer just because of a doubt.",
+   "en": "Assume you still have wudu, so don't leave your prayer just because of a doubt.",
    "ar": "الأصل أنك ما زلت متوضئا، فلا تخرج من صلاتك بسبب الشك فقط."
   }
  ],
@@ -3665,7 +3665,7 @@
  ],
  "قول جمهور الفقهاء، ويُستأنس بقوله تعالى: ﴿فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ﴾ البقرة: 115": [
   {
-   "en": "View of most jurists, supported by: “Wherever you turn, there is the face of Allah.” Quran 2:115",
+   "en": "View of most scholars, supported by: “Wherever you turn, there is the face of Allah.” Quran 2:115",
    "ar": "قول أكثر العلماء، ويُستشهد بقوله تعالى: ﴿فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ﴾ البقرة: 115"
   }
  ],
@@ -3701,8 +3701,8 @@
  ],
  "يجوز فيها قضاء الفرائض الفائتة. وذوات الأسباب (تحية المسجد وسنة الوضوء) تجوز عند الشافعية ورواية عن أحمد، ويمنعها الجمهور.": [
   {
-   "en": "You may make up missed obligatory prayers in these times. Prayers with a reason (greeting the masjid, the sunnah of wudu) are allowed by the Shafi'is and in one report from Ahmad; most scholars do not allow them.",
-   "ar": "يجوز فيها قضاء الفروض التي فاتتك. أما الصلوات التي لها سبب (مثل تحية المسجد وسنة الوضوء) فتجوز عند الشافعية وفي رواية عن أحمد، ويمنعها أكثر العلماء."
+   "en": "In these times you may make up obligatory prayers you missed. Prayers that have a reason (like greeting the masjid, or the sunnah of wudu): the Shafi'is, and Ahmad in one report, allow them. Most scholars do not.",
+   "ar": "يجوز فيها أن تصلي الفروض التي فاتتك. أما الصلوات التي لها سبب (مثل تحية المسجد، وسنة الوضوء): فالشافعية، وأحمد في رواية عنه، يسمحون بها. وأكثر العلماء يمنعونها."
   }
  ],
  "البخاري (586)، ومسلم (831) عن عقبة بن عامر": [
@@ -3725,20 +3725,20 @@
  ],
  "يحرم المرور بين المصلي وسترته، أو قريبا منه إن لم تكن له سترة.": [
   {
-   "en": "Passing between a praying person and his sutrah is forbidden, or close in front of him if he has none.",
-   "ar": "يحرم المرور بين المصلي وسترته، أو قريبا أمامه إن لم تكن له سترة."
+   "en": "It is forbidden to walk between a praying person and his sutrah (the thing in front of him). If he has none, don't walk close in front of him.",
+   "ar": "يحرم أن تمر بين المصلي وسترته (الشيء الذي أمامه). وإن لم تكن له سترة فلا تمر قريبا أمامه."
   }
  ],
  "للمصلي أن يدفع المار بلطف.": [
   {
-   "en": "The praying person may gently push the passer back.",
+   "en": "The praying person may gently stop someone from passing in front.",
    "ar": "للمصلي أن يمنع من يمر أمامه بلطف."
   }
  ],
  "سترة الإمام سترة لمن خلفه، فيجوز المرور بين صفوف المأمومين للحاجة.": [
   {
-   "en": "The imam's sutrah covers those behind him, so walking between the rows of followers is allowed when needed.",
-   "ar": "سترة الإمام تكفي من خلفه، فيجوز المرور بين صفوف المصلين خلف الإمام عند الحاجة."
+   "en": "The imam's sutrah counts for everyone behind him, so you may walk between their rows when needed.",
+   "ar": "سترة الإمام تكفي للمصلين خلفه، لذلك يجوز أن تمر بين صفوفهم عند الحاجة."
   }
  ],
  "«لو يعلم المار بين يدي المصلي ماذا عليه لكان أن يقف أربعين خيرا له من أن يمر بين يديه» البخاري (510)، مسلم (507)": [
@@ -3767,8 +3767,8 @@
  ],
  "من تكلم ناسيا أو جاهلا بالحكم لم تبطل صلاته عند الشافعية والحنابلة في رواية، وتبطل عند الحنفية.": [
   {
-   "en": "If you talk forgetting, or not knowing the rule, your prayer is not broken for the Shafi'is and in one Hanbali report; for the Hanafis it is broken.",
-   "ar": "من تكلم ناسيا، أو لا يعرف أن الكلام يبطل الصلاة، لم تبطل صلاته عند الشافعية والحنابلة في رواية، وتبطل عند الحنفية."
+   "en": "If you talk by mistake, or don't know that talking breaks the prayer: your prayer still counts for the Shafi'is, and in one Hanbali report. For the Hanafis it is broken.",
+   "ar": "إن تكلمت ناسيا، أو لا تعرف أن الكلام يبطل الصلاة: صلاتك صحيحة عند الشافعية، وعند الحنابلة في رواية. وتبطل عند الحنفية."
   }
  ],
  "لتنبيه الإمام أو غيره: يقول الرجل «سبحان الله»، وتصفّق المرأة.": [
@@ -3809,8 +3809,8 @@
  ],
  "يُكره العبث والالتفات بالرأس لغير حاجة.": [
   {
-   "en": "Fidgeting and turning your head without need are disliked.",
-   "ar": "يُكره اللعب والالتفات برأسك بلا حاجة."
+   "en": "Fidgeting, or turning your head without need, is disliked (better avoided).",
+   "ar": "لا ينبغي (يُكره) أن تعبث أو تلتفت برأسك بلا حاجة."
   }
  ],
  "صلّى النبي ﷺ وهو حامل أمامة بنت زينب، فإذا سجد وضعها وإذا قام حملها. البخاري (516)، مسلم (543)": [
@@ -3840,7 +3840,7 @@
  "اقضِ حاجتك أو تناول طعامك أولا ما دام في الوقت سعة.": [
   {
    "en": "Use the toilet or eat first, as long as there is enough time.",
-   "ar": "اذهب إلى الحمام أو كُل أولا، ما دام في الوقت متسع."
+   "ar": "اذهب إلى الحمام أو كُل أولا، إن كان في الوقت ما يكفي."
   }
  ],
  "«لا صلاة بحضرة الطعام، ولا وهو يدافعه الأخبثان» مسلم (560)": [
@@ -3911,8 +3911,8 @@
  ],
  "تخفض صوتها بالقراءة بحضرة الرجال الأجانب.": [
   {
-   "en": "She lowers her voice in recitation around men who are not her family.",
-   "ar": "تخفض صوتها بالقراءة إذا كان حولها رجال ليسوا من محارمها."
+   "en": "She lowers her voice in recitation around men who are not close family (like her father, brother or son).",
+   "ar": "تخفض صوتها بالقراءة إذا كان حولها رجال ليسوا من محارمها (المحارم: مثل الأب والأخ والابن)."
   }
  ],
  "يستحب الفقهاء لها أن تضم بعضها إلى بعض في الركوع والسجود، وفي ذلك آثار عن السلف.": [
@@ -3947,8 +3947,8 @@
  ],
  "تجب على الرجل البالغ المقيم، ولا تجب على المرأة والمسافر والمريض، ومن صلاها منهم أجزأته عن الظهر.": [
   {
-   "en": "It is obligatory on adult men who are not traveling; not on women, travelers or the sick, but if they pray it, it counts instead of Dhuhr.",
-   "ar": "تجب على الرجل البالغ غير المسافر، ولا تجب على المرأة والمسافر والمريض، ومن صلاها منهم كفته عن الظهر."
+   "en": "Jumu'ah is a must for adult men who are not traveling. It is not a must for women, travelers or the sick, but if they pray it, it counts instead of Dhuhr.",
+   "ar": "تجب على الرجل البالغ إذا لم يكن مسافرا. ولا تجب على المرأة ولا المسافر ولا المريض، لكن من صلاها منهم كفته عن الظهر."
   }
  ],
  "ركعتان جهرا بعد خطبتين.": [
@@ -3995,8 +3995,8 @@
  ],
  "المأموم في الجهرية على الخلاف السابق في خطوة الفاتحة.": [
   {
-   "en": "Behind the imam in loud prayers: see the difference of opinion in the al-Fatiha step.",
-   "ar": "من يصلي خلف الإمام في الصلاة الجهرية: انظر الخلاف في خطوة الفاتحة."
+   "en": "Behind an imam who recites aloud: see the scholars' views in the al-Fatiha step.",
+   "ar": "إن كنت خلف إمام يقرأ بصوت مرتفع: انظر أقوال العلماء في خطوة الفاتحة."
   }
  ],
  "«لا صلاة لمن لم يقرأ بفاتحة الكتاب» البخاري (756)": [
@@ -4061,19 +4061,19 @@
  ],
  "قول جمهور الفقهاء": [
   {
-   "en": "View of most jurists",
+   "en": "View of most scholars",
    "ar": "قول أكثر العلماء"
   },
   {
-   "en": "View of most jurists",
+   "en": "View of most scholars",
    "ar": "قول أكثر العلماء"
   },
   {
-   "en": "View of most jurists",
+   "en": "View of most scholars",
    "ar": "قول أكثر العلماء"
   },
   {
-   "en": "View of most jurists",
+   "en": "View of most scholars",
    "ar": "قول أكثر العلماء"
   }
  ],
@@ -4122,7 +4122,7 @@
  "من كثر شكه في الوضوء أو الصلاة حتى صار عادة: لا يلتفت إليه، ويبني على الأكثر أو على ما يغلب عليه.": [
   {
    "en": "If you doubt so often in wudu or prayer that it has become a habit: ignore it, and go with the larger number or what feels most likely.",
-   "ar": "من كثر شكه في الوضوء أو الصلاة حتى صار عادة: لا يهتم به، ويأخذ بالعدد الأكبر أو بما يظنه."
+   "ar": "إن صار الشك عادة عندك في الوضوء أو الصلاة: فلا تهتم به، وخذ بالعدد الأكبر أو بما تظنه."
   }
  ],
  "الإعادة المتكررة تقوي الوسواس ولا تعالجه.": [
@@ -4139,7 +4139,7 @@
  ],
  "قول جمهور الفقهاء، دفعا للحرج: ﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾ الحج: 78": [
   {
-   "en": "View of most jurists, to remove hardship: “He has not placed any hardship on you in the religion.” Quran 22:78",
+   "en": "View of most scholars, to remove hardship: “He has not placed any hardship on you in the religion.” Quran 22:78",
    "ar": "قول أكثر العلماء، لرفع المشقة: ﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾ الحج: 78"
   }
  ],
@@ -4217,7 +4217,7 @@
  ],
  "إن وجدته راكعا فاركع معه بتكبيرة ثانية (والأفضل). إن اطمأننت راكعا قبل أن يرفع فقد أدركت الركعة، وتسقط عنك الفاتحة فيها.": [
   {
-   "en": "If you find him in ruku, it is better to say a second Allahu Akbar and bow with him. If you settle in ruku before he rises, you caught the rak'ah, and al-Fatiha is dropped for that rak'ah.",
+   "en": "If you find him in ruku, it is better to say a second Allahu Akbar and bow with him. If you settle in ruku before he rises, you caught the rak'ah, and you don't have to recite al-Fatiha in it.",
    "ar": "إن وجدته راكعا فالأفضل أن تكبّر مرة ثانية وتركع معه. وإن سكنت راكعا قبل أن يرفع فقد أدركت الركعة، ولا تجب عليك الفاتحة فيها."
   }
  ],
@@ -4251,8 +4251,8 @@
  ],
  "هي ثانيتك، لكن الإمام لا يجلس هنا فلا تجلس، لأن متابعته واجبة؛ ويسقط عنك التشهد الأول تبعا له.": [
   {
-   "en": "It is your 2nd, but the imam does not sit here, so don't sit: following him is a must, and your first tashahhud drops because of him.",
-   "ar": "هي ركعتك الثانية، لكن الإمام لا يجلس هنا فلا تجلس، لأن متابعته واجبة، ويسقط عنك التشهد الأول بسببه."
+   "en": "It is your 2nd, but the imam does not sit here, so don't sit. You must follow the imam, so you don't need your first tashahhud here.",
+   "ar": "هي ركعتك الثانية، لكن الإمام لا يجلس هنا، فلا تجلس أنت. يجب أن تتابع الإمام، ولذلك لا يلزمك التشهد الأول هنا."
   }
  ],
  ": تتابعه فيها ولا تُحسب لك": [
@@ -4329,8 +4329,8 @@
  ],
  "الفاتحة وسورة عند الجمهور، لأن ما تقضيه هو أول صلاتك في القراءة. وعند الشافعية ما أدركته مع الإمام هو أول صلاتك، فتقرأ هنا الفاتحة فقط إن كانت ثالثتك أو رابعتك.": [
   {
-   "en": "Al-Fatiha and a surah for most scholars, because what you make up is the start of your prayer for recitation. For the Shafi'is, what you prayed with the imam is the start of your prayer, so here you recite al-Fatiha only if it is your 3rd or 4th.",
-   "ar": "الفاتحة وسورة عند أكثر العلماء، لأن ما تصليه بعد الإمام هو أول صلاتك في القراءة. وعند الشافعية ما أدركته مع الإمام هو أول صلاتك، فتقرأ هنا الفاتحة فقط إن كانت ركعتك الثالثة أو الرابعة."
+   "en": "Most scholars: recite al-Fatiha and a surah, because for recitation, what you make up counts as the start of your prayer. Shafi'is: what you prayed with the imam is the start of your prayer, so here you recite al-Fatiha only if it is your 3rd or 4th.",
+   "ar": "عند أكثر العلماء: اقرأ الفاتحة وسورة، لأن ما تصليه بعد الإمام يُعدّ بداية صلاتك في القراءة. وعند الشافعية: ما صليته مع الإمام هو بداية صلاتك، فتقرأ هنا الفاتحة فقط إن كانت ركعتك الثالثة أو الرابعة."
   }
  ],
  "الفاتحة فقط.": [
@@ -4366,7 +4366,7 @@
  "</ol><p class=\"note\"><b>القاعدة: </b>ما تدركه مع الإمام تتابعه فيه في كل شيء، والركعة تُحسب بإدراك الركوع. وبعد سلام الإمام تبني على عدد ركعاتك أنت: تجلس للتشهد بعد ثانيتك وفي آخر صلاتك. «فما أدركتم فصلّوا وما فاتكم فأتمّوا» البخاري (636)، مسلم (602).</p>": [
   {
    "en": "</ol><p class=\"note\"><b>The rule: </b>whatever you catch with the imam, follow him in everything, and a rak'ah counts if you catch the ruku. After the imam's salam, go by your own number of rak'ahs: sit for tashahhud after your 2nd and at the end of your prayer. “Pray what you catch, and complete what you missed.” al-Bukhari (636), Muslim (602).</p>",
-   "ar": "</ol><p class=\"note\"><b>القاعدة: </b>ما تدركه مع الإمام تتابعه فيه في كل شيء، والركعة تُحسب بإدراك الركوع. وبعد سلام الإمام تعتمد عدد ركعاتك أنت: تجلس للتشهد بعد ركعتك الثانية وفي آخر صلاتك. «فما أدركتم فصلّوا وما فاتكم فأتمّوا» البخاري (636)، مسلم (602).</p>"
+   "ar": "</ol><p class=\"note\"><b>القاعدة: </b>تابع الإمام في كل ما تدركه معه، والركعة تُحسب لك إذا أدركت معه الركوع. وبعد سلام الإمام اعتمد عدد ركعاتك أنت: اجلس للتشهد بعد ركعتك الثانية وفي آخر صلاتك. «فما أدركتم فصلّوا وما فاتكم فأتمّوا» البخاري (636)، مسلم (602).</p>"
   }
  ],
  "هل أقرأ الفاتحة خلف الإمام أم أنصت؟": [
@@ -4377,32 +4377,32 @@
  ],
  "الشافعية: تجب على المأموم في كل ركعة، في السرية والجهرية، فيقرؤها في سكتات الإمام أو سرا.": [
   {
-   "en": "Shafi'is: the follower must recite it in every rak'ah, in quiet and loud prayers, during the imam's pauses or quietly.",
-   "ar": "الشافعية: يجب أن يقرأها من خلف الإمام في كل ركعة، في السرية والجهرية، في سكتات الإمام أو بصوت منخفض."
+   "en": "Shafi'is: you must recite it behind the imam in every rak'ah, whether he recites aloud or quietly. Recite it when the imam pauses, or quietly.",
+   "ar": "الشافعية: يجب أن تقرأها خلف الإمام في كل ركعة، سواء قرأ الإمام بصوت مرتفع أو منخفض. اقرأها حين يسكت الإمام، أو بصوت منخفض."
   }
  ],
  "الحنابلة: لا تجب، ويُستحب أن يقرأها في السرية وفي سكتات الإمام في الجهرية، وينصت إذا قرأ الإمام.": [
   {
-   "en": "Hanbalis: not required; it is recommended to recite it in quiet prayers and in the imam's pauses in loud prayers, and to listen when the imam recites.",
-   "ar": "الحنابلة: لا تجب، ويُستحب أن يقرأها في السرية وفي سكتات الإمام في الجهرية، ويستمع إذا قرأ الإمام."
+   "en": "Hanbalis: not required. It is better to recite it when the imam recites quietly, or in his pauses when he recites aloud. When the imam recites, listen.",
+   "ar": "الحنابلة: لا تجب عليك. والأفضل أن تقرأها إذا كان الإمام يقرأ بصوت منخفض، أو حين يسكت وهو يقرأ بصوت مرتفع. وإذا قرأ الإمام فاستمع."
   }
  ],
  "المالكية: تُستحب في السرية، وتُكره في الجهرية بل ينصت.": [
   {
-   "en": "Malikis: recommended in quiet prayers; disliked in loud prayers, where you listen.",
-   "ar": "المالكية: تُستحب في السرية، وتُكره في الجهرية، بل يستمع."
+   "en": "Malikis: it is good to recite it when the imam recites quietly. When he recites aloud, it is disliked: listen instead.",
+   "ar": "المالكية: الأفضل أن تقرأها إذا كان الإمام يقرأ بصوت منخفض. أما إذا قرأ بصوت مرتفع فيُكره أن تقرأ، بل استمع."
   }
  ],
  "الحنفية: لا يقرأ المأموم خلف الإمام في السرية ولا الجهرية.": [
   {
-   "en": "Hanafis: the follower does not recite behind the imam, in quiet or loud prayers.",
-   "ar": "الحنفية: لا يقرأ من خلف الإمام شيئا في السرية ولا الجهرية."
+   "en": "Hanafis: you recite nothing behind the imam, whether he recites aloud or quietly.",
+   "ar": "الحنفية: لا تقرأ شيئا خلف الإمام، سواء قرأ بصوت مرتفع أو منخفض."
   }
  ],
  "المسبوق الذي أدرك الإمام راكعا تسقط عنه الفاتحة في تلك الركعة عند الجمهور.": [
   {
-   "en": "If you join late and catch the imam in ruku, al-Fatiha is dropped for that rak'ah (most scholars).",
-   "ar": "من أدرك الإمام راكعا سقطت عنه الفاتحة في تلك الركعة عند أكثر العلماء."
+   "en": "If you arrive while the imam is in ruku and bow with him, you don't have to recite al-Fatiha in that rak'ah (most scholars).",
+   "ar": "إن وصلت والإمام راكع فركعت معه، فلا تلزمك الفاتحة في تلك الركعة، عند أكثر العلماء."
   }
  ],
  "«لا صلاة لمن لم يقرأ بفاتحة الكتاب» البخاري (756). ﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا﴾ الأعراف: 204. وحديث عبادة «لا تفعلوا إلا بأم القرآن» أبو داود (823)": [
@@ -4431,8 +4431,8 @@
  ],
  "إن شككت هل أدركت الركوع معه أم لا، فالأصل أنك لم تدركه، فتقضي تلك الركعة، ويسجد للسهو عند كثير من العلماء.": [
   {
-   "en": "If you're not sure whether you caught the ruku with him, assume you didn't: make up that rak'ah; many scholars say you also do the sahw prostrations.",
-   "ar": "إن شككت هل أدركت الركوع معه أم لا، فالأصل أنك لم تدركه: اقضِ تلك الركعة، ويسجد للسهو عند كثير من العلماء."
+   "en": "If you're not sure whether you caught the ruku with him, count it as missed and make up that rak'ah after his salam. Many scholars say you also do the sahw prostrations.",
+   "ar": "إن لم تكن متأكدا هل ركعت معه قبل أن يرفع: فاعتبر أنك لم تدرك الركعة، وصلِّها بعد سلامه. وكثير من العلماء يقولون: اسجد للسهو أيضا."
   }
  ],
  "ركع أبو بكرة قبل أن يصل إلى الصف فلم يأمره النبي ﷺ بالإعادة: البخاري (783)": [
@@ -4539,7 +4539,7 @@
  ],
  "قول جمهور الفقهاء، لوجوب متابعة الإمام حتى نهاية صلاته": [
   {
-   "en": "View of most jurists, because following the imam is required until his prayer ends",
+   "en": "View of most scholars, because following the imam is required until his prayer ends",
    "ar": "قول أكثر العلماء، لأن متابعة الإمام واجبة حتى نهاية صلاته"
   }
  ],
@@ -4557,8 +4557,8 @@
  ],
  "إن نويت بتكبيرتك الواحدة وأنت قائم تكبيرة الإحرام أجزأتك وأدركت الركعة.": [
   {
-   "en": "If you meant your single takbir, said while standing, as the opening takbir, it counts and you caught the rak'ah.",
-   "ar": "إن نويت بتكبيرتك الواحدة وأنت واقف أنها التكبيرة الأولى كفتك وأدركت الركعة."
+   "en": "If you said Allahu Akbar once, while standing, and meant it as the opening takbir, it counts, and you caught the rak'ah.",
+   "ar": "إن قلت «الله أكبر» مرة واحدة وأنت واقف، ونويتها التكبيرة الأولى، فهي تكفيك وقد أدركت الركعة."
   }
  ],
  "إن كبّرت وأنت تهوي إلى الركوع ولم تكبّر قائما، لم تنعقد صلاتك عند الجمهور، فأعدها.": [
@@ -4587,14 +4587,14 @@
  ],
  "تعمّد سبق الإمام بركن يبطل الصلاة عند كثير من العلماء.": [
   {
-   "en": "Going ahead of the imam into a pillar on purpose breaks the prayer, according to many scholars.",
-   "ar": "سبق الإمام بركن قاصدا يبطل الصلاة عند كثير من العلماء."
+   "en": "Going ahead of the imam into a pillar (like ruku) on purpose breaks your prayer, according to many scholars.",
+   "ar": "إن سبقت الإمام قاصدا إلى ركن (مثل الركوع) بطلت صلاتك عند كثير من العلماء."
   }
  ],
  "التأخر الكثير عنه بلا عذر مكروه.": [
   {
    "en": "Lagging far behind him without a reason is disliked.",
-   "ar": "التأخر الكثير عنه بلا عذر مكروه."
+   "ar": "ولا ينبغي (يُكره) أن تتأخر عنه كثيرا بلا عذر."
   }
  ],
  "«إنما جُعل الإمام ليؤتمّ به» البخاري (722). «أما يخشى أحدكم إذا رفع رأسه قبل الإمام أن يجعل الله رأسه رأس حمار» البخاري (691)، مسلم (427)": [
@@ -4654,7 +4654,7 @@
  "إن صليت منفردا خلف الصف ركعة كاملة بلا عذر: لا تصح صلاتك عند الحنابلة، وتصح مع الكراهة عند الجمهور.": [
   {
    "en": "If you pray a full rak'ah alone behind the row without a reason: invalid for the Hanbalis; valid but disliked for most scholars.",
-   "ar": "إن صليت وحدك خلف الصف ركعة كاملة بلا عذر: لا تصح صلاتك عند الحنابلة، وتصح مع الكراهة عند أكثر العلماء."
+   "ar": "إن صليت وحدك خلف الصف ركعة كاملة بلا عذر: صلاتك غير صحيحة عند الحنابلة. وعند أكثر العلماء صحيحة، لكنها مكروهة (الأفضل أن تتجنب ذلك)."
   }
  ],
  "إن كان الصف مكتملا فلا حرج عند كثير من العلماء.": [
@@ -4684,7 +4684,7 @@
  "إن كنت في نافلة وأقيمت الصلاة: أتمها خفيفة إن لم تفتك الجماعة، وإلا قطعتها عند كثير من العلماء.": [
   {
    "en": "If you were already in a voluntary prayer when the iqamah was called: finish it quickly if you won't miss the group prayer; otherwise, many scholars say stop it.",
-   "ar": "إن كنت في صلاة سنة وأقيمت الصلاة: أكملها سريعا إن لم تفتك الجماعة، وإلا فاقطعها عند كثير من العلماء."
+   "ar": "إن كنت تصلي السنة ثم أقيمت الصلاة: أكملها سريعا إن كنت ستلحق الجماعة. وإلا فاقطعها، عند كثير من العلماء."
   }
  ],
  "سنة الفجر تقضيها بعد الصلاة أو بعد ارتفاع الشمس.": [
@@ -4743,8 +4743,8 @@
  ],
  "الإمام يتحمل سهو المأموم، فلا تسجد للسهو عند الجمهور.": [
   {
-   "en": "The imam carries the follower's mistakes, so you don't do the sahw prostrations (most scholars).",
-   "ar": "الإمام يتحمل سهو من خلفه، فلا تسجد للسهو عند أكثر العلماء."
+   "en": "The imam carries the mistakes of those behind him, so you don't do the sahw prostrations (most scholars).",
+   "ar": "الإمام يحمل عنك أخطاءك وأنت خلفه، فلا تسجد للسهو، عند أكثر العلماء."
   }
  ],
  "المسبوق إن سها فيما يقضيه بعد سلام الإمام يسجد للسهو.": [
@@ -4803,7 +4803,7 @@
  ],
  "خلاف معتبر بين المذاهب": [
   {
-   "en": "A respected difference between the schools",
+   "en": "The schools differ here, and each view is respected",
    "ar": "خلاف قوي بين المذاهب"
   }
  ],
@@ -4822,7 +4822,7 @@
  "يُستحب لمن صلى أن يصلي مع من دخل وحده ليحصل له فضل الجماعة.": [
   {
    "en": "Someone who already prayed is encouraged to pray with a person who comes alone, so that person gets the group reward.",
-   "ar": "يُستحب لمن صلى أن يصلي مع من جاء وحده ليأخذ أجر الجماعة."
+   "ar": "إن كنت قد صليت وجاء شخص وحده، فيُستحب (من الأفضل) أن تصلي معه ليأخذ أجر الجماعة."
   }
  ],
  "«من يتصدّق على هذا فيصلي معه؟» أبو داود (574)، الترمذي (220)": [

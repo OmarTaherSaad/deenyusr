@@ -49,15 +49,14 @@ var SEQ={
   ears:[["bare",0,500],["ears",800,600],["earsOff",500,200],["ears",500,600],["bare",800,700]],
   feet:[["sitUp",0,600]].concat(rep(3,"feetRA","feetRB",600,100),[["sitUp",900,500]],rep(3,"feetLA","feetLB",600,100),[["sitUp",900,700]]),
   after:[["stand",0,2400]],
-  /* ghusl and tayammum (src/ghusl/build.py) */
-  pour:[["bare",0,500]].concat(rep(3,"pour","headF",700,250),[["bare",800,700]]),
+  /* tayammum (src/tayammum/build.py) */
   strike:[["stand",0,500],["wall",800,600],["blow",700,700],["stand",700,700]],
   wipeFace:[["stand",0,400],["faceTop",700,150],["faceLow",700,150],["stand",700,900]],
   wipeHands:[["stand",0,400]].concat(rep(3,"handsA","handsB",420,80),[["stand",700,900]])
 };
 /* the wall the tayammum palms strike: a step beyond the toes */
 function wall(J){var x=J.Rtip[0]+52;return '<rect x="'+x.toFixed(1)+'" y="-380" width="60" height="380" fill="#cdb89a" stroke="#8f7a5c" stroke-width="2"/>';}
-var WET={hands:1,mouth:1,nose:1,face:1,arms:1,head:1,ears:1,feet:1,pour:1};
+var WET={hands:1,mouth:1,nose:1,face:1,arms:1,head:1,ears:1,feet:1};
 function prep(name){
   var s=SEQ[name],t=0,keys=s.map(function(k){var o={p:P[k[0]],ts:t,te:t+k[1]};t=o.th=o.te+k[2];return o;});
   return {keys:keys,total:t};
@@ -78,10 +77,9 @@ var BG='<rect x="-400" y="-500" width="900" height="500" fill="#f4efe6"/><rect x
   '<line x1="-400" x2="500" y1="0" y2="0" stroke="#b9c6d2" stroke-width="2"/>';
 function draw(f,t){
   var tr=f.tr,p=applyArms(JSON.parse(JSON.stringify(sample(tr,t)))),o=R.figure(p),J=o.J;
-  /* up: head and hands; top: chest to above the head (raised hands); mid: chest and hands; otherwise the whole body */
+  /* up: head and hands; mid: chest and hands; otherwise the whole body */
   var c=f.cam,cx,cy,w;
   if(c==="up"){cx=J.head[0]+4;cy=-J.head[1]+44;w=170;}
-  else if(c==="top"){cx=J.head[0]+4;cy=-J.head[1]+10;w=240;}
   else if(c==="mid"){cx=J.chest[0]+34;cy=-J.chest[1]-30;w=240;}
   else if(p.stool){cx=J.butt[0]+75;cy=-122;w=340;} /* seated: floor raised clear of the pause button */
   else{cx=(J.hip[0]+J.Rtip[0])/2;cy=-186;w=380;}
