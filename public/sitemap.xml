@@ -4,70 +4,126 @@
     <loc>https://deenyusr.com/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/wudu/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/wudu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/wudu/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/wudu/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/wudu/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/wudu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/wudu/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/wudu/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/wudu/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/wudu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/wudu/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/wudu/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/salah/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/salah/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/salah/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/salah/more/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/more/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/more/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/more/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/salah/more/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/more/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/more/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/more/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/salah/more/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/salah/more/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/salah/more/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/salah/more/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/siyam/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/siyam/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/siyam/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/siyam/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/siyam/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/siyam/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/siyam/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/siyam/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/siyam/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/siyam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/siyam/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/siyam/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/ghusl/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/ghusl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/ghusl/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/ghusl/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/ghusl/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/ghusl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/ghusl/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/ghusl/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/ghusl/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/ghusl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/ghusl/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/ghusl/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/tayammum/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/tayammum/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/tayammum/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/tayammum/eg"/>
   </url>
   <url>
     <loc>https://deenyusr.com/tayammum/en</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/tayammum/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/tayammum/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/tayammum/eg"/>
+  </url>
+  <url>
+    <loc>https://deenyusr.com/tayammum/eg</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://deenyusr.com/tayammum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deenyusr.com/tayammum/en"/>
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://deenyusr.com/tayammum/eg"/>
   </url>
 </urlset>

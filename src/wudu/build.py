@@ -7,7 +7,7 @@ import html, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'src', 'site'))
-from layout import PAGES, PUBLIC, SITE, page
+from layout import PAGES, PUBLIC, SITE, egify, page
 
 # Words said aloud stay in Arabic on both pages; English adds transliteration and meaning.
 SAY = {
@@ -264,7 +264,7 @@ def say_html(key, lang):
 
 def step_html(i, s, lang):
     u, c = UI[lang], s[lang]
-    n = str(i + 1).translate(AR_DIGITS) if lang == 'ar' else str(i + 1)
+    n = str(i + 1).translate(AR_DIGITS) if lang != 'en' else str(i + 1)
     h = ('<article class="card" id="step-' + str(i + 1) + '"><div class="step-head"><span class="num" aria-hidden="true">' + n + '</span>'
          '<div><h3>' + e(c['t']) + '</h3><span class="badge ' + s['badge'] + '">' + u['badge'][s['badge']] + '</span></div></div>')
     if s.get('seq'):  # steps without 'seq' (ghusl) have no figure
@@ -291,7 +291,7 @@ def glance_html(lang):
     u = UI[lang]
     h = '<section class="checklist"><h2 class="sec">' + u['glance'] + '</h2><ol class="glance">'
     for i, s in enumerate(STEPS):
-        n = str(i + 1).translate(AR_DIGITS) if lang == 'ar' else str(i + 1)
+        n = str(i + 1).translate(AR_DIGITS) if lang != 'en' else str(i + 1)
         h += ('<li><a href="#step-' + str(i + 1) + '"><span class="gfig" data-pose="' + GLANCE[s['seq']] + '"></span>'
               '<b>' + n + '.</b> ' + e(s[lang]['t']) + '</a></li>')
     return (h + '</ol><p class="glance-tip glance-hint">' + u['glance_tip'] + '</p>'
@@ -327,11 +327,20 @@ BEFORE_NOTE = {
           'Rubbing each part with the hand is required for the Malikis, and Sunnah for the others.',
 }
 
+# Egyptian Arabic: the Fusha content with each string swapped through eg.json (layout.egify)
+eg, eg_done = egify(os.path.join(HERE, 'eg.json'))
+UI['eg'] = eg(UI['ar'])
+BREAKS['eg'] = eg(BREAKS['ar'])
+BEFORE_NOTE['eg'] = eg(BEFORE_NOTE['ar'])
+for s in STEPS:
+    s['eg'] = eg(s['ar'])
+eg_done()
+
 if __name__ == '__main__':  # src/ghusl and src/tayammum load this file for its CSS, step cards and scripts
     out = os.path.join(PUBLIC, 'wudu')
     os.makedirs(out, exist_ok=True)
-    for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False)):
+    for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False), ('eg.html', 'eg', False)):
         u = UI[lang]
         open(os.path.join(out, name), 'w', encoding='utf-8').write(
             page(lang, u['title'], u['desc'], SITE + PAGES['wudu'][lang], body(lang), 'wudu', redirect=redirect, extra_head=CSS))
-    print('built public/wudu: index.html, ar.html, en.html')
+    print('built public/wudu: index.html, ar.html, en.html, eg.html')

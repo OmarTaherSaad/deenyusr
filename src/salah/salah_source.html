@@ -64,7 +64,7 @@ section.view.active{display:block}
 .glance li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:.85rem;line-height:1.35}
 .glance svg{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;margin-bottom:4px}
 .glance{counter-reset:g}.glance li::before{counter-increment:g;content:counter(g) ". ";font-weight:700;color:var(--lapis)}
-html[lang=ar] .glance li::before{content:counter(g,arabic-indic) ". "}
+html[lang|=ar] .glance li::before{content:counter(g,arabic-indic) ". "}
 .print-btn{font:inherit;font-size:.9rem;border:1px solid var(--lapis);background:var(--surface);color:var(--lapis);border-radius:999px;padding:4px 14px;cursor:pointer;margin-top:8px}
 @media print{
 body *{visibility:hidden}

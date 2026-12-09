@@ -6,7 +6,7 @@ import html, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'src', 'site'))
-from layout import PAGES, PUBLIC, SITE, page
+from layout import PAGES, PUBLIC, SITE, egify, page
 
 # Words said aloud stay in Arabic on both pages; English adds transliteration and meaning.
 SAY = {
@@ -278,7 +278,7 @@ def say_html(key, lang):
 
 def step_html(i, s, lang):
     u, c = UI[lang], s[lang]
-    n = str(i + 1).translate(AR_DIGITS) if lang == 'ar' else str(i + 1)
+    n = str(i + 1).translate(AR_DIGITS) if lang != 'en' else str(i + 1)
     h = ('<article class="card" id="step-' + str(i + 1) + '"><div class="step-head"><span class="num" aria-hidden="true">' + n + '</span>'
          '<div><h3>' + e(c['t']) + '</h3><span class="badge ' + s['badge'] + '">' + u['badge'][s['badge']] + '</span></div></div>'
          '<h4>' + u['do'] + '</h4><ul>' + ''.join('<li>' + e(x) + '</li>' for x in c['do']) + '</ul>')
@@ -324,10 +324,21 @@ def body(lang):
     return h
 
 
+# Egyptian Arabic: the Fusha content with each string swapped through eg.json (layout.egify)
+eg, eg_done = egify(os.path.join(HERE, 'eg.json'))
+UI['eg'] = eg(UI['ar'])
+BREAKS['eg'] = eg(BREAKS['ar'])
+OK['eg'] = eg(OK['ar'])
+CANT['eg'] = eg(CANT['ar'])
+EXTRA['eg'] = eg(EXTRA['ar'])
+for s in STEPS:
+    s['eg'] = eg(s['ar'])
+eg_done()
+
 out = os.path.join(PUBLIC, 'siyam')
 os.makedirs(out, exist_ok=True)
-for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False)):
+for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False), ('eg.html', 'eg', False)):
     u = UI[lang]
     open(os.path.join(out, name), 'w', encoding='utf-8').write(
         page(lang, u['title'], u['desc'], SITE + PAGES['siyam'][lang], body(lang), 'siyam', redirect=redirect, extra_head=CSS))
-print('built public/siyam: index.html, ar.html, en.html')
+print('built public/siyam: index.html, ar.html, en.html, eg.html')

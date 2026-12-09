@@ -3,7 +3,7 @@
   "use strict";
   var d=document.documentElement;
   // the language of the page last read is the site-wide choice (entry pages use it to pick a language)
-  try{localStorage.setItem("lang",d.lang==="en"?"en":"ar")}catch(e){}
+  try{localStorage.setItem("lang",{"en":"en","ar-EG":"eg"}[d.lang]||"ar")}catch(e){}
 
   var btn=document.getElementById("themeBtn");
   if(!btn)return;
