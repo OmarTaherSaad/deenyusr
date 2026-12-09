@@ -23,27 +23,28 @@ PAGES = {
 }
 LANGS = ('ar', 'en', 'eg')
 HTML_LANG = {'ar': 'ar', 'en': 'en', 'eg': 'ar-EG'}
+LANG_NAME = {'en': 'English', 'ar': 'العربية الفصحى', 'eg': 'العامية المصرية'}  # in this order, each in its own script
 LOCALE = {'ar': 'ar_AR', 'en': 'en_US', 'eg': 'ar_EG'}
 NAV = ['wudu', 'ghusl', 'tayammum', 'salah', 'siyam']  # home: the brand link; the footer adds it
 
 T = {
     'ar': {
         'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'الوضوء', 'ghusl': 'الغسل', 'tayammum': 'التيمم', 'salah': 'الصلاة', 'siyam': 'الصيام',
-        'skip': 'انتقل إلى المحتوى', 'menu': 'القائمة الرئيسية', 'to': {'en': 'English', 'eg': 'مصري'},
+        'skip': 'انتقل إلى المحتوى', 'menu': 'القائمة الرئيسية', 'lang': 'اللغة',
         'dark': 'الوضع الليلي', 'light': 'الوضع النهاري',
         'sadaqa': 'صنعه عمر طاهر سعد صدقةً',
         'note': 'للتعلّم وليس فتوى.', 'foot_nav': 'روابط الموقع',
     },
     'en': {
         'brand': 'Deen Yusr', 'home': 'Home', 'wudu': 'Wudu', 'ghusl': 'Ghusl', 'tayammum': 'Tayammum', 'salah': 'Prayer', 'siyam': 'Fasting',
-        'skip': 'Skip to content', 'menu': 'Main menu', 'to': {'ar': 'العربية', 'eg': 'مصري'},
+        'skip': 'Skip to content', 'menu': 'Main menu', 'lang': 'Language',
         'dark': 'Dark mode', 'light': 'Light mode',
         'sadaqa': 'Made by Omar Taher Saad as a sadaqa',
         'note': 'For learning, not a fatwa.', 'foot_nav': 'Site links',
     },
     'eg': {
         'brand': 'دين يسر', 'home': 'الرئيسية', 'wudu': 'الوضوء', 'ghusl': 'الغسل', 'tayammum': 'التيمم', 'salah': 'الصلاة', 'siyam': 'الصيام',
-        'skip': 'روح للمحتوى', 'menu': 'القائمة الرئيسية', 'to': {'ar': 'فصحى', 'en': 'English'},
+        'skip': 'روح للمحتوى', 'menu': 'القائمة الرئيسية', 'lang': 'اللغة',
         'dark': 'الوضع الليلي', 'light': 'الوضع النهاري',
         'sadaqa': 'عمله عمر طاهر سعد صدقة',
         'note': 'للتعلّم، مش فتوى.', 'foot_nav': 'لينكات الموقع',
@@ -74,10 +75,17 @@ def others(lang):
     return [l for l in LANGS if l != lang]
 
 
-def switch(lang, page, cls=''):
-    """Links to this page in the other two languages."""
-    return ''.join('<a' + cls + ' href="' + PAGES[page or 'home'][o] + '" hreflang="' + HTML_LANG[o] + '" lang="' + HTML_LANG[o] + '">'
-                   + T[lang]['to'][o] + '</a>' for o in others(lang))
+def switch(lang, page):
+    """Links to this page in the other two languages (footer)."""
+    return ''.join('<a href="' + PAGES[page or 'home'][o] + '" hreflang="' + HTML_LANG[o] + '" lang="' + HTML_LANG[o] + '">'
+                   + LANG_NAME[o] + '</a>' for o in LANG_NAME if o != lang)
+
+
+def lang_select(lang, page):
+    """Nav dropdown of all three languages, the current one selected; picking one opens that page."""
+    return ('<select class="lang-switch" autocomplete="off" aria-label="' + T[lang]['lang'] + '" onchange="location.href=this.value">'
+            + ''.join('<option value="' + PAGES[page or 'home'][o] + '" lang="' + HTML_LANG[o] + '"' + (' selected' if o == lang else '') + '>'
+                      + LANG_NAME[o] + '</option>' for o in LANG_NAME) + '</select>')
 
 
 _AR = re.compile('[\u0600-\u06FF]')
@@ -150,7 +158,7 @@ def nav(lang, page):
             '<a class="brand" href="' + PAGES['home'][lang] + '">' + MARK + '<span>' + t['brand'] + '</span></a>'
             '<ul class="nav-links">' + links + '</ul>'
             '<div class="nav-tools">'
-            + switch(lang, page, ' class="lang-switch"') +
+            + lang_select(lang, page) +
             '<button class="theme-toggle" id="themeBtn" type="button" data-dark="' + t['dark'] + '" data-light="' + t['light'] + '" aria-label="' + t['dark'] + '" title="' + t['dark'] + '">' + MOON + SUN + '</button>'
             '</div></div></nav>\n')
 
