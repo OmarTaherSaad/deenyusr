@@ -15,6 +15,7 @@ PAGES = {
     'home': {'ar': '/', 'en': '/en'},
     'wudu': {'ar': '/wudu/', 'en': '/wudu/en'},
     'salah': {'ar': '/salah/', 'en': '/salah/en'},
+    'salah_more': {'ar': '/salah/more/', 'en': '/salah/more/en'},
 }
 NAV = ['home', 'wudu', 'salah']
 
@@ -81,7 +82,7 @@ def head(lang, page=None, redirect=False):
 
 def nav(lang, page):
     t, o = T[lang], other(lang)
-    links = ''.join('<li><a href="' + PAGES[p][lang] + '"' + (' aria-current="page"' if p == page else '') + '>' + t[p] + '</a></li>' for p in NAV)
+    links = ''.join('<li><a href="' + PAGES[p][lang] + '"' + (' aria-current="page"' if p == (page or '').split('_')[0] else '') + '>' + t[p] + '</a></li>' for p in NAV)
     alt = PAGES[page][o] if page else PAGES['home'][o]
     return ('<a class="skip" href="#content">' + t['skip'] + '</a>\n'
             '<nav class="site-nav" aria-label="' + t['menu'] + '"><div class="site-nav-in">'
