@@ -45,6 +45,7 @@ UI = {
         'doubt_src': 'البخاري (137)، مسلم (361): لا ينصرف المصلي حتى يسمع صوتا أو يجد ريحا.',
         'next': 'الخطوة التالية: الصلاة', 'next_text': 'توضأت؟ تعلّم الصلاة خطوة بخطوة.',
         'go': 'دليل الصلاة',
+        'ghusl': 'هل تحتاج إلى الغسل، أو لا تجد الماء؟ اقرأ دليل الغسل والتيمم.',
         'refs_note': 'أقوال المذاهب في هذه الصفحة من الموسوعة الفقهية الكويتية (مادة: وضوء).',
     },
     'en': {
@@ -72,6 +73,7 @@ UI = {
         'doubt_src': 'al-Bukhari (137), Muslim (361): the one praying should not leave until he hears a sound or smells something.',
         'next': 'Next step: prayer', 'next_text': 'Done with wudu? Learn the prayer step by step.',
         'go': 'Prayer guide',
+        'ghusl': 'Need ghusl, or have no water? Read the ghusl and tayammum guide.',
         'refs_note': 'The views of the schools on this page are from al-Mawsu\'a al-Fiqhiyya al-Kuwaitiyya (entry: wudu).',
     },
 }
@@ -305,7 +307,8 @@ def body(lang):
          '<h2 class="sec" id="breaks">' + u['breaks'] + '</h2><div class="card breaks"><p style="margin-top:0">' + u['breaks_lead'] + '</p><ul>')
     for kind, what, why in BREAKS[lang]:
         h += '<li><b>' + e(what) + '</b> <span class="badge' + ('' if kind == 'agreed' else ' diff') + '">' + u[kind] + '</span><p class="ev">' + e(why) + '</p></li>'
-    h += ('</ul><div class="tip"><b>' + u['doubt'] + '</b><p class="src">' + u['doubt_src'] + '</p></div></div>\n'
+    h += ('</ul><div class="tip"><b>' + u['doubt'] + '</b><p class="src">' + u['doubt_src'] + '</p></div>'
+          '<p style="margin:12px 0 0"><a href="' + PAGES['ghusl'][lang] + '" style="color:var(--lapis);font-weight:700">' + u['ghusl'] + '</a></p></div>\n'
           '<a class="card next" href="' + PAGES['salah'][lang] + '"><h2 class="sec" style="margin:0">' + u['next'] + '</h2><p style="margin:6px 0 0">' + u['next_text'] + '</p>'
           '<span class="go">' + u['go'] + '</span></a>\n'
           '<p class="small">' + u['refs_note'] + '</p>\n</main>\n')
@@ -321,10 +324,11 @@ BEFORE_NOTE = {
           'Rubbing each part with the hand is required for the Malikis, and Sunnah for the others.',
 }
 
-out = os.path.join(PUBLIC, 'wudu')
-os.makedirs(out, exist_ok=True)
-for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False)):
-    u = UI[lang]
-    open(os.path.join(out, name), 'w', encoding='utf-8').write(
-        page(lang, u['title'], u['desc'], SITE + PAGES['wudu'][lang], body(lang), 'wudu', redirect=redirect, extra_head=CSS))
-print('built public/wudu: index.html, ar.html, en.html')
+if __name__ == '__main__':  # src/ghusl/build.py loads this file for its CSS, step cards and scripts
+    out = os.path.join(PUBLIC, 'wudu')
+    os.makedirs(out, exist_ok=True)
+    for name, lang, redirect in (('index.html', 'ar', True), ('ar.html', 'ar', False), ('en.html', 'en', False)):
+        u = UI[lang]
+        open(os.path.join(out, name), 'w', encoding='utf-8').write(
+            page(lang, u['title'], u['desc'], SITE + PAGES['wudu'][lang], body(lang), 'wudu', redirect=redirect, extra_head=CSS))
+    print('built public/wudu: index.html, ar.html, en.html')
