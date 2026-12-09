@@ -131,8 +131,8 @@ def common(h, lang, page='salah', redirect=False):
 # The guide is two pages: the basics, and the reference views moved to /salah/more/.
 # Both come from the one source; each keeps its views and tabs and links to the other.
 VIEWS = {'salah': ['steps', 'prayers', 'adhkar'], 'salah_more': ['sahw', 'cases', 'jamaah', 'rules']}
-OTHER_TAB = {('salah', 'ar'): 'المزيد: السهو والجماعة والأحكام', ('salah', 'en'): 'More: mistakes, group prayer, rules',
-             ('salah_more', 'ar'): 'العودة إلى صفة الصلاة', ('salah_more', 'en'): 'Back to how to pray'}
+OTHER_TAB = {('salah', 'ar'): 'أسئلة شائعة: نسيت؟ تأخرت؟', ('salah', 'en'): 'Common questions: forgot? late?',
+             ('salah_more', 'ar'): 'العودة إلى: كيف تصلي', ('salah_more', 'en'): 'Back to how to pray'}
 
 def split(h, lang, page):
     other = 'salah_more' if page == 'salah' else 'salah'
@@ -180,8 +180,8 @@ left = re.findall(r'[\u0600-\u06FF][^<>"]{0,40}', re.sub(r'<p class="ar">.*?</p>
 # search engines and sharing
 def seo(h, lang, url, page='salah'):
     if page == 'salah_more':
-        title, desc = {'ar': ('أحكام الصلاة: السهو والجماعة والشروط | دين يسر', 'سجود السهو خطوة بخطوة، وحاسبة المسبوق، والحالات الخاصة كالمرض والسفر، وشروط الصلاة وأركانها وواجباتها ومبطلاتها، بالأدلة وأقوال المذاهب.'),
-                       'en': ('Prayer Rulings: Forgetting, Joining Late, Conditions | Deen Yusr', 'Prostration of forgetfulness (sahw) step by step, a calculator for joining the prayer late, special cases like illness and travel, and the conditions, pillars and obligations of prayer, with proofs and the views of the schools.')}[lang]
+        title, desc = {'ar': ('أسئلة شائعة عن الصلاة: نسيت؟ تأخرت؟ | دين يسر', 'ماذا تفعل إذا نسيت شيئا في صلاتك، أو تأخرت عن الإمام، والحالات الخاصة كالمرض والسفر، وشروط الصلاة وأركانها وواجباتها ومبطلاتها، بالأدلة وأقوال المذاهب.'),
+                       'en': ('Common Prayer Questions: Forgot? Late? | Deen Yusr', 'Prostration of forgetfulness (sahw) step by step, a calculator for joining the prayer late, special cases like illness and travel, and the conditions, pillars and obligations of prayer, with proofs and the views of the schools.')}[lang]
     elif lang == 'ar':
         title, desc = 'كيف تصلي كما صلّى النبي ﷺ | دين يسر', 'دليل تفاعلي مبسّط لصفة الصلاة خطوة بخطوة مع رسوم متحركة، وماذا تقول في كل ركن، وسجود السهو، والمسبوق، والحالات الخاصة، بالأدلة وأقوال المذاهب.'
     else:
