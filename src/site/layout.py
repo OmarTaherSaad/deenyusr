@@ -61,7 +61,7 @@ SUN = ('<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12
 ASSETS = ['site.css', 'site.js']
 
 # Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). Empty = no analytics on the site.
-GA_ID = ''
+GA_ID = 'G-4QQN4MY03R'
 
 
 def _ver(name):
