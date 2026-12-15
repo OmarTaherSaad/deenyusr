@@ -60,6 +60,9 @@ SUN = ('<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12
 
 ASSETS = ['site.css', 'site.js']
 
+# Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). Empty = no analytics on the site.
+GA_ID = ''
+
 
 def _ver(name):
     return hashlib.sha1(open(os.path.join(HERE, name), 'rb').read()).hexdigest()[:8]
@@ -137,6 +140,10 @@ def head(lang, page=None, redirect=False):
          '<script src="/assets/site.js?v=' + _ver('site.js') + '" defer></script>\n'
          '<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");'
          'if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>\n')
+    if GA_ID:
+        h += ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
+              '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+              'gtag("js",new Date());gtag("config","' + GA_ID + '")</script>\n')
     if redirect:
         # only when arriving from outside the site: in-site links always mean what they say
         h += ('<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;'
