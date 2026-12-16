@@ -58,7 +58,7 @@ MOON = '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 
 SUN = ('<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round">'
        '<path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>')
 
-ASSETS = ['site.css', 'site.js']
+ASSETS = ['site.css', 'site.js', 'og.png']
 
 # Google Analytics 4 measurement ID ("G-XXXXXXXXXX"). Empty = no analytics on the site.
 GA_ID = 'G-4QQN4MY03R'
@@ -139,11 +139,13 @@ def head(lang, page=None, redirect=False):
     h = ('<link rel="stylesheet" href="/assets/site.css?v=' + _ver('site.css') + '">\n'
          '<script src="/assets/site.js?v=' + _ver('site.js') + '" defer></script>\n'
          '<script>try{var t=localStorage.getItem("theme")||localStorage.getItem("salah-theme");'
-         'if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>\n')
-    if GA_ID:
-        h += ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
-              '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
-              'gtag("js",new Date());gtag("config","' + GA_ID + '")</script>\n')
+         'if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";'
+         'document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>\n')
+    if GA_ID:  # only on the real site, so local and preview visits do not count
+        h += ('<script>if(/(^|\\.)deenyusr\\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=1;'
+              'g.src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '";document.head.appendChild(g);'
+              'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+              'gtag("js",new Date());gtag("config","' + GA_ID + '")}</script>\n')
     if redirect:
         # only when arriving from outside the site: in-site links always mean what they say
         h += ('<script>(function(){if(/bot|crawl|spider|slurp/i.test(navigator.userAgent))return;'
@@ -162,7 +164,7 @@ def nav(lang, page):
     links = ''.join('<li><a href="' + PAGES[p][lang] + '"' + (' aria-current="page"' if p == (page or '').split('_')[0] else '') + '>' + t[p] + '</a></li>' for p in NAV)
     return ('<a class="skip" href="#content">' + t['skip'] + '</a>\n'
             '<nav class="site-nav" aria-label="' + t['menu'] + '"><div class="site-nav-in">'
-            '<a class="brand" href="' + PAGES['home'][lang] + '">' + MARK + '<span>' + t['brand'] + '</span></a>'
+            '<a class="brand" href="' + PAGES['home'][lang] + '" aria-label="' + t['brand'] + '">' + MARK + '<span>' + t['brand'] + '</span></a>'
             '<ul class="nav-links">' + links + '</ul>'
             '<div class="nav-tools">'
             + lang_select(lang, page) +
@@ -183,19 +185,21 @@ def footer(lang, page):
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">\n')
+         '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Scheherazade+New:wght@700&display=swap" rel="stylesheet">\n')
 
 
-def page(lang, title, desc, url, body, page_id=None, redirect=False, extra_head='', robots=''):
+def page(lang, title, desc, url, body, page_id=None, redirect=False, extra_head='', robots='', fonts=None):
     dir_ = 'ltr' if lang == 'en' else 'rtl'
     meta = ('<meta name="description" content="' + desc + '">\n'
             '<link rel="canonical" href="' + url + '">\n'
             '<meta property="og:type" content="website"><meta property="og:site_name" content="Deen Yusr">\n'
             '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + desc + '">\n'
-            '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + LOCALE[lang] + '">\n') if url else robots
+            '<meta property="og:url" content="' + url + '"><meta property="og:locale" content="' + LOCALE[lang] + '">\n'
+            '<meta property="og:image" content="' + SITE + '/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n') if url else robots
     return ('<!doctype html>\n<html lang="' + HTML_LANG[lang] + '" dir="' + dir_ + '">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<title>' + title + '</title>\n' + meta +
             '<meta name="theme-color" content="#1E3F7A">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
-            + FONTS + head(lang, page_id, redirect) + extra_head + '</head>\n<body>\n'
+            + (fonts or FONTS) + head(lang, page_id, redirect) + extra_head + '</head>\n<body>\n'
             + nav(lang, page_id) + body + footer(lang, page_id) + '</body>\n</html>\n')
